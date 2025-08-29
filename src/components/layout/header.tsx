@@ -16,10 +16,10 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 const navLinks = [
-  { href: "#", label: "Learn/Practice", icon: Book },
-  { href: "#", label: "Quiz", icon: Puzzle },
-  { href: "#", label: "Coding", icon: Code },
-  { href: "#", label: "Resources", icon: GraduationCap },
+  { href: "/learn", label: "Learn/Practice", icon: Book },
+  { href: "/quiz", label: "Quiz", icon: Puzzle },
+  { href: "/coding", label: "Coding", icon: Code },
+  { href: "/resources", label: "Resources", icon: GraduationCap },
 ];
 
 export function Header() {
