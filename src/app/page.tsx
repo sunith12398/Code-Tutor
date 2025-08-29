@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect } from "react";
@@ -18,10 +19,27 @@ const motivationalQuotes = [
 
 export default function Home() {
   const [quote, setQuote] = useState("");
+  const [learningLanguage, setLearningLanguage] = useState<string | null>(null);
   const userName = "Alex";
 
   useEffect(() => {
     setQuote(motivationalQuotes[Math.floor(Math.random() * motivationalQuotes.length)]);
+    
+    // Check for the last selected language in local storage
+    const lastSelected = localStorage.getItem('selectedLanguage');
+    if (lastSelected) {
+      setLearningLanguage(lastSelected);
+    }
+
+    // Optional: Listen for storage changes from other tabs
+    const handleStorageChange = () => {
+        const lastSelected = localStorage.getItem('selectedLanguage');
+        setLearningLanguage(lastSelected);
+    };
+    window.addEventListener('storage', handleStorageChange);
+    return () => {
+        window.removeEventListener('storage', handleStorageChange);
+    };
   }, []);
 
   return (
@@ -43,7 +61,7 @@ export default function Home() {
               <CardHeader>
                 <div className="flex items-center gap-4">
                   <div className="bg-black/10 text-black p-3 rounded-full">
-                    <BookOpen className="w-6 h-6" />
+                    <BookOpen className="w-6 h-6 text-black" />
                   </div>
                   <CardTitle className="text-xl font-semibold text-foreground">Continue Learning</CardTitle>
                 </div>
@@ -55,7 +73,7 @@ export default function Home() {
                 <div className="pt-6">
                   <Link href="/learn" className="w-full">
                      <Button className="w-full bg-black text-white hover:bg-black/80">
-                       Go to Lessons
+                       {learningLanguage ? `Continue with ${learningLanguage}` : 'Go to Lessons'}
                        <ArrowRight className="ml-2 h-5 w-5" />
                      </Button>
                   </Link>

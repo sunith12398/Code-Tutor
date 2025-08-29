@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Header } from "@/components/layout/header";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
@@ -49,6 +49,24 @@ const languages = [
 export default function LearnPage() {
   const [selectedLanguage, setSelectedLanguage] = useState<string | null>(null);
 
+  useEffect(() => {
+    const lastSelected = localStorage.getItem('selectedLanguage');
+    if (lastSelected) {
+      setSelectedLanguage(lastSelected);
+    }
+  }, []);
+
+  const handleSelectLanguage = (langName: string) => {
+    const newSelectedLanguage = langName === selectedLanguage ? null : langName;
+    setSelectedLanguage(newSelectedLanguage);
+    if (newSelectedLanguage) {
+      localStorage.setItem('selectedLanguage', newSelectedLanguage);
+    } else {
+      localStorage.removeItem('selectedLanguage');
+    }
+  };
+
+
   return (
     <div className="flex flex-col min-h-screen bg-background">
       <Header />
@@ -70,7 +88,7 @@ export default function LearnPage() {
                 "h-full flex flex-col justify-between hover:shadow-lg hover:-translate-y-1 transition-all duration-200 cursor-pointer",
                 selectedLanguage === lang.name && "shadow-2xl -translate-y-2 ring-2 ring-primary"
               )}
-              onClick={() => setSelectedLanguage(lang.name === selectedLanguage ? null : lang.name)}
+              onClick={() => handleSelectLanguage(lang.name)}
             >
               <CardHeader>
                 <CardTitle className="text-2xl font-semibold text-foreground">{lang.name}</CardTitle>
