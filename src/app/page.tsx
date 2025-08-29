@@ -1,8 +1,9 @@
 import { Header } from "@/components/layout/header";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { BookOpen, Lightbulb } from "lucide-react";
+import { BookOpen, Lightbulb, Image as ImageIcon } from "lucide-react";
 import { AskTutorForm } from "@/components/ask-tutor-form";
+import { AnalyzeCodeImageForm } from "@/components/analyze-code-image-form";
 
 export default function Home() {
   const userName = "Alex";
@@ -19,7 +20,7 @@ export default function Home() {
             What would you like to learn today?
           </p>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
             <Card className="flex flex-col">
               <CardHeader>
                 <div className="flex items-center gap-4">
@@ -60,6 +61,26 @@ export default function Home() {
               </div>
             </Card>
           </div>
+          
+          <Card className="flex flex-col">
+            <CardHeader>
+              <div className="flex items-center gap-4">
+                <div className="bg-secondary p-3 rounded-full">
+                  <ImageIcon className="w-6 h-6 text-secondary-foreground" />
+                </div>
+                <CardTitle className="text-xl font-semibold">Analyze Code from Image</CardTitle>
+              </div>
+            </CardHeader>
+            <CardContent className="flex-grow">
+              <CardDescription>
+                Got some code in an image? Upload it, and the AI tutor will analyze it for you.
+              </CardDescription>
+            </CardContent>
+            <div className="p-6 pt-0">
+              <AnalyzeCodeImageForm />
+            </div>
+          </Card>
+
         </div>
       </main>
     </div>
