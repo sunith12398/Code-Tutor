@@ -7,7 +7,6 @@ import { usePathname } from "next/navigation";
 import { Menu, Book, Code, GraduationCap, Puzzle, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -30,7 +29,6 @@ export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const pathname = usePathname();
   const userName = "Alex";
-  const userInitials = userName.split(" ").map(n => n[0]).join("");
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-t-2 border-t-black bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -61,7 +59,7 @@ export function Header() {
 
         <div className="flex items-center gap-4">
           <div className="hidden md:block">
-            <UserMenu userName={userName} userInitials={userInitials} />
+            <UserMenu userName={userName} />
           </div>
 
           <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
@@ -99,7 +97,7 @@ export function Header() {
                 ))}
               </nav>
                <div className="p-4 border-t absolute bottom-0 w-full">
-                  <UserMenu userName={userName} userInitials={userInitials} />
+                  <UserMenu userName={userName} />
                </div>
             </SheetContent>
           </Sheet>
@@ -109,7 +107,7 @@ export function Header() {
   );
 }
 
-function UserMenu({userName, userInitials}: {userName: string, userInitials: string}) {
+function UserMenu({userName}: {userName: string}) {
     return (
         <DropdownMenu>
             <DropdownMenuTrigger asChild>
