@@ -61,7 +61,7 @@ export default function Home() {
               <CardHeader>
                 <div className="flex items-center gap-4">
                   <div className="bg-primary/10 text-primary p-3 rounded-full">
-                    <BookOpen className="w-6 h-6 text-primary" />
+                    <BookOpen className="w-6 h-6 text-black" />
                   </div>
                   <CardTitle className="text-xl font-semibold text-foreground">Continue Learning</CardTitle>
                 </div>
@@ -72,7 +72,7 @@ export default function Home() {
                 </CardDescription>
                 <div className="pt-6">
                   <Link href="/learn" className="w-full">
-                     <Button className="w-full">
+                     <Button className="w-full bg-black text-white hover:bg-black/80">
                        {learningLanguage ? `Continue with ${learningLanguage}` : 'Go to Lessons'}
                        <ArrowRight className="ml-2 h-5 w-5" />
                      </Button>
