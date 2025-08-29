@@ -83,13 +83,17 @@ export default function LearnPage() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-5xl mx-auto">
           {languages.map((lang) => (
-             <Link href={`/learn/${lang.slug}`} key={lang.name}>
+             <Link 
+                href={`/learn/${lang.slug}`} 
+                key={lang.name}
+                onClick={() => handleSelectLanguage(lang.name)}
+                className="block"
+             >
                 <Card
                 className={cn(
                     "h-full flex flex-col justify-between hover:shadow-lg hover:-translate-y-1 transition-all duration-200 cursor-pointer",
                     selectedLanguage === lang.name && "shadow-2xl -translate-y-2 ring-2 ring-primary"
                 )}
-                onClick={() => handleSelectLanguage(lang.name)}
                 >
                 <CardHeader>
                     <CardTitle className="text-2xl font-semibold text-foreground">{lang.name}</CardTitle>
