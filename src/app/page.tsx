@@ -1,35 +1,55 @@
+"use client";
+
+import { useState, useEffect } from "react";
+import Image from "next/image";
 import { Header } from "@/components/layout/header";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { BookOpen, Lightbulb, Image as ImageIcon } from "lucide-react";
+import { Lightbulb, Image as ImageIcon } from "lucide-react";
 import { AskTutorForm } from "@/components/ask-tutor-form";
 import { AnalyzeCodeImageForm } from "@/components/analyze-code-image-form";
-import Image from "next/image";
+
+const motivationalQuotes = [
+  "The best way to predict the future is to invent it.",
+  "Code is like humor. When you have to explain it, it’s bad.",
+  "The only way to do great work is to love what you do.",
+  "Talk is cheap. Show me the code.",
+  "Programs must be written for people to read, and only incidentally for machines to execute.",
+];
 
 export default function Home() {
-  const userName = "Alex";
+  const [quote, setQuote] = useState("");
+
+  useEffect(() => {
+    setQuote(motivationalQuotes[Math.floor(Math.random() * motivationalQuotes.length)]);
+  }, []);
 
   return (
     <div className="flex flex-col min-h-screen bg-background">
       <Header />
       <main className="flex-1">
-        <section className="relative w-full h-[400px] md:h-[500px] flex items-center justify-center text-center text-white">
+        <section className="relative w-full h-[400px] md:h-[500px] flex items-center justify-center text-center">
           <Image
-            src="https://picsum.photos/1200/800"
-            alt="An abstract image representing code"
+            src="https://picsum.photos/1200/500"
+            alt="Abstract technology background"
             fill
             className="object-cover"
             priority
-            data-ai-hint="programming technology"
+            data-ai-hint="technology code"
           />
           <div className="absolute inset-0 bg-black/60" />
-          <div className="relative z-10 p-4">
+          <div className="relative z-10 p-4 text-white">
             <h1 className="text-4xl md:text-6xl font-bold mb-4">
               Unlock Your C Programming Potential
             </h1>
             <p className="text-lg md:text-xl max-w-3xl mx-auto mb-8">
               Your journey to mastering C starts here. Interactive lessons, AI-powered help, and more.
             </p>
+            {quote && (
+              <p className="text-md md:text-lg italic text-gray-300 mb-8 max-w-2xl mx-auto">
+                &ldquo;{quote}&rdquo;
+              </p>
+            )}
             <Button size="lg" className="text-lg py-6 px-8">
               Start Learning
             </Button>
@@ -39,11 +59,8 @@ export default function Home() {
         <section className="container mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
            <div className="max-w-4xl mx-auto text-center mb-12">
              <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-                Welcome back, {userName}!
-              </h2>
-              <p className="text-lg text-muted-foreground">
                 What would you like to do today?
-              </p>
+              </h2>
            </div>
 
           <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -60,10 +77,10 @@ export default function Home() {
                 <CardDescription>
                   Have a specific question about C programming? Get instant help from our AI tutor.
                 </CardDescription>
+                <div className="pt-6">
+                  <AskTutorForm />
+                </div>
               </CardContent>
-              <div className="p-6 pt-0">
-                <AskTutorForm />
-              </div>
             </Card>
 
             <Card className="flex flex-col hover:shadow-lg transition-shadow">
@@ -79,10 +96,10 @@ export default function Home() {
                 <CardDescription>
                   Got some code in an image? Upload it, and the AI tutor will analyze it for you.
                 </CardDescription>
+                <div className="pt-6">
+                  <AnalyzeCodeImageForm />
+                </div>
               </CardContent>
-              <div className="p-6 pt-0">
-                <AnalyzeCodeImageForm />
-              </div>
             </Card>
           </div>
         </section>
