@@ -51,7 +51,7 @@ export function Header() {
                   "px-4 py-2 rounded-md transition-colors",
                   pathname === link.href
                     ? "bg-stone-500 text-white font-semibold"
-                    : "text-muted-foreground hover:bg-muted/50 hover:text-foreground"
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
                 )}
               >
                 {link.label}
