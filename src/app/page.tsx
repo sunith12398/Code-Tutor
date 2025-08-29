@@ -6,9 +6,8 @@ import Link from "next/link";
 import { Header } from "@/components/layout/header";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Lightbulb, Image as ImageIcon, ArrowRight } from "lucide-react";
+import { Lightbulb, BookOpen, ArrowRight } from "lucide-react";
 import { AskTutorForm } from "@/components/ask-tutor-form";
-import { AnalyzeCodeImageForm } from "@/components/analyze-code-image-form";
 
 const motivationalQuotes = [
   "The best way to predict the future is to create it.",
@@ -31,12 +30,12 @@ export default function Home() {
       <main className="flex-1">
         <section className="relative w-full h-[500px] md:h-[600px] flex items-center justify-center text-center">
           <Image
-            src="https://picsum.photos/1600/900"
-            alt="A student focused on a laptop with code"
+            src="https://picsum.photos/1600/900?grayscale"
+            alt="Abstract background representing technology and learning"
             fill
             className="object-cover"
             priority
-            data-ai-hint="student coding laptop"
+            data-ai-hint="abstract technology"
           />
           <div className="absolute inset-0 bg-black/70" />
           <div className="relative z-10 p-4 text-white max-w-4xl mx-auto">
@@ -63,7 +62,7 @@ export default function Home() {
         <section className="container mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
            <div className="max-w-4xl mx-auto text-center mb-12">
              <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-                Powerful AI Tools at Your Fingertips
+                Powerful Tools at Your Fingertips
               </h2>
               <p className="text-muted-foreground text-lg">Get unstuck and accelerate your learning with our AI-powered assistants.</p>
            </div>
@@ -92,17 +91,22 @@ export default function Home() {
               <CardHeader>
                 <div className="flex items-center gap-4">
                   <div className="bg-primary/10 text-primary p-3 rounded-full">
-                    <ImageIcon className="w-6 h-6" />
+                    <BookOpen className="w-6 h-6" />
                   </div>
-                  <CardTitle className="text-xl font-semibold">Analyze Code from Image</CardTitle>
+                  <CardTitle className="text-xl font-semibold">Continue Learning</CardTitle>
                 </div>
               </CardHeader>
-              <CardContent className="flex-grow">
+              <CardContent className="flex-grow flex flex-col justify-between">
                 <CardDescription>
-                  Got some code in an image? Upload it, and the AI tutor will analyze it for you.
+                  Jump back into your last lesson and keep making progress on your C programming journey.
                 </CardDescription>
                 <div className="pt-6">
-                  <AnalyzeCodeImageForm />
+                  <Link href="/learn" className="w-full">
+                     <Button className="w-full">
+                       Go to Lessons
+                       <ArrowRight className="ml-2 h-5 w-5" />
+                     </Button>
+                  </Link>
                 </div>
               </CardContent>
             </Card>
