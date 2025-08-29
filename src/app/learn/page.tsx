@@ -102,7 +102,7 @@ fn main() {
     let x = 5;
     println!("The value of x is: {}", x);
 
-    // Use `mut` to make a variable mutable
+    // Use \`mut\` to make a variable mutable
     let mut y = 10;
     println!("The initial value of y is: {}", y);
     y = 20;
