@@ -1,38 +1,54 @@
 
+"use client";
+
+import { useState } from "react";
 import { Header } from "@/components/layout/header";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { Progress } from "@/components/ui/progress";
+import { CheckCircle } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 const languages = [
   {
     name: "C",
     description: "Low-Level Programming Language",
     href: "/learn/c",
+    totalTopics: 10,
+    completedTopics: 4,
   },
   {
     name: "Python",
     description: "High-level, versatile language",
     href: "/learn/python",
+    totalTopics: 15,
+    completedTopics: 12,
   },
   {
     name: "C++",
     description: "Object-oriented C extension",
     href: "/learn/cpp",
+    totalTopics: 12,
+    completedTopics: 3,
   },
   {
     name: "Ruby",
     description: "Dynamic, elegant language",
     href: "/learn/ruby",
+    totalTopics: 8,
+    completedTopics: 8,
   },
   {
     name: "Rust",
     description: "Systems programming language",
     href: "/learn/rust",
+    totalTopics: 18,
+    completedTopics: 7,
   },
 ];
 
 export default function LearnPage() {
+  const [selectedLanguage, setSelectedLanguage] = useState<string | null>(null);
+
   return (
     <div className="flex flex-col min-h-screen bg-background">
       <Header />
@@ -48,16 +64,36 @@ export default function LearnPage() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-5xl mx-auto">
           {languages.map((lang) => (
-            <Link href={lang.href} key={lang.name} className="block">
-              <Card className="h-full flex flex-col justify-between hover:shadow-lg hover:-translate-y-1 transition-transform duration-200">
-                <CardHeader>
-                  <CardTitle className="text-2xl font-semibold text-foreground">{lang.name}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <CardDescription className="text-base">{lang.description}</CardDescription>
-                </CardContent>
-              </Card>
-            </Link>
+            <Card
+              key={lang.name}
+              className={cn(
+                "h-full flex flex-col justify-between hover:shadow-lg hover:-translate-y-1 transition-all duration-200 cursor-pointer",
+                selectedLanguage === lang.name && "shadow-2xl -translate-y-2 ring-2 ring-primary"
+              )}
+              onClick={() => setSelectedLanguage(lang.name === selectedLanguage ? null : lang.name)}
+            >
+              <CardHeader>
+                <CardTitle className="text-2xl font-semibold text-foreground">{lang.name}</CardTitle>
+              </CardHeader>
+              <CardContent className="flex-grow flex flex-col justify-between">
+                <CardDescription className="text-base">{lang.description}</CardDescription>
+                {selectedLanguage === lang.name && (
+                  <div className="mt-4 pt-4 border-t">
+                    <div className="flex items-center justify-between text-sm mb-2">
+                        <p className="text-muted-foreground font-medium">Progress</p>
+                        <p className="font-semibold">{lang.completedTopics} / {lang.totalTopics}</p>
+                    </div>
+                    <Progress value={(lang.completedTopics / lang.totalTopics) * 100} className="h-2" />
+                    {lang.completedTopics === lang.totalTopics && (
+                        <div className="flex items-center text-primary mt-2 text-sm font-medium">
+                            <CheckCircle className="w-4 h-4 mr-1.5" />
+                            Completed
+                        </div>
+                    )}
+                  </div>
+                )}
+              </CardContent>
+            </Card>
           ))}
         </div>
       </main>
