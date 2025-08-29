@@ -39,7 +39,7 @@ export default function LearnPage() {
       <main className="flex-1 container mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
         <div className="max-w-4xl mx-auto text-center mb-12">
           <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
-            Select a <span className="text-primary">Language</span>
+            Select a Language
           </h1>
           <p className="text-muted-foreground text-lg">
             Choose a Programming Language to Start your Learning Journey
