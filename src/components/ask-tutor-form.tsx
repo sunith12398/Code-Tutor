@@ -63,7 +63,7 @@ export function AskTutorForm() {
   return (
     <Dialog open={isOpen} onOpenChange={handleOpenChange}>
       <DialogTrigger asChild>
-        <Button className="w-full">
+        <Button className="w-full bg-black text-white hover:bg-black/80">
           Ask the Tutor
         </Button>
       </DialogTrigger>
