@@ -18,6 +18,7 @@ const motivationalQuotes = [
 
 export default function Home() {
   const [quote, setQuote] = useState("");
+  const userName = "Alex";
 
   useEffect(() => {
     setQuote(motivationalQuotes[Math.floor(Math.random() * motivationalQuotes.length)]);
@@ -29,11 +30,11 @@ export default function Home() {
       <main className="flex-1">
         <section className="container mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
            <div className="max-w-4xl mx-auto text-center mb-12">
-             <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-                Powerful Tools at Your Fingertips
-              </h2>
+             <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
+                Welcome back, {userName}!
+              </h1>
               <p className="text-muted-foreground text-lg">
-                {quote ? `“${quote}”` : "Get unstuck and accelerate your learning with our AI-powered assistants."}
+                {quote ? `“${quote}”` : "Ready to continue your coding journey?"}
               </p>
            </div>
 
