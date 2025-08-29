@@ -49,8 +49,10 @@ const languages = [
 
 export default function LearnPage() {
   const [selectedLanguage, setSelectedLanguage] = useState<string | null>(null);
+  const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
+    setIsClient(true);
     const lastSelected = localStorage.getItem('selectedLanguage');
     if (lastSelected) {
       setSelectedLanguage(lastSelected);
@@ -66,6 +68,8 @@ export default function LearnPage() {
       localStorage.removeItem('selectedLanguage');
     }
   };
+
+  const isLanguageSelected = (langName: string) => isClient && selectedLanguage === langName;
 
 
   return (
@@ -92,7 +96,7 @@ export default function LearnPage() {
                 <Card
                 className={cn(
                     "h-full flex flex-col justify-between hover:shadow-lg hover:-translate-y-1 transition-all duration-200 cursor-pointer",
-                    selectedLanguage === lang.name && "shadow-2xl -translate-y-2 ring-2 ring-primary"
+                    isLanguageSelected(lang.name) && "shadow-2xl -translate-y-2 ring-2 ring-primary"
                 )}
                 >
                 <CardHeader>
@@ -100,7 +104,7 @@ export default function LearnPage() {
                 </CardHeader>
                 <CardContent className="flex-grow flex flex-col justify-between">
                     <CardDescription className="text-base">{lang.description}</CardDescription>
-                    {selectedLanguage === lang.name && (
+                    {isLanguageSelected(lang.name) && (
                     <div className="mt-4 pt-4 border-t">
                         <div className="flex items-center justify-between text-sm mb-2">
                             <p className="text-muted-foreground font-medium">Progress</p>
