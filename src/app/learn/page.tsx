@@ -51,7 +51,7 @@ export default function LearnPage() {
             <Link href={lang.href} key={lang.name} className="block">
               <Card className="h-full flex flex-col justify-between hover:shadow-lg hover:-translate-y-1 transition-transform duration-200">
                 <CardHeader>
-                  <CardTitle className="text-2xl font-semibold">{lang.name}</CardTitle>
+                  <CardTitle className="text-2xl font-semibold text-primary">{lang.name}</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <CardDescription className="text-base">{lang.description}</CardDescription>
