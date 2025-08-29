@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { Header } from "@/components/layout/header";
 import { Button } from "@/components/ui/button";
@@ -28,43 +27,14 @@ export default function Home() {
     <div className="flex flex-col min-h-screen bg-background">
       <Header />
       <main className="flex-1">
-        <section className="relative w-full h-[500px] md:h-[600px] flex items-center justify-center text-center">
-          <Image
-            src="https://picsum.photos/1600/900?grayscale"
-            alt="Abstract background representing technology and learning"
-            fill
-            className="object-cover"
-            priority
-            data-ai-hint="abstract technology"
-          />
-          <div className="absolute inset-0 bg-black/70" />
-          <div className="relative z-10 p-4 text-white max-w-4xl mx-auto">
-            <h1 className="text-4xl md:text-6xl font-extrabold mb-4 tracking-tight">
-              Master C Programming, The Modern Way.
-            </h1>
-            <p className="text-lg md:text-xl text-gray-200 mb-8">
-              Interactive lessons, AI-powered tools, and a community to help you succeed.
-            </p>
-            {quote && (
-              <p className="text-md md:text-lg italic text-gray-300 mb-10">
-                &ldquo;{quote}&rdquo;
-              </p>
-            )}
-            <Link href="/learn">
-              <Button size="lg" className="text-lg py-7 px-10">
-                Start Learning Now
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
-            </Link>
-          </div>
-        </section>
-
         <section className="container mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
            <div className="max-w-4xl mx-auto text-center mb-12">
              <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
                 Powerful Tools at Your Fingertips
               </h2>
-              <p className="text-muted-foreground text-lg">Get unstuck and accelerate your learning with our AI-powered assistants.</p>
+              <p className="text-muted-foreground text-lg">
+                {quote ? `“${quote}”` : "Get unstuck and accelerate your learning with our AI-powered assistants."}
+              </p>
            </div>
 
           <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
