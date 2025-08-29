@@ -30,12 +30,12 @@ export default function Home() {
       <main className="flex-1">
         <section className="relative w-full h-[400px] md:h-[500px] flex items-center justify-center text-center">
           <Image
-            src="https://picsum.photos/1200/500"
+            src="https://picsum.photos/1600/600"
             alt="Abstract technology background"
             fill
             className="object-cover"
             priority
-            data-ai-hint="technology code"
+            data-ai-hint="futuristic code"
           />
           <div className="absolute inset-0 bg-black/60" />
           <div className="relative z-10 p-4 text-white">
