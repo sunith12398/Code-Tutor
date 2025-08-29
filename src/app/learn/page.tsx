@@ -39,7 +39,7 @@ export default function LearnPage() {
       <main className="flex-1 container mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
         <div className="max-w-4xl mx-auto text-center mb-12">
           <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
-            Select a Language
+            Select a <span className="text-primary">Language</span>
           </h1>
           <p className="text-muted-foreground text-lg">
             Choose a Programming Language to Start your Learning Journey
@@ -51,7 +51,7 @@ export default function LearnPage() {
             <Link href={lang.href} key={lang.name} className="block">
               <Card className="h-full flex flex-col justify-between hover:shadow-lg hover:-translate-y-1 transition-transform duration-200">
                 <CardHeader>
-                  <CardTitle className="text-2xl font-semibold text-primary">{lang.name}</CardTitle>
+                  <CardTitle className="text-2xl font-semibold text-foreground">{lang.name}</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <CardDescription className="text-base">{lang.description}</CardDescription>
