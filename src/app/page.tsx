@@ -45,7 +45,7 @@ export default function Home() {
                   <div className="bg-primary/10 text-primary p-3 rounded-full">
                     <BookOpen className="w-6 h-6" />
                   </div>
-                  <CardTitle className="text-xl font-semibold">Continue Learning</CardTitle>
+                  <CardTitle className="text-xl font-semibold text-foreground">Continue Learning</CardTitle>
                 </div>
               </CardHeader>
               <CardContent className="flex-grow flex flex-col justify-between">
@@ -69,7 +69,7 @@ export default function Home() {
                   <div className="bg-primary/10 text-primary p-3 rounded-full">
                     <Lightbulb className="w-6 h-6" />
                   </div>
-                  <CardTitle className="text-xl font-semibold">Ask the Tutor</CardTitle>
+                  <CardTitle className="text-xl font-semibold text-foreground">Ask the Tutor</CardTitle>
                 </div>
               </CardHeader>
               <CardContent className="flex-grow">
