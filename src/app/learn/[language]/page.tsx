@@ -2,10 +2,13 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Header } from "@/components/layout/header";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { notFound } from "next/navigation";
+import { Button } from "@/components/ui/button";
+import { ArrowLeft } from "lucide-react";
 
 const languageData = {
   c: { name: "C" },
@@ -58,7 +61,13 @@ export default function LanguagePage({ params }: { params: { language: string } 
       <Header />
       <main className="flex-1 container mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
         <div className="max-w-5xl mx-auto">
-          <div className="mb-12">
+          <div className="mb-8">
+            <Link href="/learn">
+              <Button variant="ghost" className="mb-4">
+                <ArrowLeft className="mr-2 h-4 w-4" />
+                Back to Languages
+              </Button>
+            </Link>
             <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-2">
               Learn {lang.name} Programming
             </h1>
