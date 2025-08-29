@@ -24,11 +24,12 @@ const languages = [
   "C",
   "C++",
   "Python",
+  "Ruby",
+  "Rust",
   "JavaScript",
   "TypeScript",
   "Java",
   "Go",
-  "Rust",
   "HTML",
   "CSS",
   "Other"
