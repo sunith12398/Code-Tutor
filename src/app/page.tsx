@@ -42,25 +42,6 @@ export default function Home() {
               <CardHeader>
                 <div className="flex items-center gap-4">
                   <div className="bg-primary/10 text-primary p-3 rounded-full">
-                    <Lightbulb className="w-6 h-6" />
-                  </div>
-                  <CardTitle className="text-xl font-semibold">Ask the Tutor</CardTitle>
-                </div>
-              </CardHeader>
-              <CardContent className="flex-grow">
-                <CardDescription>
-                  Have a specific coding question? Get instant help from our AI tutor.
-                </CardDescription>
-                <div className="pt-6">
-                  <AskTutorForm />
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card className="flex flex-col hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
-              <CardHeader>
-                <div className="flex items-center gap-4">
-                  <div className="bg-primary/10 text-primary p-3 rounded-full">
                     <BookOpen className="w-6 h-6" />
                   </div>
                   <CardTitle className="text-xl font-semibold">Continue Learning</CardTitle>
@@ -77,6 +58,25 @@ export default function Home() {
                        <ArrowRight className="ml-2 h-5 w-5" />
                      </Button>
                   </Link>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="flex flex-col hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+              <CardHeader>
+                <div className="flex items-center gap-4">
+                  <div className="bg-primary/10 text-primary p-3 rounded-full">
+                    <Lightbulb className="w-6 h-6" />
+                  </div>
+                  <CardTitle className="text-xl font-semibold">Ask the Tutor</CardTitle>
+                </div>
+              </CardHeader>
+              <CardContent className="flex-grow">
+                <CardDescription>
+                  Have a specific coding question? Get instant help from our AI tutor.
+                </CardDescription>
+                <div className="pt-6">
+                  <AskTutorForm />
                 </div>
               </CardContent>
             </Card>
