@@ -49,7 +49,7 @@ export default function Home() {
               </CardHeader>
               <CardContent className="flex-grow">
                 <CardDescription>
-                  Have a specific question about C programming? Get instant help from our AI tutor.
+                  Have a specific coding question? Get instant help from our AI tutor.
                 </CardDescription>
                 <div className="pt-6">
                   <AskTutorForm />
@@ -68,7 +68,7 @@ export default function Home() {
               </CardHeader>
               <CardContent className="flex-grow flex flex-col justify-between">
                 <CardDescription>
-                  Jump back into your last lesson and keep making progress on your C programming journey.
+                  Jump back into your last lesson and keep making progress on your coding journey.
                 </CardDescription>
                 <div className="pt-6">
                   <Link href="/learn" className="w-full">

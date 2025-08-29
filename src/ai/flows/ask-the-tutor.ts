@@ -13,6 +13,7 @@ import {z} from 'genkit';
 
 const AskTheTutorInputSchema = z.object({
   question: z.string().describe('The coding question to ask the tutor.'),
+  language: z.string().describe('The programming language for the question.'),
 });
 export type AskTheTutorInput = z.infer<typeof AskTheTutorInputSchema>;
 
@@ -29,7 +30,7 @@ const prompt = ai.definePrompt({
   name: 'askTheTutorPrompt',
   input: {schema: AskTheTutorInputSchema},
   output: {schema: AskTheTutorOutputSchema},
-  prompt: `You are a helpful coding tutor. Please answer the following question clearly and concisely.\n\nQuestion: {{{question}}}`,
+  prompt: `You are a helpful coding tutor. Please answer the following question about {{language}} clearly and concisely.\n\nQuestion: {{{question}}}`,
 });
 
 const askTheTutorFlow = ai.defineFlow(

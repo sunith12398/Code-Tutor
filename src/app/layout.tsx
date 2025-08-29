@@ -3,8 +3,8 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'C Tutor',
-  description: 'An interactive C language learning platform.',
+  title: 'Code Tutor',
+  description: 'An interactive learning platform for various programming languages.',
 };
 
 export default function RootLayout({

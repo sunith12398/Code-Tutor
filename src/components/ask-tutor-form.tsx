@@ -16,9 +16,14 @@ import { Textarea } from "@/components/ui/textarea";
 import { Loader2, Sparkles } from "lucide-react";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { useToast } from "@/hooks/use-toast";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Label } from "@/components/ui/label";
+
+const languages = ["C", "C++", "Python", "Rust", "Ruby"];
 
 export function AskTutorForm() {
   const [question, setQuestion] = useState("");
+  const [language, setLanguage] = useState(languages[0]);
   const [answer, setAnswer] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
@@ -32,7 +37,7 @@ export function AskTutorForm() {
     setAnswer("");
 
     try {
-      const result = await askTheTutor({ question });
+      const result = await askTheTutor({ question, language });
       setAnswer(result.answer);
     } catch (error) {
       console.error("Error asking the tutor:", error);
@@ -69,13 +74,30 @@ export function AskTutorForm() {
             Ask the AI Tutor
           </DialogTitle>
           <DialogDescription>
-            Have a question about C programming? Ask away! Our AI tutor will provide a detailed explanation.
+            Have a question about a specific language? Ask away! Our AI tutor will provide a detailed explanation.
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="grid w-full gap-2">
+          <div className="space-y-2">
+            <Label htmlFor="language-select">Language</Label>
+            <Select value={language} onValueChange={setLanguage} disabled={isLoading}>
+              <SelectTrigger id="language-select" className="w-48">
+                <SelectValue placeholder="Select a language" />
+              </SelectTrigger>
+              <SelectContent>
+                {languages.map((lang) => (
+                  <SelectItem key={lang} value={lang}>
+                    {lang}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="question-textarea">Your Question</Label>
             <Textarea
-              placeholder="e.g., What is the difference between `malloc` and `calloc`?"
+              id="question-textarea"
+              placeholder={`e.g., What is a pointer in ${language}?`}
               value={question}
               onChange={(e) => setQuestion(e.target.value)}
               rows={4}

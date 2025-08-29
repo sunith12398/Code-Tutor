@@ -33,7 +33,7 @@ export function Header() {
         <div className="flex items-center gap-6">
           <Link href="/" className="flex items-center gap-2">
             <GraduationCap className="h-6 w-6 text-primary" />
-            <span className="font-bold text-lg">C Tutor</span>
+            <span className="font-bold text-lg">Code Tutor</span>
           </Link>
           <nav className="hidden md:flex items-center gap-6 text-sm font-medium">
             {navLinks.map((link) => (
@@ -64,7 +64,7 @@ export function Header() {
               <div className="flex justify-between items-center p-4 border-b">
                  <Link href="/" className="flex items-center gap-2" onClick={() => setIsMenuOpen(false)}>
                     <GraduationCap className="h-6 w-6 text-primary" />
-                    <span className="font-bold text-lg">C Tutor</span>
+                    <span className="font-bold text-lg">Code Tutor</span>
                 </Link>
                 <Button variant="ghost" size="icon" onClick={() => setIsMenuOpen(false)}>
                   <X className="h-6 w-6" />
