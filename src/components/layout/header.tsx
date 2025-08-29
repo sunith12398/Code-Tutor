@@ -50,7 +50,7 @@ export function Header() {
                 className={cn(
                   "px-4 py-2 rounded-md transition-colors",
                   pathname === link.href
-                    ? "bg-stone-200 text-foreground font-semibold"
+                    ? "bg-stone-500 text-white font-semibold"
                     : "text-muted-foreground hover:bg-muted/50 hover:text-foreground"
                 )}
               >
@@ -113,11 +113,8 @@ function UserMenu({userName, userInitials}: {userName: string, userInitials: str
     return (
         <DropdownMenu>
             <DropdownMenuTrigger asChild>
-                <Button variant="ghost" className="relative h-10 w-10 rounded-full">
-                <Avatar className="h-10 w-10">
-                    <AvatarImage src={`https://avatar.vercel.sh/${userName}.png`} alt={userName} />
-                    <AvatarFallback>{userInitials}</AvatarFallback>
-                </Avatar>
+                <Button variant="ghost" className="relative h-10 px-4 rounded-full bg-black text-white hover:bg-black/80">
+                  {userName}
                 </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent className="w-56" align="end" forceMount>
