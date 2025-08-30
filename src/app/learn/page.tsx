@@ -1,12 +1,10 @@
 
-"use client";
-
-import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Header } from "@/components/layout/header";
 import { Card, CardContent, CardDescription, CardHeader, CardFooter, CardTitle } from "@/components/ui/card";
 import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { LanguageCard } from "@/components/language-card";
 
 const languages = [
   {
@@ -48,19 +46,6 @@ const totalTopicsPerLanguage = 16;
 
 
 export default function LearnPage() {
-  const [isClient, setIsClient] = useState(false);
-
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
-
-  const handleSelectLanguage = (langName: string) => {
-    if (isClient) {
-      localStorage.setItem('selectedLanguage', langName);
-    }
-  };
-
-
   return (
     <div className="flex flex-col min-h-screen bg-background">
         <Header />
@@ -86,38 +71,12 @@ export default function LearnPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-5xl mx-auto">
             {languages.map((lang) => (
-                <Link
-                  href={`/learn/${lang.slug}`}
-                  key={lang.name}
-                  onClick={() => handleSelectLanguage(lang.name)}
-                  className="block group"
-                >
-                  <Card
-                  className="h-full flex flex-col justify-between group-hover:shadow-lg group-hover:-translate-y-1 transition-all duration-200 cursor-pointer"
-                  >
-                  <CardHeader>
-                      <CardTitle className="text-2xl font-semibold text-foreground">{lang.name}</CardTitle>
-                  </CardHeader>
-                  <CardContent className="flex-grow">
-                      <CardDescription className="text-base">{lang.description}</CardDescription>
-                  </CardContent>
-                  <CardFooter>
-                      <div className="w-full">
-                        <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                          <p className="text-sm text-muted-foreground font-medium">
-                            {languageProgress[lang.slug as keyof typeof languageProgress] || 0} / {totalTopicsPerLanguage} topics completed
-                          </p>
-                          <div className="w-full bg-muted rounded-full h-2 mt-2">
-                            <div
-                              className="bg-primary h-2 rounded-full"
-                              style={{ width: `${((languageProgress[lang.slug as keyof typeof languageProgress] || 0) / totalTopicsPerLanguage) * 100}%` }}
-                            ></div>
-                          </div>
-                        </div>
-                      </div>
-                  </CardFooter>
-                  </Card>
-              </Link>
+              <LanguageCard
+                key={lang.slug}
+                lang={lang}
+                progress={languageProgress[lang.slug as keyof typeof languageProgress] || 0}
+                total={totalTopicsPerLanguage}
+              />
             ))}
           </div>
         </main>
