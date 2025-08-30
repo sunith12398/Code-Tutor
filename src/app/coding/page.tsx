@@ -255,11 +255,11 @@ export default function CodingPage() {
                             <Tooltip>
                               <TooltipTrigger asChild>
                                 <DropdownMenuTrigger asChild>
-                                  <Button variant="ghost" size="sm" className="text-white hover:bg-white/10 px-3"><Menu className="h-4 w-4 mr-2" />File</Button>
+                                  <Button variant="ghost" size="icon" className="text-white hover:bg-white/10"><Menu className="h-4 w-4" /></Button>
                                 </DropdownMenuTrigger>
                               </TooltipTrigger>
                               <TooltipContent>
-                                <p>File Menu</p>
+                                <p>File</p>
                               </TooltipContent>
                             </Tooltip>
                              <DropdownMenuContent className="w-48">
@@ -278,11 +278,11 @@ export default function CodingPage() {
                             <Tooltip>
                               <TooltipTrigger asChild>
                                 <DropdownMenuTrigger asChild>
-                                  <Button variant="ghost" size="sm" className="text-white hover:bg-white/10 px-3"><Edit className="h-4 w-4 mr-2" />Edit</Button>
+                                  <Button variant="ghost" size="icon" className="text-white hover:bg-white/10"><Edit className="h-4 w-4" /></Button>
                                 </DropdownMenuTrigger>
                               </TooltipTrigger>
                               <TooltipContent>
-                                <p>Edit Menu</p>
+                                <p>Edit</p>
                               </TooltipContent>
                             </Tooltip>
                              <DropdownMenuContent className="w-48">
@@ -295,11 +295,11 @@ export default function CodingPage() {
                             <Tooltip>
                               <TooltipTrigger asChild>
                                 <DropdownMenuTrigger asChild>
-                                  <Button variant="ghost" size="sm" className="text-white hover:bg-white/10 px-3"><Eye className="h-4 w-4 mr-2" />View</Button>
+                                  <Button variant="ghost" size="icon" className="text-white hover:bg-white/10"><Eye className="h-4 w-4" /></Button>
                                 </DropdownMenuTrigger>
                               </TooltipTrigger>
                               <TooltipContent>
-                                <p>View Menu</p>
+                                <p>View</p>
                               </TooltipContent>
                             </Tooltip>
                              <DropdownMenuContent className="w-48">
