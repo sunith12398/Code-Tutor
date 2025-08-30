@@ -432,10 +432,12 @@ export default function QuizPage() {
             </div>
           </div>
           <div className="flex justify-end">
-            <Button>Submit</Button>
+            <Button variant="outline" className="bg-white text-black hover:bg-gray-100">Submit</Button>
           </div>
         </div>
       </main>
     </div>
   );
 }
+
+    
