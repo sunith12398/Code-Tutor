@@ -347,7 +347,9 @@ export default function QuizPage() {
   }
 
   const handleSelectAnswer = (option: string) => {
-    setSelectedAnswer(option);
+    if (selectedAnswer === null) {
+      setSelectedAnswer(option);
+    }
   };
 
   const handleNextQuestion = () => {
@@ -365,6 +367,23 @@ export default function QuizPage() {
   };
   
   const currentQuestion = currentQuiz[currentQuestionIndex];
+
+  const getButtonClass = (option: string) => {
+    if (selectedAnswer === null) {
+      return "outline";
+    }
+
+    const isCorrect = option === currentQuestion.answer;
+    const isSelected = option === selectedAnswer;
+
+    if (isCorrect) {
+      return "bg-green-500 text-white hover:bg-green-600";
+    }
+    if (isSelected && !isCorrect) {
+      return "bg-red-500 text-white hover:bg-red-600";
+    }
+    return "outline";
+  };
 
   return (
     <div className="flex flex-col min-h-screen bg-background">
@@ -431,9 +450,13 @@ export default function QuizPage() {
               {currentQuestion.options.map((option) => (
                 <Button
                   key={option}
-                  variant={selectedAnswer === option ? "default" : "outline"}
-                  className="h-16 text-lg transition-transform duration-200 hover:scale-105"
+                  variant="outline"
+                  className={cn(
+                    "h-16 text-lg transition-transform duration-200 hover:scale-105",
+                    getButtonClass(option)
+                  )}
                   onClick={() => handleSelectAnswer(option)}
+                  disabled={selectedAnswer !== null}
                 >
                   {option}
                 </Button>
