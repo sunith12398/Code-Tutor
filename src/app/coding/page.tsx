@@ -28,12 +28,8 @@ const topics = {
     rust: ["Variables & Mutability", "Data Types", "Functions", "Ownership", "Structs", "Enums & Pattern Matching", "Traits", "Lifetimes", "Error Handling", "Generics"],
 }
 
-type LanguageKey = keyof typeof topics;
-
-export default function CodingPage() {
-  const [selectedLanguage, setSelectedLanguage] = useState<LanguageKey>("cpp");
-  const [selectedTopic, setSelectedTopic] = useState(topics["cpp"][0]);
-  const [code, setCode] = useState(`// Welcome to the C++ Variables challenge!
+const defaultCode = {
+    cpp: `// Welcome to the C++ Variables challenge!
 // Declare an integer variable 'myNumber' and assign it the value 42.
 // Then, print it to the console.
 
@@ -43,15 +39,50 @@ int main() {
     // Your code here
     
     return 0;
-}`);
-    const [output, setOutput] = useState("");
-    const [aiResponse, setAiResponse] = useState("");
+}`,
+    c: `// Welcome to the C Hello World challenge!
+// Print "Hello, World!" to the console.
+
+#include <stdio.h>
+
+int main() {
+    // Your code here
+    
+    return 0;
+}`,
+    python: `# Welcome to the Python Hello World challenge!
+# Print "Hello, World!" to the console.
+
+# Your code here
+`,
+    ruby: `# Welcome to the Ruby Hello World challenge!
+# Print "Hello, World!" to the console.
+
+# Your code here
+`,
+    rust: `// Welcome to the Rust Hello World challenge!
+// Print "Hello, World!" to the console.
+
+fn main() {
+    // Your code here
+}
+`,
+}
+
+type LanguageKey = keyof typeof topics;
+
+export default function CodingPage() {
+  const [selectedLanguage, setSelectedLanguage] = useState<LanguageKey>("cpp");
+  const [selectedTopic, setSelectedTopic] = useState(topics["cpp"][0]);
+  const [code, setCode] = useState(defaultCode.cpp);
+  const [output, setOutput] = useState("");
+  const [aiResponse, setAiResponse] = useState("");
 
 
   const handleLanguageChange = (lang: LanguageKey) => {
     setSelectedLanguage(lang);
     setSelectedTopic(topics[lang][0]);
-    // You might want to update the default code snippet here as well
+    setCode(defaultCode[lang]);
   };
 
   const handleCopyCode = () => {
