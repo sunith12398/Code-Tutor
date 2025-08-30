@@ -97,6 +97,31 @@ const topicsByLanguage = {
 }
 type LanguageKey = keyof typeof topicsByLanguage;
 
+function LanguageProgress({ langKey, langData }: { langKey: LanguageKey, langData: typeof topicsByLanguage[LanguageKey] }) {
+    return (
+        <AccordionItem value={langKey} key={langKey}>
+            <AccordionTrigger className="text-base font-semibold px-2 hover:no-underline">
+                {langData.name}
+            </AccordionTrigger>
+            <AccordionContent className="pl-4">
+                <ul className="space-y-2">
+                    {langData.topics.map(topic => (
+                        <li key={topic.name} className="flex items-center gap-2 text-sm text-muted-foreground">
+                            {topic.completed ? (
+                                <CheckCircle className="w-4 h-4 text-green-500" />
+                            ) : (
+                                <Circle className="w-4 h-4 text-gray-400" />
+                            )}
+                            <span>{topic.name}</span>
+                        </li>
+                    ))}
+                </ul>
+            </AccordionContent>
+        </AccordionItem>
+    );
+}
+
+
 export default function LearnPage() {
   const [isClient, setIsClient] = useState(false);
   const [hoveredLanguage, setHoveredLanguage] = useState<LanguageKey | null>(null);
@@ -119,28 +144,14 @@ export default function LearnPage() {
           <div className="flex flex-1">
               <Sidebar variant="inset" collapsible="icon" className="md:border-r">
                 <SidebarContent>
-                    <Accordion type="multiple" defaultValue={Object.keys(topicsByLanguage)} className="w-full">
-                       {Object.entries(topicsByLanguage).map(([langKey, langData]) => (
-                           <AccordionItem value={langKey} key={langKey}>
-                             <AccordionTrigger className="text-base font-semibold px-2 hover:no-underline">
-                                 {langData.name}
-                             </AccordionTrigger>
-                             <AccordionContent className="pl-4">
-                               <ul className="space-y-2">
-                                   {langData.topics.map(topic => (
-                                       <li key={topic.name} className="flex items-center gap-2 text-sm text-muted-foreground">
-                                           {topic.completed ? (
-                                               <CheckCircle className="w-4 h-4 text-green-500" />
-                                           ) : (
-                                               <Circle className="w-4 h-4 text-gray-400" />
-                                           )}
-                                           <span>{topic.name}</span>
-                                       </li>
-                                   ))}
-                               </ul>
-                             </AccordionContent>
-                           </AccordionItem>
-                       ))}
+                    <Accordion type="multiple" defaultValue={hoveredLanguage ? [hoveredLanguage] : Object.keys(topicsByLanguage)} className="w-full" key={hoveredLanguage}>
+                       {hoveredLanguage ? (
+                            <LanguageProgress langKey={hoveredLanguage} langData={topicsByLanguage[hoveredLanguage]} />
+                       ) : (
+                           Object.entries(topicsByLanguage).map(([langKey, langData]) => (
+                               <LanguageProgress key={langKey} langKey={langKey as LanguageKey} langData={langData} />
+                           ))
+                       )}
                     </Accordion>
                 </SidebarContent>
               </Sidebar>
@@ -172,6 +183,8 @@ export default function LearnPage() {
                             href={`/learn/${lang.slug}`}
                             key={lang.name}
                             onClick={() => handleSelectLanguage(lang.name)}
+                            onMouseEnter={() => setHoveredLanguage(lang.slug as LanguageKey)}
+                            onMouseLeave={() => setHoveredLanguage(null)}
                             className="block group"
                          >
                             <Card
