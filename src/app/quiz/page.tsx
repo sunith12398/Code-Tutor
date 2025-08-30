@@ -30,6 +30,54 @@ const quizData = {
       options: ["int *ptr;", "int &ptr;", "ptr int;", "pointer int;"],
       answer: "int *ptr;",
     },
+    {
+      id: 3,
+      question: "What is the purpose of the `volatile` keyword in C?",
+      options: ["To prevent compiler optimization on a variable", "To declare a constant variable", "To indicate a variable can be modified by the OS", "To create a volatile memory region"],
+      answer: "To prevent compiler optimization on a variable",
+    },
+    {
+      id: 4,
+      question: "Which function is used to deallocate memory allocated by `malloc()`?",
+      options: ["dealloc()", "delete()", "free()", "remove()"],
+      answer: "free()",
+    },
+    {
+      id: 5,
+      question: "What does the `sizeof` operator in C return?",
+      options: ["The size of a variable in bits", "The size of a variable in bytes", "The number of elements in an array", "The memory address of a variable"],
+      answer: "The size of a variable in bytes",
+    },
+    {
+      id: 6,
+      question: "How do you define a macro in C?",
+      options: ["#macro", "#define", "macro", "define"],
+      answer: "#define",
+    },
+    {
+      id: 7,
+      question: "What is the difference between `++i` and `i++`?",
+      options: ["No difference", "`++i` increments then returns, `i++` returns then increments", "`i++` is faster", "`++i` is for integers only"],
+      answer: "`++i` increments then returns, `i++` returns then increments",
+    },
+    {
+      id: 8,
+      question: "Which of the following is NOT a valid C keyword?",
+      options: ["auto", "switch", "register", "array"],
+      answer: "array",
+    },
+    {
+      id: 9,
+      question: "What is the purpose of the `typedef` keyword?",
+      options: ["To define a new data type", "To create an alias for an existing data type", "To declare a variable type", "To define a function's return type"],
+      answer: "To create an alias for an existing data type",
+    },
+    {
+      id: 10,
+      question: "How do you open a file for writing in C?",
+      options: ["fopen(\"file.txt\", \"w\")", "open(\"file.txt\", \"write\")", "fopen(\"file.txt\", \"write\")", "open(\"file.txt\", \"w\")"],
+      answer: "fopen(\"file.txt\", \"w\")",
+    },
   ],
   cpp: [
     {
@@ -62,6 +110,36 @@ const quizData = {
       options: ["*", "&", "->", "."],
       answer: "*",
     },
+    {
+      id: 6,
+      question: "What is a constructor in C++?",
+      options: ["A function that is called when an object is created", "A function to destroy an object", "A function to copy an object", "A special type of variable"],
+      answer: "A function that is called when an object is created",
+    },
+    {
+      id: 7,
+      question: "Which keyword is used for inheritance in C++?",
+      options: ["inherits", "extends", ": (colon)", "->"],
+      answer: ": (colon)",
+    },
+    {
+      id: 8,
+      question: "What is function overloading?",
+      options: ["Defining multiple functions with the same name but different parameters", "A function that calls itself", "Overriding a function in a derived class", "A function with a variable number of arguments"],
+      answer: "Defining multiple functions with the same name but different parameters",
+    },
+    {
+      id: 9,
+      question: "Which header is required for using `std::vector`?",
+      options: ["<iostream>", "<vector>", "<string>", "<algorithm>"],
+      answer: "<vector>",
+    },
+    {
+      id: 10,
+      question: "What does `nullptr` represent in C++?",
+      options: ["A null character", "A null pointer constant", "The number zero", "An uninitialized variable"],
+      answer: "A null pointer constant",
+    },
   ],
   python: [
     {
@@ -82,6 +160,48 @@ const quizData = {
       options: ["List", "Dictionary", "Set", "Tuple"],
       answer: "Tuple",
     },
+    {
+      id: 4,
+      question: "What is the result of `len('hello')`?",
+      options: ["4", "5", "6", "Error"],
+      answer: "5",
+    },
+    {
+      id: 5,
+      question: "How do you start a single-line comment in Python?",
+      options: ["//", "/*", "#", "<!--"],
+      answer: "#",
+    },
+    {
+      id: 6,
+      question: "Which method removes the last element from a list and returns it?",
+      options: ["remove()", "discard()", "pop()", "delete()"],
+      answer: "pop()",
+    },
+    {
+      id: 7,
+      question: "What keyword is used to handle exceptions in Python?",
+      options: ["try/except", "try/catch", "if/else", "do/while"],
+      answer: "try/except",
+    },
+    {
+      id: 8,
+      question: "Which of the following creates a dictionary in Python?",
+      options: ["[]", "()", "{}", "list()"],
+      answer: "{}",
+    },
+    {
+      id: 9,
+      question: "What is the correct file extension for Python files?",
+      options: [".pyth", ".pt", ".py", ".p"],
+      answer: ".py",
+    },
+    {
+      id: 10,
+      question: "What does `pip` stand for?",
+      options: ["Pip Installs Packages", "Python Installation Program", "Preferred Installer Program", "Python Internal Packages"],
+      answer: "Preferred Installer Program",
+    },
   ],
   ruby: [
     {
@@ -96,6 +216,54 @@ const quizData = {
       options: ["size", "length", "count", "Both A and B"],
       answer: "Both A and B",
     },
+    {
+      id: 3,
+      question: "In Ruby, what is a block?",
+      options: ["A section of code enclosed in `{}` or `do..end`", "A type of variable", "A way to define a class", "A conditional statement"],
+      answer: "A section of code enclosed in `{}` or `do..end`",
+    },
+    {
+      id: 4,
+      question: "What is the equivalent of a Python dictionary in Ruby?",
+      options: ["Array", "Object", "Hash", "List"],
+      answer: "Hash",
+    },
+    {
+      id: 5,
+      question: "Which keyword defines a method in Ruby?",
+      options: ["function", "def", "method", "define"],
+      answer: "def",
+    },
+    {
+      id: 6,
+      question: "What does `nil` represent in Ruby?",
+      options: ["The number zero", "An empty string", "Absence of a value", "A boolean false"],
+      answer: "Absence of a value",
+    },
+    {
+      id: 7,
+      question: "How do you print output to the console in Ruby?",
+      options: ["print()", "console.log()", "puts", "echo"],
+      answer: "puts",
+    },
+    {
+      id: 8,
+      question: "What is Ruby on Rails?",
+      options: ["A Ruby library", "A web application framework", "A database system", "A package manager"],
+      answer: "A web application framework",
+    },
+    {
+      id: 9,
+      question: "Which symbol represents a Symbol in Ruby?",
+      options: ["&", "$", "@", ":"],
+      answer: ":",
+    },
+    {
+      id: 10,
+      question: "How do you create a single-line comment in Ruby?",
+      options: ["//", "/*", "#", "--"],
+      answer: "#",
+    },
   ],
   rust: [
       {
@@ -109,6 +277,54 @@ const quizData = {
         question: "Which keyword is used to declare a variable in Rust?",
         options: ["let", "var", "const", "mut"],
         answer: "let",
+      },
+      {
+        id: 3,
+        question: "What is the main concept behind Rust's memory safety?",
+        options: ["Garbage Collection", "Manual Memory Management", "Ownership and Borrowing", "Smart Pointers"],
+        answer: "Ownership and Borrowing",
+      },
+      {
+        id: 4,
+        question: "Which keyword makes a variable mutable?",
+        options: ["mut", "mutable", "var", "change"],
+        answer: "mut",
+      },
+      {
+        id: 5,
+        question: "What is the entry point of a Rust program?",
+        options: ["start()", "main()", "begin()", "init()"],
+        answer: "main()",
+      },
+      {
+        id: 6,
+        question: "How do you handle errors in Rust?",
+        options: ["try/catch blocks", "Result enum", "Exceptions", "Assertions"],
+        answer: "Result enum",
+      },
+      {
+        id: 7,
+        question: "What is a 'crate' in Rust?",
+        options: ["A variable type", "A module or library", "A function", "A data structure"],
+        answer: "A module or library",
+      },
+      {
+        id: 8,
+        question: "Which of the following is a Rust primitive type for a 32-bit signed integer?",
+        options: ["int32", "i32", "s32", "signed32"],
+        answer: "i32",
+      },
+      {
+        id: 9,
+        question: "What does the `::` operator do in Rust?",
+        options: ["Function execution", "Namespace resolution", "Pointer dereferencing", "Type casting"],
+        answer: "Namespace resolution",
+      },
+      {
+        id: 10,
+        question: "How do you create a new string in Rust?",
+        options: ["String::new()", "new String()", "string()", "create_string()"],
+        answer: "String::new()",
       },
   ]
 };
