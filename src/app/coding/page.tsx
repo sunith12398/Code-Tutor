@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { Maximize, Send, Settings, Code, Eye, Menu, Copy, Check, Play, ChevronDown, Bot, CodeXml, Loader2, Home, Book, Puzzle, Clipboard, ClipboardCopy, ClipboardPaste, XCircle, Edit, Scissors, Files, EyeOff, BookOpen } from "lucide-react";
+import { Maximize, Send, Settings, Code, Eye, Menu, Copy, Check, Play, ChevronDown, Bot, CodeXml, Loader2, Home, Book, Puzzle, Clipboard, ClipboardCopy, ClipboardPaste, XCircle, Edit, Scissors, Files, EyeOff, BookOpen, Minimize } from "lucide-react";
 import { MonacoEditor, MonacoEditorRef } from "@/components/monaco-editor";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { askTheTutor, AskTheTutorInput } from "@/ai/flows/ask-the-tutor";
@@ -105,9 +105,11 @@ export default function CodingPage() {
   const [isLoadingAi, setIsLoadingAi] = useState(false);
   const [aiGeneratedCode, setAiGeneratedCode] = useState("");
   const [showMinimap, setShowMinimap] = useState(false);
-  const [showOutput, setShowOutput] = useState(true);
+  const [viewMode, setViewMode] = useState<'editor' | 'output'>('editor');
+  const [isFullscreen, setIsFullscreen] = useState(false);
   const { toast } = useToast();
   const editorRef = useRef<MonacoEditorRef>(null);
+  const fullscreenContainerRef = useRef<HTMLDivElement>(null);
 
 
   const handleLanguageChange = (lang: LanguageKey) => {
@@ -119,11 +121,14 @@ export default function CodingPage() {
   const handleRunCode = () => {
       const trimmedCode = code.trim();
       const expected = expectedOutput[selectedLanguage];
-      if (trimmedCode === expected.code.trim()) {
+      // A simple check to see if the user's code produces the expected output.
+      // This is a simulation and not a real code execution environment.
+      if (trimmedCode.includes(expected.output)) {
           setOutput(`> ${expected.output}`);
       } else {
           setOutput("> Output for custom code is not supported yet.\n> Try running the default example.");
       }
+      setViewMode('output');
   };
 
   const handleAskAi = async () => {
@@ -174,7 +179,19 @@ export default function CodingPage() {
         editorRef.current?.trigger(action);
     }
   };
+  
+  const handleToggleFullscreen = () => {
+    const elem = fullscreenContainerRef.current;
+    if (!elem) return;
 
+    if (!document.fullscreenElement) {
+      elem.requestFullscreen().then(() => setIsFullscreen(true)).catch(err => {
+        console.error(`Error attempting to enable full-screen mode: ${err.message} (${err.name})`);
+      });
+    } else {
+      document.exitFullscreen().then(() => setIsFullscreen(false));
+    }
+  };
 
   return (
     <TooltipProvider>
@@ -241,8 +258,8 @@ export default function CodingPage() {
           </div>
 
           {/* Right Column: Coding Environment */}
-          <div className="flex flex-col h-full md:col-span-9">
-            <Card className="flex-1 flex flex-col">
+          <div className="flex flex-col h-full md:col-span-9" ref={fullscreenContainerRef}>
+            <Card className="flex-1 flex flex-col bg-[#1e1e1e] rounded-lg">
               <div className="flex-1 relative flex flex-col" style={{minHeight: 0}}>
                 <div className="bg-[#1e1e1e] p-2 flex justify-between items-center text-white rounded-t-lg">
                       <div className="flex items-center gap-1">
@@ -301,13 +318,19 @@ export default function CodingPage() {
                                 <DropdownMenuCheckboxItem checked={showMinimap} onCheckedChange={setShowMinimap}>
                                   <BookOpen className="mr-2 h-4 w-4" /><span>Code Overview</span>
                                 </DropdownMenuCheckboxItem>
-                                <DropdownMenuCheckboxItem checked={showOutput} onCheckedChange={setShowOutput}>
+                                <DropdownMenuCheckboxItem checked={viewMode === 'output'} onCheckedChange={(checked) => setViewMode(checked ? 'output' : 'editor')}>
                                   <Eye className="mr-2 h-4 w-4" /><span>Preview Output</span>
                                 </DropdownMenuCheckboxItem>
                              </DropdownMenuContent>
                           </DropdownMenu>
                       </div>
                       <div className="flex items-center gap-2">
+                          <Button variant={viewMode === 'editor' ? 'secondary' : 'ghost'} size="sm" onClick={() => setViewMode('editor')} className={cn("text-white", viewMode === 'editor' ? 'bg-white/20' : 'hover:bg-white/10')}>
+                              <Code className="mr-2 h-4 w-4"/> Editor
+                          </Button>
+                          <Button variant={viewMode === 'output' ? 'secondary' : 'ghost'} size="sm" onClick={() => setViewMode('output')} className={cn("text-white", viewMode === 'output' ? 'bg-white/20' : 'hover:bg-white/10')}>
+                              <Play className="mr-2 h-4 w-4"/> Output
+                          </Button>
                           <Select onValueChange={(value) => handleLanguageChange(value as LanguageKey)} defaultValue={selectedLanguage}>
                             <SelectTrigger className="w-32 bg-[#3c3c3c] border-[#3c3c3c] text-white focus:ring-white/50">
                                 <SelectValue placeholder="Language" />
@@ -332,29 +355,32 @@ export default function CodingPage() {
                           </Tooltip>
                           <Tooltip>
                               <TooltipTrigger asChild>
-                                  <Button variant="ghost" size="icon" className="text-white hover:bg-white/10"><Maximize className="h-4 w-4" /></Button>
+                                  <Button variant="ghost" size="icon" className="text-white hover:bg-white/10" onClick={handleToggleFullscreen}>
+                                    {isFullscreen ? <Minimize className="h-4 w-4" /> : <Maximize className="h-4 w-4" />}
+                                  </Button>
                               </TooltipTrigger>
                               <TooltipContent>
-                                  <p>Fullscreen</p>
+                                  <p>{isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'}</p>
                               </TooltipContent>
                           </Tooltip>
                       </div>
                 </div>
-                <div className="flex-1 relative flex flex-col h-full">
-                  <div className={cn("flex-grow relative", showOutput ? "h-3/5" : "h-full")}>
-                      <MonacoEditor 
-                          ref={editorRef}
-                          language={selectedLanguage}
-                          value={code}
-                          onChange={(value) => setCode(value || "")}
-                          options={{ 
-                            theme: 'vs-dark', 
-                            minimap: { enabled: showMinimap } 
-                          }}
-                      />
-                  </div>
-                  {showOutput && (
-                    <div className="h-2/5 flex flex-col bg-[#1e1e1e] text-white rounded-b-lg">
+                <div className="flex-1 relative flex flex-col h-full rounded-b-lg overflow-hidden">
+                  {viewMode === 'editor' ? (
+                      <div className="flex-grow relative h-full">
+                          <MonacoEditor 
+                              ref={editorRef}
+                              language={selectedLanguage}
+                              value={code}
+                              onChange={(value) => setCode(value || "")}
+                              options={{ 
+                                theme: 'vs-dark', 
+                                minimap: { enabled: showMinimap } 
+                              }}
+                          />
+                      </div>
+                  ) : (
+                    <div className="h-full flex flex-col bg-[#1e1e1e] text-white">
                         <div className="p-2 border-b border-gray-700 flex justify-between items-center">
                             <h3 className="text-sm font-semibold">Output</h3>
                              <Button variant="ghost" size="sm" onClick={() => setOutput("")} className="text-white hover:bg-white/10">
@@ -375,5 +401,3 @@ export default function CodingPage() {
     </TooltipProvider>
   );
 }
-
-    
