@@ -20,28 +20,28 @@ const languageData = {
 
 const topics = {
   beginner: [
-    { title: "Hello World", description: "Your first program" },
-    { title: "Variables", description: "Store and manipulate data" },
-    { title: "Data Types", description: "Understanding different data types" },
-    { title: "Operators", description: "Arithmetic operations" },
+    { title: "Hello World", description: "Your first program", slug: "hello-world" },
+    { title: "Variables", description: "Store and manipulate data", slug: "variables" },
+    { title: "Data Types", description: "Understanding different data types", slug: "data-types" },
+    { title: "Operators", description: "Arithmetic operations", slug: "operators" },
   ],
   intermediate: [
-    { title: "Functions", description: "Reusable blocks of code" },
-    { title: "Arrays", description: "Storing collections of data" },
-    { title: "Pointers", description: "Working with memory addresses" },
-    { title: "Structs", description: "Custom data types" },
+    { title: "Functions", description: "Reusable blocks of code", slug: "functions" },
+    { title: "Arrays", description: "Storing collections of data", slug: "arrays" },
+    { title: "Pointers", description: "Working with memory addresses", slug: "pointers" },
+    { title: "Structs", description: "Custom data types", slug: "structs" },
   ],
   advanced: [
-    { title: "File I/O", description: "Reading from and writing to files" },
-    { title: "Memory Management", description: "Dynamic memory allocation" },
-    { title: "Concurrency", description: "Writing multi-threaded programs" },
-    { title: "Macros", description: "Advanced preprocessor usage" },
+    { title: "File I/O", description: "Reading from and writing to files", slug: "file-io" },
+    { title: "Memory Management", description: "Dynamic memory allocation", slug: "memory-management" },
+    { title: "Concurrency", description: "Writing multi-threaded programs", slug: "concurrency" },
+    { title: "Macros", description: "Advanced preprocessor usage", slug: "macros" },
   ],
   expert: [
-    { title: "Advanced Data Structures", description: "Implementing complex data structures" },
-    { title: "Networking", description: "Socket programming" },
-    { title: "Compiler Internals", description: "How the compiler works" },
-    { title: "Performance Optimization", description: "Writing highly performant code" },
+    { title: "Advanced Data Structures", description: "Implementing complex data structures", slug: "advanced-data-structures" },
+    { title: "Networking", description: "Socket programming", slug: "networking" },
+    { title: "Compiler Internals", description: "How the compiler works", slug: "compiler-internals" },
+    { title: "Performance Optimization", description: "Writing highly performant code", slug: "performance-optimization" },
   ],
 };
 
@@ -85,16 +85,16 @@ export default function LanguagePage() {
               <TabsTrigger value="expert">Expert</TabsTrigger>
             </TabsList>
             <TabsContent value="beginner" className="mt-8">
-              <TopicGrid title="Beginner Topics" topics={topics.beginner} />
+              <TopicGrid title="Beginner Topics" language={language} topics={topics.beginner} />
             </TabsContent>
             <TabsContent value="intermediate" className="mt-8">
-              <TopicGrid title="Intermediate Topics" topics={topics.intermediate} />
+              <TopicGrid title="Intermediate Topics" language={language} topics={topics.intermediate} />
             </TabsContent>
             <TabsContent value="advanced" className="mt-8">
-              <TopicGrid title="Advanced Topics" topics={topics.advanced} />
+              <TopicGrid title="Advanced Topics" language={language} topics={topics.advanced} />
             </TabsContent>
             <TabsContent value="expert" className="mt-8">
-                <TopicGrid title="Expert Topics" topics={topics.expert} />
+                <TopicGrid title="Expert Topics" language={language} topics={topics.expert} />
             </TabsContent>
           </Tabs>
         </div>
@@ -103,20 +103,22 @@ export default function LanguagePage() {
   );
 }
 
-function TopicGrid({ title, topics }: { title: string, topics: {title: string, description: string}[] }) {
+function TopicGrid({ title, language, topics }: { title: string, language: string, topics: {title: string, description: string, slug: string}[] }) {
     return (
         <div>
             <h2 className="text-2xl font-semibold text-foreground mb-6">{title}</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 {topics.map((topic) => (
-                <Card key={topic.title} className="hover:shadow-lg hover:-translate-y-1 transition-all duration-200 cursor-pointer bg-card">
-                    <CardHeader>
-                        <CardTitle className="text-xl font-semibold text-card-foreground">{topic.title}</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                        <CardDescription>{topic.description}</CardDescription>
-                    </CardContent>
-                </Card>
+                <Link href={`/learn/${language}/${topic.slug}`} key={topic.title}>
+                  <Card className="h-full hover:shadow-lg hover:-translate-y-1 transition-all duration-200 cursor-pointer bg-card">
+                      <CardHeader>
+                          <CardTitle className="text-xl font-semibold text-card-foreground">{topic.title}</CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                          <CardDescription>{topic.description}</CardDescription>
+                      </CardContent>
+                  </Card>
+                </Link>
                 ))}
             </div>
         </div>
