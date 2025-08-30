@@ -6,7 +6,7 @@ import Link from "next/link";
 import { Header } from "@/components/layout/header";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { notFound } from "next/navigation";
+import { notFound, useParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
 
@@ -47,7 +47,10 @@ const topics = {
 
 type LanguageKey = keyof typeof languageData;
 
-export default function LanguagePage({ params: { language } }: { params: { language: string } }) {
+export default function LanguagePage() {
+  const params = useParams();
+  const language = params.language as string;
+
   if (!languageData[language as LanguageKey]) {
     notFound();
   }
