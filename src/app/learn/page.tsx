@@ -145,8 +145,12 @@ export default function LearnPage() {
               <Sidebar variant="inset" collapsible="icon" className="md:border-r">
                 <SidebarContent>
                     <Accordion type="single" collapsible value={hoveredLanguage || ""} className="w-full">
-                       {hoveredLanguage && (
+                       {hoveredLanguage ? (
                            <LanguageProgress langKey={hoveredLanguage} langData={topicsByLanguage[hoveredLanguage]} />
+                       ) : (
+                           Object.entries(topicsByLanguage).map(([key, value]) => (
+                               <LanguageProgress key={key} langKey={key as LanguageKey} langData={value} />
+                           ))
                        )}
                     </Accordion>
                 </SidebarContent>
