@@ -84,8 +84,8 @@ export default function Home() {
             <Card className="flex flex-col hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
               <CardHeader>
                 <div className="flex items-center gap-4">
-                  <div className="bg-primary/10 p-3 rounded-full">
-                    <Lightbulb className="w-6 h-6 text-primary" />
+                  <div className="bg-white border p-3 rounded-full">
+                    <Lightbulb className="w-6 h-6 text-black" />
                   </div>
                   <CardTitle className="text-xl font-semibold text-foreground">Ask the Tutor</CardTitle>
                 </div>
