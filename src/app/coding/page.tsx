@@ -253,7 +253,7 @@ int main() {
                 <div className="flex-1 relative flex flex-col h-full">
                   <div className="flex-grow relative h-3/5">
                       <MonacoEditor 
-                          language={selectedLanguage === "cpp" ? "cpp" : "javascript"}
+                          language={selectedLanguage}
                           value={code}
                           onChange={(value) => setCode(value || "")}
                           options={{ theme: 'vs-dark', minimap: { enabled: false } }}
