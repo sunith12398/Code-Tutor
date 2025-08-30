@@ -3,16 +3,23 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { Header } from "@/components/layout/header";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { Maximize, Send, Settings, Code, Eye, Menu, Copy, Check, Play, ChevronDown, Bot, CodeXml, Loader2 } from "lucide-react";
+import { Maximize, Send, Settings, Code, Eye, Menu, Copy, Check, Play, ChevronDown, Bot, CodeXml, Loader2, Home, Book, Puzzle } from "lucide-react";
 import { MonacoEditor } from "@/components/monaco-editor";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { askTheTutor, AskTheTutorInput } from "@/ai/flows/ask-the-tutor";
 import { useToast } from "@/hooks/use-toast";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 
 const languages = [
@@ -241,14 +248,29 @@ export default function CodingPage() {
               <div className="flex-1 relative flex flex-col" style={{minHeight: 0}}>
                 <div className="bg-[#1e1e1e] p-2 flex justify-between items-center text-white">
                       <div className="flex items-center gap-2">
-                          <Tooltip>
+                          <DropdownMenu>
+                            <Tooltip>
                               <TooltipTrigger asChild>
+                                <DropdownMenuTrigger asChild>
                                   <Button variant="ghost" size="icon" className="text-white hover:bg-white/10"><Menu className="h-4 w-4" /></Button>
+                                </DropdownMenuTrigger>
                               </TooltipTrigger>
                               <TooltipContent>
-                                  <p>Menu</p>
+                                <p>Menu</p>
                               </TooltipContent>
-                          </Tooltip>
+                            </Tooltip>
+                             <DropdownMenuContent className="w-48">
+                                <DropdownMenuItem asChild>
+                                  <Link href="/"><Home className="mr-2 h-4 w-4" /><span>Home</span></Link>
+                                </DropdownMenuItem>
+                                <DropdownMenuItem asChild>
+                                  <Link href="/learn"><Book className="mr-2 h-4 w-4" /><span>Learn/Practice</span></Link>
+                                </DropdownMenuItem>
+                                <DropdownMenuItem asChild>
+                                  <Link href="/quiz"><Puzzle className="mr-2 h-4 w-4" /><span>Quiz</span></Link>
+                                </DropdownMenuItem>
+                             </DropdownMenuContent>
+                          </DropdownMenu>
                           <Tooltip>
                               <TooltipTrigger asChild>
                                   <Button variant="ghost" size="icon" className="text-white hover:bg-white/10"><Code className="h-4 w-4" /></Button>
