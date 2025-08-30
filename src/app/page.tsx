@@ -17,6 +17,14 @@ const motivationalQuotes = [
   "Programs must be written for people to read, and only incidentally for machines to execute.",
 ];
 
+const languageSlugs: { [key: string]: string } = {
+  "C": "c",
+  "Python": "python",
+  "C++": "cpp",
+  "Ruby": "ruby",
+  "Rust": "rust",
+};
+
 export default function Home() {
   const [quote, setQuote] = useState("");
   const [learningLanguage, setLearningLanguage] = useState<string | null>(null);
@@ -41,6 +49,8 @@ export default function Home() {
         window.removeEventListener('storage', handleStorageChange);
     };
   }, []);
+
+  const continueLearningLink = learningLanguage ? `/learn/${languageSlugs[learningLanguage]}` : "/learn";
 
   return (
     <div className="flex flex-col min-h-screen bg-background">
@@ -71,7 +81,7 @@ export default function Home() {
                   Jump back into your last lesson and keep making progress on your coding journey.
                 </CardDescription>
                 <div className="pt-6">
-                  <Link href="/learn" className="w-full">
+                  <Link href={continueLearningLink} className="w-full">
                      <Button className="w-full bg-black text-white hover:bg-black/80">
                        {learningLanguage ? `Continue with ${learningLanguage}` : 'Go to Lessons'}
                        <ArrowRight className="ml-2 h-5 w-5" />
