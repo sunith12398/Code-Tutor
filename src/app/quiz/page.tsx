@@ -154,25 +154,27 @@ export default function QuizPage() {
       <Header />
       <main className="flex-1 container mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 flex items-center justify-center">
         <div className="w-full max-w-2xl">
-          <div className="text-center">
-            <div className="flex justify-center items-center gap-4 mb-2">
+          <div className="relative mb-8">
+             <div className="absolute top-0 left-0">
+                <Select onValueChange={(value) => handleLanguageChange(value as LanguageKey)} defaultValue={selectedLanguage}>
+                  <SelectTrigger className="w-32">
+                    <SelectValue placeholder="Language" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {languages.map((lang) => (
+                      <SelectItem key={lang.value} value={lang.value}>
+                        {lang.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+             </div>
+            <div className="text-center">
               <h1 className="text-3xl font-bold">{languages.find(l => l.value === selectedLanguage)?.label} Quiz</h1>
-              <Select onValueChange={(value) => handleLanguageChange(value as LanguageKey)} defaultValue={selectedLanguage}>
-                <SelectTrigger className="w-32">
-                  <SelectValue placeholder="Language" />
-                </SelectTrigger>
-                <SelectContent>
-                  {languages.map((lang) => (
-                    <SelectItem key={lang.value} value={lang.value}>
-                      {lang.label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <p className="text-muted-foreground mt-2">
+                Test your knowledge with these multiple-choice questions.
+              </p>
             </div>
-            <p className="text-muted-foreground mt-2">
-              Test your knowledge with these multiple-choice questions.
-            </p>
           </div>
           <div className="flex items-center justify-center pt-8">
               <Button onClick={handlePrevQuestion} disabled={currentQuestionIndex === 0} variant="ghost" size="icon">
