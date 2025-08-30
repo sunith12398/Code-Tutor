@@ -100,30 +100,6 @@ export default function CodingPage() {
     setCode(defaultCode[lang]);
   };
 
-  const handleCopyCode = () => {
-    navigator.clipboard.writeText(code).then(() => {
-        toast({ title: "Code copied to clipboard!" });
-    });
-  }
-
-    const handleCutCode = () => {
-        navigator.clipboard.writeText(code).then(() => {
-            setCode("");
-            toast({ title: "Code cut to clipboard!" });
-        });
-    }
-
-    const handlePasteCode = async () => {
-        const text = await navigator.clipboard.readText();
-        if (text) {
-            // A simple implementation might just append or replace.
-            // For a better UX, you might want to insert at the cursor position,
-            // which requires more complex state management with the editor instance.
-            setCode(currentCode => currentCode + text);
-            toast({ title: "Code pasted from clipboard!" });
-        }
-    }
-
   const handleAskAi = async () => {
     if (!aiQuestion.trim()) return;
     setIsLoadingAi(true);
@@ -169,7 +145,7 @@ export default function CodingPage() {
         <Header />
         <div className="flex-1 grid grid-cols-1 md:grid-cols-12 gap-4 p-4 overflow-hidden">
           {/* Left Column: AI Tutor */}
-          <div className="flex flex-col h-full md:col-span-3">
+          <div className="flex flex-col h-full md:col-span-4">
             <Card className="flex-1 flex flex-col h-full overflow-hidden">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
@@ -228,7 +204,7 @@ export default function CodingPage() {
           </div>
 
           {/* Right Column: Coding Environment */}
-          <div className="flex flex-col h-full md:col-span-9">
+          <div className="flex flex-col h-full md:col-span-8">
             <Card className="flex-1 flex flex-col">
               <CardHeader className="flex-row items-center justify-between border-b p-4">
                 <div className="flex items-center gap-4">
@@ -289,30 +265,6 @@ export default function CodingPage() {
                                 </DropdownMenuItem>
                              </DropdownMenuContent>
                           </DropdownMenu>
-                          <Tooltip>
-                            <TooltipTrigger asChild>
-                                <Button variant="ghost" size="icon" className="text-white hover:bg-white/10" onClick={handleCutCode}>
-                                    <Clipboard className="h-4 w-4" />
-                                </Button>
-                            </TooltipTrigger>
-                            <TooltipContent><p>Cut</p></TooltipContent>
-                          </Tooltip>
-                          <Tooltip>
-                            <TooltipTrigger asChild>
-                                <Button variant="ghost" size="icon" className="text-white hover:bg-white/10" onClick={handleCopyCode}>
-                                    <ClipboardCopy className="h-4 w-4" />
-                                </Button>
-                            </TooltipTrigger>
-                            <TooltipContent><p>Copy</p></TooltipContent>
-                          </Tooltip>
-                          <Tooltip>
-                            <TooltipTrigger asChild>
-                                <Button variant="ghost" size="icon" className="text-white hover:bg-white/10" onClick={handlePasteCode}>
-                                    <ClipboardPaste className="h-4 w-4" />
-                                </Button>
-                            </TooltipTrigger>
-                            <TooltipContent><p>Paste</p></TooltipContent>
-                          </Tooltip>
                       </div>
                       <div className="flex items-center gap-2">
                            <Tooltip>
@@ -345,20 +297,8 @@ export default function CodingPage() {
                       />
                   </div>
                   <div className="h-2/5 flex flex-col bg-[#1e1e1e] text-white">
-                      <div className="p-2 border-b border-gray-700 flex justify-between items-center">
+                      <div className="p-2 border-b border-gray-700">
                           <h3 className="text-sm font-semibold">Output</h3>
-                          {output && (
-                            <Tooltip>
-                                <TooltipTrigger asChild>
-                                    <Button variant="ghost" size="icon" className="h-6 w-6 text-gray-400 hover:text-white hover:bg-white/10" onClick={() => setOutput("")}>
-                                        <XCircle className="h-4 w-4" />
-                                    </Button>
-                                </TooltipTrigger>
-                                <TooltipContent>
-                                    <p>Clear Output</p>
-                                </TooltipContent>
-                            </Tooltip>
-                          )}
                       </div>
                       <div className="flex-1 p-4 font-mono text-sm overflow-auto">
                         {output ? <pre>{output}</pre> : <span className="text-gray-500">Click "Run" to see the output.</span>}
@@ -376,3 +316,5 @@ export default function CodingPage() {
     </TooltipProvider>
   );
 }
+
+    
