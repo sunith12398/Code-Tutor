@@ -51,47 +51,75 @@ const languages = [
 ];
 
 const topicsByLanguage = {
+    c: {
+        name: "C",
+        topics: [
+            { name: "Hello World", completed: true },
+            { name: "Variables & Data Types", completed: true },
+            { name: "Operators", completed: true },
+            { name: "Control Flow", completed: false },
+            { name: "Functions", completed: false },
+            { name: "Arrays & Strings", completed: false },
+            { name: "Pointers", completed: false },
+            { name: "Structs", completed: false },
+            { name: "File I/O", completed: false },
+            { name: "Dynamic Memory Allocation", completed: false },
+        ]
+    },
     python: {
         name: "Python",
         topics: [
-            { name: "Arrays", completed: true },
-            { name: "Strings", completed: true },
-            { name: "Variables", completed: true },
-            { name: "Linked List", completed: false },
-            { name: "Tuple", completed: false },
-            { name: "Class", completed: false },
+            { name: "Variables & Types", completed: true },
+            { name: "Lists", completed: true },
+            { name: "Dictionaries", completed: true },
             { name: "Functions", completed: false },
+            { name: "Classes", completed: false },
+            { name: "Modules", completed: false },
+            { name: "File I/O", completed: false },
+            { name: "Exceptions", completed: false },
+            { name: "Decorators", completed: false },
+            { name: "Generators", completed: false },
         ]
     },
     cpp: {
         name: "C++",
         topics: [
-            { name: "Pointers", completed: true },
-            { name: "Classes", completed: false },
-            { name: "Inheritance", completed: false },
-        ]
-    },
-    c: {
-        name: "C",
-        topics: [
-            { name: "Hello World", completed: true },
             { name: "Variables", completed: true },
+            { name: "Functions", completed: true },
+            { name: "Classes", completed: true },
             { name: "Pointers", completed: false },
+            { name: "Inheritance", completed: false },
+            { name: "Polymorphism", completed: false },
+            { name: "Templates", completed: false },
+            { name: "STL Containers", completed: false },
+            { name: "Exception Handling", completed: false },
         ]
     },
     ruby: {
         name: "Ruby",
         topics: [
-            { name: "Blocks", completed: true },
-            { name: "Modules", completed: false },
+            { name: "Variables & Constants", completed: true },
+            { name: "Methods", completed: true },
+            { name: "Classes & Objects", completed: false },
+            { name: "Blocks", completed: false },
+            { name: "Modules & Mixins", completed: false },
+            { name: "Enumerable", completed: false },
+            { name: "Hashes", completed: false },
+            { name: "Gems", completed: false },
         ]
     },
     rust: {
         name: "Rust",
         topics: [
-            { name: "Ownership", completed: true },
-            { name: "Borrowing", completed: false },
+            { name: "Variables & Mutability", completed: true },
+            { name: "Data Types", completed: true },
+            { name: "Functions", completed: false },
+            { name: "Ownership", completed: false },
+            { name: "Structs", completed: false },
+            { name: "Enums & Pattern Matching", completed: false },
+            { name: "Traits", completed: false },
             { name: "Lifetimes", completed: false },
+            { name: "Error Handling", completed: false },
         ]
     }
 }
@@ -144,7 +172,7 @@ export default function LearnPage() {
           <div className="flex flex-1">
               <Sidebar variant="inset" collapsible="icon" className="md:border-r">
                 <SidebarContent>
-                    <Accordion type="single" collapsible value={hoveredLanguage || ""} className="w-full">
+                    <Accordion type="single" collapsible className="w-full">
                        {hoveredLanguage ? (
                            <LanguageProgress langKey={hoveredLanguage} langData={topicsByLanguage[hoveredLanguage]} />
                        ) : (
