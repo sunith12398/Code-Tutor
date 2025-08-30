@@ -6,44 +6,98 @@ import { Header } from "@/components/layout/header";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
-const quizData = [
-  {
-    id: 1,
-    question: "Which symbol is used to end a statement in C++?",
-    options: ["Full Stop", "Colon", "Semicolon", "Comma"],
-    answer: "Semicolon",
-  },
-  {
-    id: 2,
-    question: "What is the size of an integer in C++?",
-    options: ["2 bytes", "4 bytes", "8 bytes", "Depends on the compiler"],
-    answer: "Depends on the compiler",
-  },
-  {
-    id: 3,
-    question: "Which of the following is not a valid C++ keyword?",
-    options: ["int", "double", "string", "main"],
-    answer: "string",
-  },
-  {
-    id: 4,
-    question: "What does STL stand for in C++?",
-    options: ["Standard Template Library", "Static Type Language", "Simple Task List", "Standard Type Library"],
-    answer: "Standard Template Library",
-  },
-  {
-    id: 5,
-    question: "Which operator is used to access the value at an address stored in a pointer variable?",
-    options: ["*", "&", "->", "."],
-    answer: "*",
-  },
+const languages = [
+  { value: "cpp", label: "C++" },
+  { value: "python", label: "Python" },
+  { value: "rust", label: "Rust" },
 ];
 
+const quizData = {
+  cpp: [
+    {
+      id: 1,
+      question: "Which symbol is used to end a statement in C++?",
+      options: ["Full Stop", "Colon", "Semicolon", "Comma"],
+      answer: "Semicolon",
+    },
+    {
+      id: 2,
+      question: "What is the size of an integer in C++?",
+      options: ["2 bytes", "4 bytes", "8 bytes", "Depends on the compiler"],
+      answer: "Depends on the compiler",
+    },
+    {
+      id: 3,
+      question: "Which of the following is not a valid C++ keyword?",
+      options: ["int", "double", "string", "main"],
+      answer: "string",
+    },
+    {
+      id: 4,
+      question: "What does STL stand for in C++?",
+      options: ["Standard Template Library", "Static Type Language", "Simple Task List", "Standard Type Library"],
+      answer: "Standard Template Library",
+    },
+    {
+      id: 5,
+      question: "Which operator is used to access the value at an address stored in a pointer variable?",
+      options: ["*", "&", "->", "."],
+      answer: "*",
+    },
+  ],
+  python: [
+    {
+      id: 1,
+      question: "What is the output of `print(2 ** 3)`?",
+      options: ["6", "8", "9", "12"],
+      answer: "8",
+    },
+    {
+      id: 2,
+      question: "Which of the following is used to define a function in Python?",
+      options: ["function", "def", "func", "define"],
+      answer: "def",
+    },
+    {
+      id: 3,
+      question: "Which data type is immutable in Python?",
+      options: ["List", "Dictionary", "Set", "Tuple"],
+      answer: "Tuple",
+    },
+  ],
+  rust: [
+      {
+        id: 1,
+        question: "What is the package manager for Rust?",
+        options: ["npm", "pip", "cargo", "rustup"],
+        answer: "cargo",
+      },
+      {
+        id: 2,
+        question: "Which keyword is used to declare a variable in Rust?",
+        options: ["let", "var", "const", "mut"],
+        answer: "let",
+      },
+  ]
+};
+
+type LanguageKey = keyof typeof quizData;
+
 export default function QuizPage() {
+  const [selectedLanguage, setSelectedLanguage] = useState<LanguageKey>("cpp");
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
-  const totalQuestions = quizData.length;
+
+  const currentQuiz = quizData[selectedLanguage];
+  const totalQuestions = currentQuiz.length;
+
+  const handleLanguageChange = (lang: LanguageKey) => {
+    setSelectedLanguage(lang);
+    setCurrentQuestionIndex(0);
+    setSelectedAnswer(null);
+  }
 
   const handleSelectAnswer = (option: string) => {
     setSelectedAnswer(option);
@@ -63,7 +117,7 @@ export default function QuizPage() {
     }
   };
   
-  const currentQuestion = quizData[currentQuestionIndex];
+  const currentQuestion = currentQuiz[currentQuestionIndex];
 
   return (
     <div className="flex flex-col min-h-screen bg-background">
@@ -71,7 +125,21 @@ export default function QuizPage() {
       <main className="flex-1 container mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 flex items-center justify-center">
         <div className="w-full max-w-2xl">
           <div className="text-center">
-            <h1 className="text-3xl font-bold">C++ Quiz</h1>
+            <div className="flex justify-center items-center gap-4 mb-2">
+              <h1 className="text-3xl font-bold">{languages.find(l => l.value === selectedLanguage)?.label} Quiz</h1>
+              <Select onValueChange={(value) => handleLanguageChange(value as LanguageKey)} defaultValue={selectedLanguage}>
+                <SelectTrigger className="w-32">
+                  <SelectValue placeholder="Language" />
+                </SelectTrigger>
+                <SelectContent>
+                  {languages.map((lang) => (
+                    <SelectItem key={lang.value} value={lang.value}>
+                      {lang.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
             <p className="text-muted-foreground mt-2">
               Test your knowledge with these multiple-choice questions.
             </p>
