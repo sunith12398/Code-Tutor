@@ -265,7 +265,7 @@ export default function CodingPage() {
               </CardHeader>
               <div className="flex-1 relative flex flex-col" style={{minHeight: 0}}>
                 <div className="bg-[#1e1e1e] p-2 flex justify-between items-center text-white">
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-1">
                           <DropdownMenu>
                             <Tooltip>
                               <TooltipTrigger asChild>
@@ -289,32 +289,30 @@ export default function CodingPage() {
                                 </DropdownMenuItem>
                              </DropdownMenuContent>
                           </DropdownMenu>
-                          <DropdownMenu>
-                            <Tooltip>
-                              <TooltipTrigger asChild>
-                                <DropdownMenuTrigger asChild>
-                                  <Button variant="ghost" size="sm" className="text-white hover:bg-white/10 px-3"><Edit className="h-4 w-4 mr-2" />Edit</Button>
-                                </DropdownMenuTrigger>
-                              </TooltipTrigger>
-                              <TooltipContent>
-                                <p>Edit Menu</p>
-                              </TooltipContent>
-                            </Tooltip>
-                             <DropdownMenuContent className="w-48">
-                                <DropdownMenuItem onClick={handleCutCode}>
-                                    <Clipboard className="mr-2 h-4 w-4" />
-                                    <span>Cut</span>
-                                </DropdownMenuItem>
-                                <DropdownMenuItem onClick={handleCopyCode}>
-                                    <ClipboardCopy className="mr-2 h-4 w-4" />
-                                    <span>Copy</span>
-                                </DropdownMenuItem>
-                                <DropdownMenuItem onClick={handlePasteCode}>
-                                    <ClipboardPaste className="mr-2 h-4 w-4" />
-                                    <span>Paste</span>
-                                </DropdownMenuItem>
-                             </DropdownMenuContent>
-                          </DropdownMenu>
+                          <Tooltip>
+                            <TooltipTrigger asChild>
+                                <Button variant="ghost" size="icon" className="text-white hover:bg-white/10" onClick={handleCutCode}>
+                                    <Clipboard className="h-4 w-4" />
+                                </Button>
+                            </TooltipTrigger>
+                            <TooltipContent><p>Cut</p></TooltipContent>
+                          </Tooltip>
+                          <Tooltip>
+                            <TooltipTrigger asChild>
+                                <Button variant="ghost" size="icon" className="text-white hover:bg-white/10" onClick={handleCopyCode}>
+                                    <ClipboardCopy className="h-4 w-4" />
+                                </Button>
+                            </TooltipTrigger>
+                            <TooltipContent><p>Copy</p></TooltipContent>
+                          </Tooltip>
+                          <Tooltip>
+                            <TooltipTrigger asChild>
+                                <Button variant="ghost" size="icon" className="text-white hover:bg-white/10" onClick={handlePasteCode}>
+                                    <ClipboardPaste className="h-4 w-4" />
+                                </Button>
+                            </TooltipTrigger>
+                            <TooltipContent><p>Paste</p></TooltipContent>
+                          </Tooltip>
                       </div>
                       <div className="flex items-center gap-2">
                            <Tooltip>
