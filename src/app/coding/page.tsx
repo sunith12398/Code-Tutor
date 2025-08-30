@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { Maximize, Send, Settings, Code, Eye, Menu, Copy, Check, Play, ChevronDown, Bot, CodeXml, Loader2, Home, Book, Puzzle, Clipboard, ClipboardCopy, ClipboardPaste, XCircle, Edit, Scissors, Files } from "lucide-react";
+import { Maximize, Send, Settings, Code, Eye, Menu, Copy, Check, Play, ChevronDown, Bot, CodeXml, Loader2, Home, Book, Puzzle, Clipboard, ClipboardCopy, ClipboardPaste, XCircle, Edit, Scissors, Files, EyeOff, BookOpen } from "lucide-react";
 import { MonacoEditor, MonacoEditorRef } from "@/components/monaco-editor";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { askTheTutor, AskTheTutorInput } from "@/ai/flows/ask-the-tutor";
@@ -18,9 +18,10 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuTrigger,
   DropdownMenuSeparator,
+  DropdownMenuCheckboxItem,
 } from "@/components/ui/dropdown-menu";
+import { cn } from "@/lib/utils";
 
 
 const languages = [
@@ -91,6 +92,8 @@ export default function CodingPage() {
   const [aiQuestion, setAiQuestion] = useState("");
   const [isLoadingAi, setIsLoadingAi] = useState(false);
   const [aiGeneratedCode, setAiGeneratedCode] = useState("");
+  const [showMinimap, setShowMinimap] = useState(false);
+  const [showOutput, setShowOutput] = useState(true);
   const { toast } = useToast();
   const editorRef = useRef<MonacoEditorRef>(null);
 
@@ -287,6 +290,26 @@ export default function CodingPage() {
                                 <DropdownMenuItem onSelect={() => handleEditorAction('paste')}><ClipboardPaste className="mr-2 h-4 w-4" /><span>Paste</span></DropdownMenuItem>
                              </DropdownMenuContent>
                           </DropdownMenu>
+                          <DropdownMenu>
+                            <Tooltip>
+                              <TooltipTrigger asChild>
+                                <DropdownMenuTrigger asChild>
+                                  <Button variant="ghost" size="sm" className="text-white hover:bg-white/10 px-3"><Eye className="h-4 w-4 mr-2" />View</Button>
+                                </DropdownMenuTrigger>
+                              </TooltipTrigger>
+                              <TooltipContent>
+                                <p>View Menu</p>
+                              </TooltipContent>
+                            </Tooltip>
+                             <DropdownMenuContent className="w-48">
+                                <DropdownMenuCheckboxItem checked={showMinimap} onCheckedChange={setShowMinimap}>
+                                  <BookOpen className="mr-2 h-4 w-4" /><span>Code Overview</span>
+                                </DropdownMenuCheckboxItem>
+                                <DropdownMenuCheckboxItem checked={showOutput} onCheckedChange={setShowOutput}>
+                                  <Eye className="mr-2 h-4 w-4" /><span>Preview Output</span>
+                                </DropdownMenuCheckboxItem>
+                             </DropdownMenuContent>
+                          </DropdownMenu>
                       </div>
                       <div className="flex items-center gap-2">
                            <Tooltip>
@@ -310,23 +333,31 @@ export default function CodingPage() {
                       </div>
                 </div>
                 <div className="flex-1 relative flex flex-col h-full">
-                  <div className="flex-grow relative h-3/5">
+                  <div className={cn("flex-grow relative", showOutput ? "h-3/5" : "h-full")}>
                       <MonacoEditor 
                           ref={editorRef}
                           language={selectedLanguage}
                           value={code}
                           onChange={(value) => setCode(value || "")}
-                          options={{ theme: 'vs-dark', minimap: { enabled: false } }}
+                          options={{ 
+                            theme: 'vs-dark', 
+                            minimap: { enabled: showMinimap } 
+                          }}
                       />
                   </div>
-                  <div className="h-2/5 flex flex-col bg-[#1e1e1e] text-white">
-                      <div className="p-2 border-b border-gray-700">
-                          <h3 className="text-sm font-semibold">Output</h3>
-                      </div>
-                      <div className="flex-1 p-4 font-mono text-sm overflow-auto">
-                        {output ? <pre>{output}</pre> : <span className="text-gray-500">Click "Run" to see the output.</span>}
-                      </div>
-                  </div>
+                  {showOutput && (
+                    <div className="h-2/5 flex flex-col bg-[#1e1e1e] text-white">
+                        <div className="p-2 border-b border-gray-700 flex justify-between items-center">
+                            <h3 className="text-sm font-semibold">Output</h3>
+                             <Button variant="ghost" size="sm" onClick={() => setOutput("")} className="text-white hover:bg-white/10">
+                                <XCircle className="mr-2 h-4 w-4" /> Clear
+                             </Button>
+                        </div>
+                        <div className="flex-1 p-4 font-mono text-sm overflow-auto">
+                          {output ? <pre>{output}</pre> : <span className="text-gray-500">Click "Run" to see the output.</span>}
+                        </div>
+                    </div>
+                  )}
                 </div>
               </div>
               <div className="p-4 border-t flex justify-end">
@@ -339,3 +370,5 @@ export default function CodingPage() {
     </TooltipProvider>
   );
 }
+
+    
