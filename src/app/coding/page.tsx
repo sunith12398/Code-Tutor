@@ -222,12 +222,7 @@ export default function CodingPage() {
           {/* Right Column: Coding Environment */}
           <div className="flex flex-col h-full md:col-span-9">
             <Card className="flex-1 flex flex-col">
-              <CardHeader className="flex-row items-center justify-between border-b p-4">
-                <div className="flex items-center gap-4">
-                  <h2 className="text-xl font-semibold">
-                    {languages.find(l => l.value === selectedLanguage)?.label} - {selectedTopic}
-                  </h2>
-                </div>
+              <CardHeader className="flex-row items-center justify-end border-b p-4">
                 <div className="flex items-center gap-2">
                   <Select onValueChange={(value) => handleLanguageChange(value as LanguageKey)} defaultValue={selectedLanguage}>
                       <SelectTrigger className="w-32">
@@ -237,18 +232,6 @@ export default function CodingPage() {
                           {languages.map((lang) => (
                           <SelectItem key={lang.value} value={lang.value}>
                               {lang.label}
-                          </SelectItem>
-                          ))}
-                      </SelectContent>
-                  </Select>
-                  <Select onValueChange={setSelectedTopic} value={selectedTopic}>
-                      <SelectTrigger className="w-32">
-                          <SelectValue placeholder="Topic" />
-                      </SelectTrigger>
-                      <SelectContent>
-                          {topics[selectedLanguage].map((topic) => (
-                          <SelectItem key={topic} value={topic}>
-                              {topic}
                           </SelectItem>
                           ))}
                       </SelectContent>
