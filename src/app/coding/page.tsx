@@ -222,24 +222,8 @@ export default function CodingPage() {
           {/* Right Column: Coding Environment */}
           <div className="flex flex-col h-full md:col-span-9">
             <Card className="flex-1 flex flex-col">
-              <CardHeader className="flex-row items-center justify-end border-b p-4">
-                <div className="flex items-center gap-2">
-                  <Select onValueChange={(value) => handleLanguageChange(value as LanguageKey)} defaultValue={selectedLanguage}>
-                      <SelectTrigger className="w-32">
-                          <SelectValue placeholder="Language" />
-                      </SelectTrigger>
-                      <SelectContent>
-                          {languages.map((lang) => (
-                          <SelectItem key={lang.value} value={lang.value}>
-                              {lang.label}
-                          </SelectItem>
-                          ))}
-                      </SelectContent>
-                  </Select>
-                </div>
-              </CardHeader>
               <div className="flex-1 relative flex flex-col" style={{minHeight: 0}}>
-                <div className="bg-[#1e1e1e] p-2 flex justify-between items-center text-white">
+                <div className="bg-[#1e1e1e] p-2 flex justify-between items-center text-white rounded-t-lg">
                       <div className="flex items-center gap-1">
                           <DropdownMenu>
                             <Tooltip>
@@ -303,6 +287,18 @@ export default function CodingPage() {
                           </DropdownMenu>
                       </div>
                       <div className="flex items-center gap-2">
+                          <Select onValueChange={(value) => handleLanguageChange(value as LanguageKey)} defaultValue={selectedLanguage}>
+                            <SelectTrigger className="w-32 bg-[#3c3c3c] border-[#3c3c3c] text-white focus:ring-white/50">
+                                <SelectValue placeholder="Language" />
+                            </SelectTrigger>
+                            <SelectContent className="bg-[#1e1e1e] text-white border-gray-700">
+                                {languages.map((lang) => (
+                                <SelectItem key={lang.value} value={lang.value} className="focus:bg-white/10 focus:text-white">
+                                    {lang.label}
+                                </SelectItem>
+                                ))}
+                            </SelectContent>
+                          </Select>
                            <Tooltip>
                               <TooltipTrigger asChild>
                                   <Button variant="secondary" size="sm" className="bg-green-500 text-white hover:bg-green-600">
@@ -337,7 +333,7 @@ export default function CodingPage() {
                       />
                   </div>
                   {showOutput && (
-                    <div className="h-2/5 flex flex-col bg-[#1e1e1e] text-white">
+                    <div className="h-2/5 flex flex-col bg-[#1e1e1e] text-white rounded-b-lg">
                         <div className="p-2 border-b border-gray-700 flex justify-between items-center">
                             <h3 className="text-sm font-semibold">Output</h3>
                              <Button variant="ghost" size="sm" onClick={() => setOutput("")} className="text-white hover:bg-white/10">
@@ -358,5 +354,3 @@ export default function CodingPage() {
     </TooltipProvider>
   );
 }
-
-    
