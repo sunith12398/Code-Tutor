@@ -454,7 +454,7 @@ export default function QuizPage() {
                   key={option}
                   variant="outline"
                   className={cn(
-                    "h-16 text-lg transition-transform duration-200 hover:scale-105",
+                    "h-auto min-h-[4rem] text-lg whitespace-normal transition-transform duration-200 hover:scale-105 py-2",
                     getButtonClass(option)
                   )}
                   onClick={() => handleSelectAnswer(option)}
