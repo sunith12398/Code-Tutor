@@ -107,7 +107,7 @@ export default function QuizPage() {
                 <Button
                   key={option}
                   variant={selectedAnswer === option ? "default" : "outline"}
-                  className="h-16 text-lg"
+                  className="h-16 text-lg transition-transform duration-200 hover:scale-105"
                   onClick={() => handleSelectAnswer(option)}
                 >
                   {option}
