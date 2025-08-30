@@ -154,12 +154,11 @@ export default function CodingPage() {
             <Card className="flex-1 flex flex-col h-full overflow-hidden">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <Bot className="h-6 w-6 animate-bounce" /> Ask Anything
+                  <Bot className="h-6 w-6" /> Ask Anything
                 </CardTitle>
               </CardHeader>
               <CardContent className="flex-1 flex flex-col justify-between gap-4 overflow-auto">
                   <div className="flex-1 space-y-4 pr-2 overflow-y-auto">
-                      {/* Chat history would go here. Example below: */}
                       {isLoadingAi && !aiResponse && (
                          <div className="p-3 bg-muted rounded-lg text-sm">
                            <div className="flex items-center gap-2 mb-2 font-semibold">

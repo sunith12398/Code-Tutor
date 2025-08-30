@@ -41,8 +41,13 @@ export default function Home() {
     setQuote(motivationalQuotes[Math.floor(Math.random() * motivationalQuotes.length)]);
     
     const lastSelected = localStorage.getItem('selectedLanguage');
-    if (lastSelected) {
+    if (lastSelected && languages.includes(lastSelected)) {
       setLearningLanguage(lastSelected);
+    } else if (languages.length > 0) {
+      // Set a default if nothing is selected or stored value is invalid
+      const defaultLang = languages[0];
+      setLearningLanguage(defaultLang);
+      localStorage.setItem('selectedLanguage', defaultLang);
     }
 
     const handleStorageChange = () => {
