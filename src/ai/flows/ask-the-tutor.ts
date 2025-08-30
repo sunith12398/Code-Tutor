@@ -18,7 +18,7 @@ const AskTheTutorInputSchema = z.object({
 export type AskTheTutorInput = z.infer<typeof AskTheTutorInputSchema>;
 
 const AskTheTutorOutputSchema = z.object({
-  answer: z.string().describe('The answer to the coding question.'),
+  answer: z.string().describe('The answer to the coding question, including a code snippet if applicable.'),
 });
 export type AskTheTutorOutput = z.infer<typeof AskTheTutorOutputSchema>;
 
@@ -30,7 +30,11 @@ const prompt = ai.definePrompt({
   name: 'askTheTutorPrompt',
   input: {schema: AskTheTutorInputSchema},
   output: {schema: AskTheTutorOutputSchema},
-  prompt: `You are a helpful coding tutor. Please answer the following question about {{language}} clearly and concisely.\n\nQuestion: {{{question}}}`,
+  prompt: `You are a helpful coding tutor. Please answer the following question about {{language}} clearly and concisely.
+
+If the question asks for code, provide a code snippet in a markdown block.
+
+Question: {{{question}}}`,
 });
 
 const askTheTutorFlow = ai.defineFlow(
@@ -44,3 +48,5 @@ const askTheTutorFlow = ai.defineFlow(
     return output!;
   }
 );
+
+    

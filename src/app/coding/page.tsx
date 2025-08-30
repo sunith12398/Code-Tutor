@@ -8,9 +8,12 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { Maximize, Send, Settings, Code, Eye, Menu, Copy, Check, Play, ChevronDown, Bot, CodeXml } from "lucide-react";
+import { Maximize, Send, Settings, Code, Eye, Menu, Copy, Check, Play, ChevronDown, Bot, CodeXml, Loader2 } from "lucide-react";
 import { MonacoEditor } from "@/components/monaco-editor";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { askTheTutor, AskTheTutorInput } from "@/ai/flows/ask-the-tutor";
+import { useToast } from "@/hooks/use-toast";
+
 
 const languages = [
   { value: "cpp", label: "C++" },
@@ -77,6 +80,10 @@ export default function CodingPage() {
   const [code, setCode] = useState(defaultCode.cpp);
   const [output, setOutput] = useState("");
   const [aiResponse, setAiResponse] = useState("");
+  const [aiQuestion, setAiQuestion] = useState("");
+  const [isLoadingAi, setIsLoadingAi] = useState(false);
+  const [aiGeneratedCode, setAiGeneratedCode] = useState("");
+  const { toast } = useToast();
 
 
   const handleLanguageChange = (lang: LanguageKey) => {
@@ -87,21 +94,46 @@ export default function CodingPage() {
 
   const handleCopyCode = () => {
     navigator.clipboard.writeText(code).then(() => {
-        // You could show a toast notification here
-        console.log("Code copied!");
+        toast({ title: "Code copied to clipboard!" });
     });
   }
 
-  const handleLoadFromAI = () => {
-      // This is a placeholder. In a real app, you'd get the code from the AI state.
-      const aiGeneratedCode = `// AI generated code for ${selectedLanguage} - ${selectedTopic}
-#include <iostream>
+  const handleAskAi = async () => {
+    if (!aiQuestion.trim()) return;
+    setIsLoadingAi(true);
+    setAiResponse("");
+    setAiGeneratedCode("");
 
-int main() {
-    std::cout << "Hello from AI!" << std::endl;
-    return 0;
-}`;
-      setCode(aiGeneratedCode);
+    try {
+        const selectedLangLabel = languages.find(l => l.value === selectedLanguage)?.label || 'the selected language';
+        const result = await askTheTutor({ question: aiQuestion, language: selectedLangLabel });
+        setAiResponse(result.answer);
+
+        // Simple regex to extract code blocks from markdown
+        const codeBlockRegex = /```[\w]*\n([\s\S]*?)\n```/g;
+        const matches = [...result.answer.matchAll(codeBlockRegex)];
+        if (matches.length > 0) {
+            const extractedCode = matches.map(match => match[1]).join('\n');
+            setAiGeneratedCode(extractedCode);
+        }
+
+    } catch (error) {
+        console.error(error);
+        toast({
+            variant: "destructive",
+            title: "AI Error",
+            description: "There was an error getting a response from the AI.",
+        });
+    } finally {
+        setIsLoadingAi(false);
+    }
+  }
+
+  const handleLoadFromAI = () => {
+      if (aiGeneratedCode) {
+          setCode(aiGeneratedCode);
+          toast({ title: "Code loaded from AI response." });
+      }
   }
 
 
@@ -119,18 +151,32 @@ int main() {
                 </CardTitle>
               </CardHeader>
               <CardContent className="flex-1 flex flex-col justify-between gap-4 overflow-auto">
-                  <div className="flex-1 space-y-4">
+                  <div className="flex-1 space-y-4 pr-2 overflow-y-auto">
                       {/* Chat history would go here. Example below: */}
+                      {isLoadingAi && !aiResponse && (
+                         <div className="p-3 bg-muted rounded-lg text-sm">
+                           <div className="flex items-center gap-2 mb-2 font-semibold">
+                               <Bot className="h-5 w-5" /> AI is thinking...
+                            </div>
+                            <div className="space-y-2">
+                                <div className="h-3 bg-muted-foreground/20 rounded w-5/6 animate-pulse"></div>
+                                <div className="h-3 bg-muted-foreground/20 rounded w-full animate-pulse"></div>
+                                <div className="h-3 bg-muted-foreground/20 rounded w-3/4 animate-pulse"></div>
+                            </div>
+                         </div>
+                      )}
                       {aiResponse && (
                           <div className="p-3 bg-muted rounded-lg text-sm">
                             <div className="flex items-center gap-2 mb-2 font-semibold">
                                <Bot className="h-5 w-5" /> AI Response
                             </div>
-                            <p>{aiResponse}</p>
-                            <Button variant="outline" size="sm" className="mt-2" onClick={handleLoadFromAI}>
-                                <CodeXml className="mr-2 h-4 w-4" />
-                                Load Code
-                            </Button>
+                            <p className="whitespace-pre-wrap">{aiResponse}</p>
+                            {aiGeneratedCode && (
+                                <Button variant="outline" size="sm" className="mt-2" onClick={handleLoadFromAI}>
+                                    <CodeXml className="mr-2 h-4 w-4" />
+                                    Load Code
+                                </Button>
+                            )}
                           </div>
                       )}
                   </div>
@@ -138,9 +184,18 @@ int main() {
                   <Textarea
                       placeholder="Ask the AI a question..."
                       className="pr-12 h-12"
+                      value={aiQuestion}
+                      onChange={(e) => setAiQuestion(e.target.value)}
+                      onKeyDown={(e) => {
+                          if (e.key === 'Enter' && !e.shiftKey) {
+                              e.preventDefault();
+                              handleAskAi();
+                          }
+                      }}
+                      disabled={isLoadingAi}
                   />
-                  <Button variant="ghost" size="icon" className="absolute right-2 top-1/2 -translate-y-1/2">
-                      <Send className="h-5 w-5" />
+                  <Button variant="ghost" size="icon" className="absolute right-2 top-1/2 -translate-y-1/2" onClick={handleAskAi} disabled={isLoadingAi}>
+                      {isLoadingAi ? <Loader2 className="h-5 w-5 animate-spin" /> : <Send className="h-5 w-5" />}
                   </Button>
                   </div>
               </CardContent>
@@ -279,3 +334,5 @@ int main() {
     </TooltipProvider>
   );
 }
+
+    
