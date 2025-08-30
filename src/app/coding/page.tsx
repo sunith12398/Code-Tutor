@@ -50,7 +50,8 @@ const defaultCode = {
 
 int main() {
     // Your code here
-    
+    int myNumber = 42;
+    std::cout << myNumber;
     return 0;
 }`,
     c: `// Welcome to the C Hello World challenge!
@@ -60,33 +61,43 @@ int main() {
 
 int main() {
     // Your code here
-    
+    printf("Hello, World!");
     return 0;
 }`,
     python: `# Welcome to the Python Hello World challenge!
 # Print "Hello, World!" to the console.
 
 # Your code here
+print("Hello, World!")
 `,
     ruby: `# Welcome to the Ruby Hello World challenge!
 # Print "Hello, World!" to the console.
 
 # Your code here
+puts "Hello, World!"
 `,
     rust: `// Welcome to the Rust Hello World challenge!
 // Print "Hello, World!" to the console.
 
 fn main() {
     // Your code here
+    println!("Hello, World!");
 }
 `,
+}
+
+const expectedOutput: { [key in LanguageKey]: { code: string, output: string } } = {
+    cpp: { code: defaultCode.cpp, output: "42" },
+    c: { code: defaultCode.c, output: "Hello, World!" },
+    python: { code: defaultCode.python, output: "Hello, World!" },
+    ruby: { code: defaultCode.ruby, output: "Hello, World!" },
+    rust: { code: defaultCode.rust, output: "Hello, World!" },
 }
 
 type LanguageKey = keyof typeof topics;
 
 export default function CodingPage() {
   const [selectedLanguage, setSelectedLanguage] = useState<LanguageKey>("cpp");
-  const [selectedTopic, setSelectedTopic] = useState(topics["cpp"][0]);
   const [code, setCode] = useState(defaultCode.cpp);
   const [output, setOutput] = useState("");
   const [aiResponse, setAiResponse] = useState("");
@@ -101,8 +112,18 @@ export default function CodingPage() {
 
   const handleLanguageChange = (lang: LanguageKey) => {
     setSelectedLanguage(lang);
-    setSelectedTopic(topics[lang][0]);
     setCode(defaultCode[lang]);
+    setOutput("");
+  };
+
+  const handleRunCode = () => {
+      const trimmedCode = code.trim();
+      const expected = expectedOutput[selectedLanguage];
+      if (trimmedCode === expected.code.trim()) {
+          setOutput(`> ${expected.output}`);
+      } else {
+          setOutput("> Output for custom code is not supported yet.\n> Try running the default example.");
+      }
   };
 
   const handleAskAi = async () => {
@@ -301,7 +322,7 @@ export default function CodingPage() {
                           </Select>
                            <Tooltip>
                               <TooltipTrigger asChild>
-                                  <Button variant="secondary" size="sm" className="bg-green-500 text-white hover:bg-green-600">
+                                  <Button variant="secondary" size="sm" className="bg-green-500 text-white hover:bg-green-600" onClick={handleRunCode}>
                                     <Play className="mr-2 h-4 w-4" /> Run
                                   </Button>
                               </TooltipTrigger>
@@ -354,3 +375,5 @@ export default function CodingPage() {
     </TooltipProvider>
   );
 }
+
+    
