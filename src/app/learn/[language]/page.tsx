@@ -47,9 +47,7 @@ const topics = {
 
 type LanguageKey = keyof typeof languageData;
 
-export default function LanguagePage({ params }: { params: { language: string } }) {
-  const language = params.language;
-  
+export default function LanguagePage({ params: { language } }: { params: { language: string } }) {
   if (!languageData[language as LanguageKey]) {
     notFound();
   }
