@@ -147,7 +147,7 @@ export default function CodingPage() {
             <Card className="flex-1 flex flex-col h-full overflow-hidden">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <Bot className="h-6 w-6" /> Ask Anything
+                  <Bot className="h-6 w-6 animate-pulse" /> Ask Anything
                 </CardTitle>
               </CardHeader>
               <CardContent className="flex-1 flex flex-col justify-between gap-4 overflow-auto">
@@ -334,5 +334,3 @@ export default function CodingPage() {
     </TooltipProvider>
   );
 }
-
-    
