@@ -48,13 +48,11 @@ const topics = {
 type LanguageKey = keyof typeof languageData;
 
 export default function LanguagePage({ params }: { params: { language: string } }) {
-  const { language } = params;
-
-  if (!languageData[language as LanguageKey]) {
+  if (!languageData[params.language as LanguageKey]) {
     notFound();
   }
 
-  const lang = languageData[language as LanguageKey];
+  const lang = languageData[params.language as LanguageKey];
 
   return (
     <div className="flex flex-col min-h-screen bg-background">
