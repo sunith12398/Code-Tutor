@@ -57,9 +57,9 @@ const quizData = {
     },
     {
       id: 7,
-      question: "What is the difference between `++i` and `i++`?",
-      options: ["No difference", "`++i` increments then returns, `i++` returns then increments", "`i++` is faster", "`++i` is for integers only"],
-      answer: "`++i` increments then returns, `i++` returns then increments",
+      question: "What is the difference between `++i` and ``i++`?",
+      options: ["No difference", "``i increments then returns, `i++` returns then increments", "`i++` is faster", "``i is for integers only"],
+      answer: "``i increments then returns, `i++` returns then increments",
     },
     {
       id: 8,
@@ -368,21 +368,21 @@ export default function QuizPage() {
   
   const currentQuestion = currentQuiz[currentQuestionIndex];
 
-  const getButtonClass = (option: string) => {
+  const getOptionClass = (option: string) => {
     if (selectedAnswer === null) {
-      return "outline";
+      return "border-border bg-card hover:bg-accent hover:border-primary cursor-pointer";
     }
 
     const isCorrect = option === currentQuestion.answer;
     const isSelected = option === selectedAnswer;
 
     if (isCorrect) {
-      return "bg-green-500 text-white hover:bg-green-600";
+      return "bg-green-100 border-green-500 text-green-800 dark:bg-green-900/30 dark:text-green-400";
     }
     if (isSelected && !isCorrect) {
-      return "bg-red-500 text-white hover:bg-red-600";
+      return "bg-red-100 border-red-500 text-red-800 dark:bg-red-900/30 dark:text-red-400";
     }
-    return "outline";
+    return "border-border bg-card text-muted-foreground cursor-not-allowed";
   };
 
   return (
@@ -449,19 +449,20 @@ export default function QuizPage() {
           <div className="text-center py-8">
             <h2 className="text-2xl font-bold mb-8">{currentQuestion.question}</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {currentQuestion.options.map((option) => (
-                <Button
+              {currentQuestion.options.map((option, index) => (
+                <div
                   key={option}
-                  variant="outline"
                   className={cn(
-                    "h-auto min-h-[4rem] text-lg whitespace-normal transition-transform duration-200 hover:scale-105 py-2",
-                    getButtonClass(option)
+                    "h-auto min-h-[4rem] rounded-lg border-2 p-4 flex items-center justify-start text-left transition-all duration-200",
+                    getOptionClass(option)
                   )}
                   onClick={() => handleSelectAnswer(option)}
-                  disabled={selectedAnswer !== null}
                 >
-                  {option}
-                </Button>
+                  <div className="flex items-center">
+                    <div className="font-bold mr-4">{String.fromCharCode(65 + index)}</div>
+                    <div className="flex-1">{option}</div>
+                  </div>
+                </div>
               ))}
             </div>
           </div>
@@ -473,3 +474,5 @@ export default function QuizPage() {
     </div>
   );
 }
+
+    
