@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Header } from "@/components/layout/header";
@@ -9,8 +9,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { Maximize, Send, Settings, Code, Eye, Menu, Copy, Check, Play, ChevronDown, Bot, CodeXml, Loader2, Home, Book, Puzzle, Clipboard, ClipboardCopy, ClipboardPaste, XCircle, Edit } from "lucide-react";
-import { MonacoEditor } from "@/components/monaco-editor";
+import { Maximize, Send, Settings, Code, Eye, Menu, Copy, Check, Play, ChevronDown, Bot, CodeXml, Loader2, Home, Book, Puzzle, Clipboard, ClipboardCopy, ClipboardPaste, XCircle, Edit, Scissors, Files } from "lucide-react";
+import { MonacoEditor, MonacoEditorRef } from "@/components/monaco-editor";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { askTheTutor, AskTheTutorInput } from "@/ai/flows/ask-the-tutor";
 import { useToast } from "@/hooks/use-toast";
@@ -92,6 +92,7 @@ export default function CodingPage() {
   const [isLoadingAi, setIsLoadingAi] = useState(false);
   const [aiGeneratedCode, setAiGeneratedCode] = useState("");
   const { toast } = useToast();
+  const editorRef = useRef<MonacoEditorRef>(null);
 
 
   const handleLanguageChange = (lang: LanguageKey) => {
@@ -138,6 +139,10 @@ export default function CodingPage() {
       }
   }
 
+  const handleEditorAction = (action: 'cut' | 'copy' | 'paste') => {
+    editorRef.current?.trigger(action);
+  };
+
 
   return (
     <TooltipProvider>
@@ -145,7 +150,7 @@ export default function CodingPage() {
         <Header />
         <div className="flex-1 grid grid-cols-1 md:grid-cols-12 gap-4 p-4 overflow-hidden">
           {/* Left Column: AI Tutor */}
-          <div className="flex flex-col h-full md:col-span-4">
+          <div className="flex flex-col h-full md:col-span-3">
             <Card className="flex-1 flex flex-col h-full overflow-hidden">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
@@ -204,7 +209,7 @@ export default function CodingPage() {
           </div>
 
           {/* Right Column: Coding Environment */}
-          <div className="flex flex-col h-full md:col-span-8">
+          <div className="flex flex-col h-full md:col-span-9">
             <Card className="flex-1 flex flex-col">
               <CardHeader className="flex-row items-center justify-between border-b p-4">
                 <div className="flex items-center gap-4">
@@ -265,6 +270,23 @@ export default function CodingPage() {
                                 </DropdownMenuItem>
                              </DropdownMenuContent>
                           </DropdownMenu>
+                          <DropdownMenu>
+                            <Tooltip>
+                              <TooltipTrigger asChild>
+                                <DropdownMenuTrigger asChild>
+                                  <Button variant="ghost" size="sm" className="text-white hover:bg-white/10 px-3"><Edit className="h-4 w-4 mr-2" />Edit</Button>
+                                </DropdownMenuTrigger>
+                              </TooltipTrigger>
+                              <TooltipContent>
+                                <p>Edit Menu</p>
+                              </TooltipContent>
+                            </Tooltip>
+                             <DropdownMenuContent className="w-48">
+                                <DropdownMenuItem onSelect={() => handleEditorAction('cut')}><Scissors className="mr-2 h-4 w-4" /><span>Cut</span></DropdownMenuItem>
+                                <DropdownMenuItem onSelect={() => handleEditorAction('copy')}><Files className="mr-2 h-4 w-4" /><span>Copy</span></DropdownMenuItem>
+                                <DropdownMenuItem onSelect={() => handleEditorAction('paste')}><ClipboardPaste className="mr-2 h-4 w-4" /><span>Paste</span></DropdownMenuItem>
+                             </DropdownMenuContent>
+                          </DropdownMenu>
                       </div>
                       <div className="flex items-center gap-2">
                            <Tooltip>
@@ -290,6 +312,7 @@ export default function CodingPage() {
                 <div className="flex-1 relative flex flex-col h-full">
                   <div className="flex-grow relative h-3/5">
                       <MonacoEditor 
+                          ref={editorRef}
                           language={selectedLanguage}
                           value={code}
                           onChange={(value) => setCode(value || "")}
@@ -316,5 +339,3 @@ export default function CodingPage() {
     </TooltipProvider>
   );
 }
-
-    
