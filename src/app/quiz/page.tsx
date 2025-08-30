@@ -4,7 +4,6 @@
 import { useState } from "react";
 import { Header } from "@/components/layout/header";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
@@ -70,38 +69,38 @@ export default function QuizPage() {
     <div className="flex flex-col min-h-screen bg-background">
       <Header />
       <main className="flex-1 container mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 flex items-center justify-center">
-        <Card className="w-full max-w-2xl shadow-2xl">
-          <CardHeader>
-            <CardTitle>C++ Quiz</CardTitle>
-            <CardDescription>
+        <div className="w-full max-w-2xl">
+          <div className="text-center">
+            <h1 className="text-3xl font-bold">C++ Quiz</h1>
+            <p className="text-muted-foreground mt-2">
               Test your knowledge with these multiple-choice questions.
-            </CardDescription>
-            <div className="flex items-center justify-center pt-4">
-               <Button onClick={handlePrevQuestion} disabled={currentQuestionIndex === 0} variant="ghost" size="icon">
-                 <ChevronLeft className="h-4 w-4" />
-               </Button>
-               <div className="flex items-center gap-2 mx-4">
-                {Array.from({ length: totalQuestions }).map((_, index) => (
-                    <button
-                        key={index}
-                        onClick={() => setCurrentQuestionIndex(index)}
-                        className={cn(
-                        "h-8 w-8 rounded-full text-sm font-medium transition-colors",
-                        index === currentQuestionIndex
-                            ? "bg-primary text-primary-foreground"
-                            : "bg-muted text-muted-foreground hover:bg-muted/80"
-                        )}
-                    >
-                    {index + 1}
-                    </button>
-                ))}
-               </div>
-               <Button onClick={handleNextQuestion} disabled={currentQuestionIndex === totalQuestions - 1} variant="ghost" size="icon">
-                 <ChevronRight className="h-4 w-4" />
-                </Button>
-            </div>
-          </CardHeader>
-          <CardContent className="text-center py-8">
+            </p>
+          </div>
+          <div className="flex items-center justify-center pt-8">
+              <Button onClick={handlePrevQuestion} disabled={currentQuestionIndex === 0} variant="ghost" size="icon">
+                <ChevronLeft className="h-4 w-4" />
+              </Button>
+              <div className="flex items-center gap-2 mx-4">
+              {Array.from({ length: totalQuestions }).map((_, index) => (
+                  <button
+                      key={index}
+                      onClick={() => setCurrentQuestionIndex(index)}
+                      className={cn(
+                      "h-8 w-8 rounded-full text-sm font-medium transition-colors",
+                      index === currentQuestionIndex
+                          ? "bg-primary text-primary-foreground"
+                          : "bg-muted text-muted-foreground hover:bg-muted/80"
+                      )}
+                  >
+                  {index + 1}
+                  </button>
+              ))}
+              </div>
+              <Button onClick={handleNextQuestion} disabled={currentQuestionIndex === totalQuestions - 1} variant="ghost" size="icon">
+                <ChevronRight className="h-4 w-4" />
+              </Button>
+          </div>
+          <div className="text-center py-8">
             <h2 className="text-2xl font-bold mb-8">{currentQuestion.question}</h2>
             <div className="grid grid-cols-2 gap-4">
               {currentQuestion.options.map((option) => (
@@ -115,11 +114,11 @@ export default function QuizPage() {
                 </Button>
               ))}
             </div>
-          </CardContent>
-          <CardFooter className="justify-end">
+          </div>
+          <div className="flex justify-end">
             <Button>Submit</Button>
-          </CardFooter>
-        </Card>
+          </div>
+        </div>
       </main>
     </div>
   );
