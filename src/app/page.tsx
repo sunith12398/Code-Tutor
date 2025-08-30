@@ -60,7 +60,7 @@ export default function Home() {
             <Card className="flex flex-col hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
               <CardHeader>
                 <div className="flex items-center gap-4">
-                  <div className="bg-primary/10 text-primary p-3 rounded-full">
+                  <div className="bg-white border p-3 rounded-full">
                     <BookOpen className="w-6 h-6 text-black" />
                   </div>
                   <CardTitle className="text-xl font-semibold text-foreground">Continue Learning</CardTitle>
