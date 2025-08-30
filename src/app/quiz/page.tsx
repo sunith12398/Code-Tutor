@@ -404,7 +404,7 @@ export default function QuizPage() {
                       className={cn(
                       "h-8 w-8 rounded-full text-sm font-medium transition-colors",
                       index === currentQuestionIndex
-                          ? "bg-primary text-primary-foreground"
+                          ? "bg-white text-black border"
                           : "bg-muted text-muted-foreground hover:bg-muted/80"
                       )}
                   >
