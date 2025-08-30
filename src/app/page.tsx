@@ -6,8 +6,14 @@ import Link from "next/link";
 import { Header } from "@/components/layout/header";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Lightbulb, BookOpen, ArrowRight } from "lucide-react";
+import { Lightbulb, BookOpen, ArrowRight, ChevronDown } from "lucide-react";
 import { AskTutorForm } from "@/components/ask-tutor-form";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 const motivationalQuotes = [
   "The best way to predict the future is to create it.",
@@ -25,6 +31,8 @@ const languageSlugs: { [key: string]: string } = {
   "Rust": "rust",
 };
 
+const languages = Object.keys(languageSlugs);
+
 export default function Home() {
   const [quote, setQuote] = useState("");
   const [learningLanguage, setLearningLanguage] = useState<string | null>(null);
@@ -33,13 +41,11 @@ export default function Home() {
   useEffect(() => {
     setQuote(motivationalQuotes[Math.floor(Math.random() * motivationalQuotes.length)]);
     
-    // Check for the last selected language in local storage
     const lastSelected = localStorage.getItem('selectedLanguage');
     if (lastSelected) {
       setLearningLanguage(lastSelected);
     }
 
-    // Optional: Listen for storage changes from other tabs
     const handleStorageChange = () => {
         const lastSelected = localStorage.getItem('selectedLanguage');
         setLearningLanguage(lastSelected);
@@ -49,6 +55,11 @@ export default function Home() {
         window.removeEventListener('storage', handleStorageChange);
     };
   }, []);
+
+  const handleLanguageChange = (lang: string) => {
+    setLearningLanguage(lang);
+    localStorage.setItem('selectedLanguage', lang);
+  }
 
   const continueLearningLink = learningLanguage ? `/learn/${languageSlugs[learningLanguage]}` : "/learn";
 
@@ -78,15 +89,30 @@ export default function Home() {
               </CardHeader>
               <CardContent className="flex-grow flex flex-col justify-between">
                 <CardDescription>
-                  Jump back into your last lesson and keep making progress on your coding journey.
+                  Jump back into your last lesson or select a new language to start.
                 </CardDescription>
-                <div className="pt-6">
-                  <Link href={continueLearningLink} className="w-full">
+                <div className="pt-6 flex gap-2">
+                  <Link href={continueLearningLink} className="flex-1">
                      <Button className="w-full bg-black text-white hover:bg-black/80">
                        {learningLanguage ? `Continue with ${learningLanguage}` : 'Go to Lessons'}
                        <ArrowRight className="ml-2 h-5 w-5" />
                      </Button>
                   </Link>
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button variant="outline" size="icon" className="shrink-0">
+                        <ChevronDown className="h-5 w-5" />
+                        <span className="sr-only">Change Language</span>
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end">
+                      {languages.map((lang) => (
+                        <DropdownMenuItem key={lang} onSelect={() => handleLanguageChange(lang)}>
+                          {lang}
+                        </DropdownMenuItem>
+                      ))}
+                    </DropdownMenuContent>
+                  </DropdownMenu>
                 </div>
               </CardContent>
             </Card>
