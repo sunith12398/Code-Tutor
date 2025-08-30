@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { Maximize, Send, Settings, Code, Eye, Menu, Copy, Check, Play, ChevronDown, Bot, CodeXml, Loader2, Home, Book, Puzzle } from "lucide-react";
+import { Maximize, Send, Settings, Code, Eye, Menu, Copy, Check, Play, ChevronDown, Bot, CodeXml, Loader2, Home, Book, Puzzle, Clipboard, ClipboardCopy, ClipboardPaste, XCircle, Edit } from "lucide-react";
 import { MonacoEditor } from "@/components/monaco-editor";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { askTheTutor, AskTheTutorInput } from "@/ai/flows/ask-the-tutor";
@@ -19,6 +19,7 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
+  DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu";
 
 
@@ -105,6 +106,24 @@ export default function CodingPage() {
     });
   }
 
+    const handleCutCode = () => {
+        navigator.clipboard.writeText(code).then(() => {
+            setCode("");
+            toast({ title: "Code cut to clipboard!" });
+        });
+    }
+
+    const handlePasteCode = async () => {
+        const text = await navigator.clipboard.readText();
+        if (text) {
+            // A simple implementation might just append or replace.
+            // For a better UX, you might want to insert at the cursor position,
+            // which requires more complex state management with the editor instance.
+            setCode(currentCode => currentCode + text);
+            toast({ title: "Code pasted from clipboard!" });
+        }
+    }
+
   const handleAskAi = async () => {
     if (!aiQuestion.trim()) return;
     setIsLoadingAi(true);
@@ -148,7 +167,7 @@ export default function CodingPage() {
     <TooltipProvider>
       <div className="flex flex-col h-screen bg-background">
         <Header />
-        <div className="flex-1 grid grid-cols-1 md:grid-cols-11 gap-4 p-4 overflow-hidden">
+        <div className="flex-1 grid grid-cols-1 md:grid-cols-12 gap-4 p-4 overflow-hidden">
           {/* Left Column: AI Tutor */}
           <div className="flex flex-col h-full md:col-span-3">
             <Card className="flex-1 flex flex-col h-full overflow-hidden">
@@ -209,7 +228,7 @@ export default function CodingPage() {
           </div>
 
           {/* Right Column: Coding Environment */}
-          <div className="flex flex-col h-full md:col-span-8">
+          <div className="flex flex-col h-full md:col-span-9">
             <Card className="flex-1 flex flex-col">
               <CardHeader className="flex-row items-center justify-between border-b p-4">
                 <div className="flex items-center gap-4">
@@ -251,11 +270,11 @@ export default function CodingPage() {
                             <Tooltip>
                               <TooltipTrigger asChild>
                                 <DropdownMenuTrigger asChild>
-                                  <Button variant="ghost" size="icon" className="text-white hover:bg-white/10"><Menu className="h-4 w-4" /></Button>
+                                  <Button variant="ghost" size="sm" className="text-white hover:bg-white/10 px-3"><Menu className="h-4 w-4 mr-2" />File</Button>
                                 </DropdownMenuTrigger>
                               </TooltipTrigger>
                               <TooltipContent>
-                                <p>Menu</p>
+                                <p>File Menu</p>
                               </TooltipContent>
                             </Tooltip>
                              <DropdownMenuContent className="w-48">
@@ -270,34 +289,34 @@ export default function CodingPage() {
                                 </DropdownMenuItem>
                              </DropdownMenuContent>
                           </DropdownMenu>
-                          <Tooltip>
+                          <DropdownMenu>
+                            <Tooltip>
                               <TooltipTrigger asChild>
-                                  <Button variant="ghost" size="icon" className="text-white hover:bg-white/10"><Code className="h-4 w-4" /></Button>
+                                <DropdownMenuTrigger asChild>
+                                  <Button variant="ghost" size="sm" className="text-white hover:bg-white/10 px-3"><Edit className="h-4 w-4 mr-2" />Edit</Button>
+                                </DropdownMenuTrigger>
                               </TooltipTrigger>
                               <TooltipContent>
-                                  <p>Code View</p>
+                                <p>Edit Menu</p>
                               </TooltipContent>
-                          </Tooltip>
-                          <Tooltip>
-                              <TooltipTrigger asChild>
-                                <Button variant="ghost" size="icon" className="text-white hover:bg-white/10"><Eye className="h-4 w-4" /></Button>
-                              </TooltipTrigger>
-                              <TooltipContent>
-                                  <p>Preview</p>
-                              </TooltipContent>
-                          </Tooltip>
+                            </Tooltip>
+                             <DropdownMenuContent className="w-48">
+                                <DropdownMenuItem onClick={handleCutCode}>
+                                    <Clipboard className="mr-2 h-4 w-4" />
+                                    <span>Cut</span>
+                                </DropdownMenuItem>
+                                <DropdownMenuItem onClick={handleCopyCode}>
+                                    <ClipboardCopy className="mr-2 h-4 w-4" />
+                                    <span>Copy</span>
+                                </DropdownMenuItem>
+                                <DropdownMenuItem onClick={handlePasteCode}>
+                                    <ClipboardPaste className="mr-2 h-4 w-4" />
+                                    <span>Paste</span>
+                                </DropdownMenuItem>
+                             </DropdownMenuContent>
+                          </DropdownMenu>
                       </div>
                       <div className="flex items-center gap-2">
-                          <Tooltip>
-                              <TooltipTrigger asChild>
-                                  <Button variant="ghost" size="icon" onClick={handleCopyCode} className="text-white hover:bg-white/10">
-                                      <Copy className="h-4 w-4" />
-                                  </Button>
-                              </TooltipTrigger>
-                              <TooltipContent>
-                                  <p>Copy Code</p>
-                              </TooltipContent>
-                          </Tooltip>
                            <Tooltip>
                               <TooltipTrigger asChild>
                                   <Button variant="secondary" size="sm" className="bg-green-500 text-white hover:bg-green-600">
@@ -316,14 +335,6 @@ export default function CodingPage() {
                                   <p>Fullscreen</p>
                               </TooltipContent>
                           </Tooltip>
-                          <Tooltip>
-                              <TooltipTrigger asChild>
-                                  <Button variant="ghost" size="icon" className="text-white hover:bg-white/10"><Settings className="h-4 w-4" /></Button>
-                              </TooltipTrigger>
-                              <TooltipContent>
-                                  <p>Settings</p>
-                              </TooltipContent>
-                          </Tooltip>
                       </div>
                 </div>
                 <div className="flex-1 relative flex flex-col h-full">
@@ -336,8 +347,20 @@ export default function CodingPage() {
                       />
                   </div>
                   <div className="h-2/5 flex flex-col bg-[#1e1e1e] text-white">
-                      <div className="p-2 border-b border-gray-700">
+                      <div className="p-2 border-b border-gray-700 flex justify-between items-center">
                           <h3 className="text-sm font-semibold">Output</h3>
+                          {output && (
+                            <Tooltip>
+                                <TooltipTrigger asChild>
+                                    <Button variant="ghost" size="icon" className="h-6 w-6 text-gray-400 hover:text-white hover:bg-white/10" onClick={() => setOutput("")}>
+                                        <XCircle className="h-4 w-4" />
+                                    </Button>
+                                </TooltipTrigger>
+                                <TooltipContent>
+                                    <p>Clear Output</p>
+                                </TooltipContent>
+                            </Tooltip>
+                          )}
                       </div>
                       <div className="flex-1 p-4 font-mono text-sm overflow-auto">
                         {output ? <pre>{output}</pre> : <span className="text-gray-500">Click "Run" to see the output.</span>}
