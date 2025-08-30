@@ -12,7 +12,7 @@ interface MonacoEditorProps {
 }
 
 export interface MonacoEditorRef {
-  trigger: (action: 'cut' | 'copy' | 'paste') => void;
+  trigger: (action: 'cut' | 'copy' | 'paste') => Promise<string | void>;
 }
 
 export const MonacoEditor = forwardRef<MonacoEditorRef, MonacoEditorProps>(
@@ -22,9 +22,35 @@ export const MonacoEditor = forwardRef<MonacoEditorRef, MonacoEditorProps>(
     const [isMounted, setIsMounted] = useState(false);
 
     useImperativeHandle(ref, () => ({
-      trigger: (action) => {
-        monacoEditorRef.current?.focus();
-        document.execCommand(action);
+      trigger: async (action) => {
+        const editor = monacoEditorRef.current;
+        if (!editor) return;
+
+        editor.focus();
+
+        if (action === 'copy') {
+            editor.trigger('source', 'editor.action.clipboardCopyAction', null);
+        } else if (action === 'cut') {
+            editor.trigger('source', 'editor.action.clipboardCutAction', null);
+        } else if (action === 'paste') {
+            try {
+                const clipboardText = await navigator.clipboard.readText();
+                if (clipboardText) {
+                    const selection = editor.getSelection();
+                    if (selection) {
+                        const newCode = editor.getModel()?.getValue().substring(0, selection.startColumn - 1) + clipboardText + editor.getModel()?.getValue().substring(selection.endColumn - 1);
+                        editor.executeEdits('clipboard', [{
+                            range: selection,
+                            text: clipboardText,
+                            forceMoveMarkers: true
+                        }]);
+                        return newCode;
+                    }
+                }
+            } catch (err) {
+                console.error('Failed to read clipboard contents: ', err);
+            }
+        }
       }
     }));
 
@@ -33,6 +59,7 @@ export const MonacoEditor = forwardRef<MonacoEditorRef, MonacoEditorProps>(
       let monacoInstance: typeof import('monaco-editor') | null = null;
 
       const initMonaco = async () => {
+        if (typeof window === 'undefined') return;
         const monaco = await import('monaco-editor');
         monacoInstance = monaco;
 
@@ -63,13 +90,24 @@ export const MonacoEditor = forwardRef<MonacoEditorRef, MonacoEditorProps>(
 
     useEffect(() => {
       if (monacoEditorRef.current && value !== monacoEditorRef.current.getValue()) {
-        monacoEditorRef.current.setValue(value);
+        const model = monacoEditorRef.current.getModel();
+        if (model) {
+            monacoEditorRef.current.executeEdits('source', [{
+                range: model.getFullModelRange(),
+                text: value
+            }]);
+        } else {
+            monacoEditorRef.current.setValue(value);
+        }
       }
     }, [value]);
 
     useEffect(() => {
       if (monacoEditorRef.current && monacoInstance) {
-        monacoInstance.editor.setModelLanguage(monacoEditorRef.current.getModel()!, language);
+        const model = monacoEditorRef.current.getModel();
+        if(model) {
+            monacoInstance.editor.setModelLanguage(model, language);
+        }
       }
     }, [language]);
 
