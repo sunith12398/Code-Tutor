@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { Maximize, Send, Settings, Code, Eye, Menu, Copy, Check } from "lucide-react";
+import { Maximize, Send, Settings, Code, Eye, Menu, Copy, Check, Play, ChevronDown, Bot, CodeXml } from "lucide-react";
 import { MonacoEditor } from "@/components/monaco-editor";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 
@@ -43,6 +43,9 @@ int main() {
     
     return 0;
 }`);
+    const [output, setOutput] = useState("");
+    const [aiResponse, setAiResponse] = useState("");
+
 
   const handleLanguageChange = (lang: LanguageKey) => {
     setSelectedLanguage(lang);
@@ -55,6 +58,18 @@ int main() {
         // You could show a toast notification here
         console.log("Code copied!");
     });
+  }
+
+  const handleLoadFromAI = () => {
+      // This is a placeholder. In a real app, you'd get the code from the AI state.
+      const aiGeneratedCode = `// AI generated code for ${selectedLanguage} - ${selectedTopic}
+#include <iostream>
+
+int main() {
+    std::cout << "Hello from AI!" << std::endl;
+    return 0;
+}`;
+      setCode(aiGeneratedCode);
   }
 
 
@@ -70,8 +85,20 @@ int main() {
                 <CardTitle>Ask Anything</CardTitle>
               </CardHeader>
               <CardContent className="flex-1 flex flex-col justify-between gap-4">
-                  <div className="flex-1">
-                      {/* Chat history would go here */}
+                  <div className="flex-1 space-y-4">
+                      {/* Chat history would go here. Example below: */}
+                      {aiResponse && (
+                          <div className="p-3 bg-muted rounded-lg text-sm">
+                            <div className="flex items-center gap-2 mb-2 font-semibold">
+                               <Bot className="h-5 w-5" /> AI Response
+                            </div>
+                            <p>{aiResponse}</p>
+                            <Button variant="outline" size="sm" className="mt-2" onClick={handleLoadFromAI}>
+                                <CodeXml className="mr-2 h-4 w-4" />
+                                Load Code
+                            </Button>
+                          </div>
+                      )}
                   </div>
                   <div className="relative">
                   <Textarea
@@ -161,6 +188,16 @@ int main() {
                                   <p>Copy Code</p>
                               </TooltipContent>
                           </Tooltip>
+                           <Tooltip>
+                              <TooltipTrigger asChild>
+                                  <Button variant="secondary" size="sm" className="bg-green-500 text-white hover:bg-green-600">
+                                    <Play className="mr-2 h-4 w-4" /> Run
+                                  </Button>
+                              </TooltipTrigger>
+                              <TooltipContent>
+                                  <p>Run Code</p>
+                              </TooltipContent>
+                          </Tooltip>
                           <Tooltip>
                               <TooltipTrigger asChild>
                                   <Button variant="ghost" size="icon" className="text-white hover:bg-white/10"><Maximize className="h-4 w-4" /></Button>
@@ -179,13 +216,23 @@ int main() {
                           </Tooltip>
                       </div>
                 </div>
-                <div className="flex-1 relative">
+                <div className="flex-1 relative flex flex-col h-full">
+                  <div className="flex-grow relative h-3/5">
                       <MonacoEditor 
                           language={selectedLanguage === "cpp" ? "cpp" : "javascript"}
                           value={code}
                           onChange={(value) => setCode(value || "")}
                           options={{ theme: 'vs-dark', minimap: { enabled: false } }}
                       />
+                  </div>
+                  <div className="h-2/5 flex flex-col bg-[#1e1e1e] text-white">
+                      <div className="p-2 border-b border-gray-700">
+                          <h3 className="text-sm font-semibold">Output</h3>
+                      </div>
+                      <div className="flex-1 p-4 font-mono text-sm overflow-auto">
+                        {output ? <pre>{output}</pre> : <span className="text-gray-500">Click "Run" to see the output.</span>}
+                      </div>
+                  </div>
                 </div>
               </div>
               <div className="p-4 border-t flex justify-end">
