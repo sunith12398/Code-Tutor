@@ -10,7 +10,6 @@ import { Button } from "@/components/ui/button";
 import {
   SidebarProvider,
   Sidebar,
-  SidebarHeader,
   SidebarContent,
   SidebarInset,
   SidebarTrigger,
@@ -127,7 +126,7 @@ type LanguageKey = keyof typeof topicsByLanguage;
 
 function LanguageProgress({ langKey, langData }: { langKey: LanguageKey, langData: typeof topicsByLanguage[LanguageKey] }) {
     return (
-        <AccordionItem value={langKey} key={langKey}>
+        <AccordionItem value={langKey}>
             <AccordionTrigger className="text-base font-semibold px-2 hover:no-underline">
                 {langData.name}
             </AccordionTrigger>
@@ -172,7 +171,7 @@ export default function LearnPage() {
           <div className="flex flex-1">
               <Sidebar variant="inset" collapsible="icon" className="md:border-r">
                 <SidebarContent>
-                    <Accordion type="single" collapsible className="w-full">
+                    <Accordion type="multiple" className="w-full">
                        {hoveredLanguage ? (
                            <LanguageProgress langKey={hoveredLanguage} langData={topicsByLanguage[hoveredLanguage]} />
                        ) : (
