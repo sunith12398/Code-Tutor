@@ -2,6 +2,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { Header } from "@/components/layout/header";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -80,11 +81,22 @@ int main() {
         <div className="flex-1 grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 p-4 overflow-hidden">
           {/* Left Column: AI Tutor */}
           <div className="flex flex-col h-full md:col-span-1 lg:col-span-1">
-            <Card className="flex-1 flex flex-col h-full">
-              <CardHeader>
-                <CardTitle>Ask Anything</CardTitle>
+            <Card className="flex-1 flex flex-col h-full overflow-hidden">
+              <CardHeader className="p-0">
+                <div className="relative h-40 w-full">
+                    <Image
+                        src="https://picsum.photos/400/200"
+                        alt="AI Tutor"
+                        layout="fill"
+                        objectFit="cover"
+                        className="rounded-t-lg"
+                        data-ai-hint="AI robot"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                    <CardTitle className="absolute bottom-4 left-4 text-white">Ask Anything</CardTitle>
+                </div>
               </CardHeader>
-              <CardContent className="flex-1 flex flex-col justify-between gap-4">
+              <CardContent className="flex-1 flex flex-col justify-between gap-4 p-4 overflow-auto">
                   <div className="flex-1 space-y-4">
                       {/* Chat history would go here. Example below: */}
                       {aiResponse && (
@@ -100,7 +112,7 @@ int main() {
                           </div>
                       )}
                   </div>
-                  <div className="relative">
+                  <div className="relative mt-auto">
                   <Textarea
                       placeholder="Ask the AI a question..."
                       className="pr-12 h-12"
@@ -245,3 +257,5 @@ int main() {
     </TooltipProvider>
   );
 }
+
+    
