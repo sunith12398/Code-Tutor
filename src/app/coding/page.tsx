@@ -161,7 +161,7 @@ export default function CodingPage() {
         <Header />
         <div className="flex-1 grid grid-cols-1 md:grid-cols-12 gap-4 p-4 overflow-hidden">
           {/* Left Column: AI Tutor */}
-          <div className="flex flex-col h-full md:col-span-4">
+          <div className="flex flex-col h-full md:col-span-3">
             <Card className="flex-1 flex flex-col h-full overflow-hidden">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
@@ -220,7 +220,7 @@ export default function CodingPage() {
           </div>
 
           {/* Right Column: Coding Environment */}
-          <div className="flex flex-col h-full md:col-span-8">
+          <div className="flex flex-col h-full md:col-span-9">
             <Card className="flex-1 flex flex-col">
               <CardHeader className="flex-row items-center justify-between border-b p-4">
                 <div className="flex items-center gap-4">
@@ -368,9 +368,6 @@ export default function CodingPage() {
                   )}
                 </div>
               </div>
-              <div className="p-4 border-t flex justify-end">
-                  <Button>Submit</Button>
-              </div>
             </Card>
           </div>
         </div>
@@ -378,3 +375,5 @@ export default function CodingPage() {
     </TooltipProvider>
   );
 }
+
+    
