@@ -7,7 +7,6 @@ import { Header } from "@/components/layout/header";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Lightbulb, BookOpen, ArrowRight, ChevronDown } from "lucide-react";
-import { AskTutorForm } from "@/components/ask-tutor-form";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -126,12 +125,17 @@ export default function Home() {
                   <CardTitle className="text-xl font-semibold text-foreground">Ask the Tutor</CardTitle>
                 </div>
               </CardHeader>
-              <CardContent className="flex-grow">
+              <CardContent className="flex-grow flex flex-col justify-between">
                 <CardDescription>
                   Have a specific coding question? Get instant help from our AI tutor.
                 </CardDescription>
                 <div className="pt-6">
-                  <AskTutorForm />
+                  <Link href="/coding" className="w-full">
+                    <Button className="w-full bg-black text-white hover:bg-black/80">
+                      Ask the Tutor
+                      <ArrowRight className="ml-2 h-5 w-5" />
+                    </Button>
+                  </Link>
                 </div>
               </CardContent>
             </Card>
