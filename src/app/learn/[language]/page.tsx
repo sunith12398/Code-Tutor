@@ -173,7 +173,7 @@ export default function LanguagePage() {
         <div className="max-w-5xl mx-auto">
           <div className="mb-8">
             <Link href="/learn">
-              <Button variant="ghost" className="mb-4">
+              <Button variant="ghost" className="mb-4 -ml-4">
                 <ArrowLeft className="mr-2 h-4 w-4" />
                 Back to Languages
               </Button>

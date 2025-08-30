@@ -68,7 +68,7 @@ export default function LearnPage() {
           <div className="max-w-5xl mx-auto">
             <div className="mb-8">
               <Link href="/">
-                <Button variant="ghost" className="mb-4">
+                <Button variant="ghost" className="mb-4 -ml-4">
                   <ArrowLeft className="mr-2 h-4 w-4" />
                   Back to Home
                 </Button>
@@ -78,7 +78,7 @@ export default function LearnPage() {
               <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
                 Select a <span className="text-primary">Language</span>
               </h1>
-              <p className="text-muted-foreground text-lg">
+              <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
                 Choose a Programming Language to Start your Learning Journey
               </p>
             </div>

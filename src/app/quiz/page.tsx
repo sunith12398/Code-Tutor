@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 import { ChevronLeft, ChevronRight, ArrowLeft } from "lucide-react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import Link from "next/link";
+import { Card } from "@/components/ui/card";
 
 const languages = [
   { value: "c", label: "C" },
@@ -389,90 +390,97 @@ export default function QuizPage() {
     <div className="flex flex-col min-h-screen bg-background">
       <Header />
       <main className="flex-1 container mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 flex flex-col items-center">
-        <div className="w-full max-w-2xl">
+        <div className="w-full max-w-3xl">
            <div className="w-full mb-8">
             <Link href="/learn">
-              <Button variant="ghost">
+              <Button variant="ghost" className="-ml-4">
                 <ArrowLeft className="mr-2 h-4 w-4" />
                 Back to Learn
               </Button>
             </Link>
           </div>
-          <div className="flex justify-between items-center mb-8">
-            <Select onValueChange={(value) => handleLanguageChange(value as LanguageKey)} defaultValue={selectedLanguage}>
-              <SelectTrigger className="w-32">
-                <SelectValue placeholder="Language" />
-              </SelectTrigger>
-              <SelectContent>
-                {languages.map((lang) => (
-                  <SelectItem key={lang.value} value={lang.value}>
-                    {lang.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-            <div className="text-center">
+
+          <div className="flex justify-between items-center mb-4">
+            <div className="flex-1">
+                <Select onValueChange={(value) => handleLanguageChange(value as LanguageKey)} defaultValue={selectedLanguage}>
+                <SelectTrigger className="w-32">
+                    <SelectValue placeholder="Language" />
+                </SelectTrigger>
+                <SelectContent>
+                    {languages.map((lang) => (
+                    <SelectItem key={lang.value} value={lang.value}>
+                        {lang.label}
+                    </SelectItem>
+                    ))}
+                </SelectContent>
+                </Select>
+            </div>
+            <div className="flex-1 text-center">
               <h1 className="text-3xl font-bold">{languages.find(l => l.value === selectedLanguage)?.label} Quiz</h1>
             </div>
-            <div className="w-32"></div>
+            <div className="flex-1"></div>
           </div>
            <p className="text-muted-foreground text-center mb-8">
                 Test your knowledge with these multiple-choice questions.
             </p>
-          <div className="flex items-center justify-center pt-8">
-              <Button onClick={handlePrevQuestion} disabled={currentQuestionIndex === 0} variant="ghost" size="icon">
-                <ChevronLeft className="h-4 w-4" />
-              </Button>
-              <div className="flex items-center gap-2 mx-4">
-              {Array.from({ length: totalQuestions }).map((_, index) => (
-                  <button
-                      key={index}
-                      onClick={() => {
-                        setCurrentQuestionIndex(index);
-                        setSelectedAnswer(null);
-                      }}
-                      className={cn(
-                      "h-8 w-8 rounded-full text-sm font-medium transition-colors",
-                      index === currentQuestionIndex
-                          ? "bg-primary text-primary-foreground"
-                          : "bg-muted text-muted-foreground hover:bg-muted/80"
-                      )}
-                  >
-                  {index + 1}
-                  </button>
-              ))}
-              </div>
-              <Button onClick={handleNextQuestion} disabled={currentQuestionIndex === totalQuestions - 1} variant="ghost" size="icon">
-                <ChevronRight className="h-4 w-4" />
-              </Button>
-          </div>
-          <div className="text-center py-8">
-            <h2 className="text-2xl font-bold mb-8">{currentQuestion.question}</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {currentQuestion.options.map((option, index) => (
-                <div
-                  key={option}
-                  className={cn(
-                    "h-auto min-h-[4rem] rounded-lg border-2 p-4 flex items-center justify-start text-left transition-all duration-200",
-                    getOptionClass(option)
-                  )}
-                  onClick={() => handleSelectAnswer(option)}
-                >
-                  <div className="flex items-center">
-                    <div className="font-bold mr-4">{String.fromCharCode(65 + index)}</div>
-                    <div className="flex-1">{option}</div>
-                  </div>
+
+            <Card className="p-6 sm:p-8">
+                <div className="flex items-center justify-center mb-8">
+                    <Button onClick={handlePrevQuestion} disabled={currentQuestionIndex === 0} variant="ghost" size="icon">
+                        <ChevronLeft className="h-5 w-5" />
+                    </Button>
+                    <div className="flex items-center gap-2 mx-4">
+                    {Array.from({ length: totalQuestions }).map((_, index) => (
+                        <button
+                            key={index}
+                            onClick={() => {
+                                setCurrentQuestionIndex(index);
+                                setSelectedAnswer(null);
+                            }}
+                            className={cn(
+                            "h-8 w-8 rounded-full text-sm font-medium transition-colors",
+                            index === currentQuestionIndex
+                                ? "bg-primary text-primary-foreground"
+                                : "bg-muted text-muted-foreground hover:bg-muted/80"
+                            )}
+                        >
+                        {index + 1}
+                        </button>
+                    ))}
+                    </div>
+                    <Button onClick={handleNextQuestion} disabled={currentQuestionIndex === totalQuestions - 1} variant="ghost" size="icon">
+                        <ChevronRight className="h-5 w-5" />
+                    </Button>
                 </div>
-              ))}
+
+                <div className="text-center">
+                    <h2 className="text-2xl font-bold mb-8 min-h-[6rem] flex items-center justify-center">{currentQuestion.question}</h2>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    {currentQuestion.options.map((option, index) => (
+                        <Card
+                        key={option}
+                        className={cn(
+                            "h-auto min-h-[4rem] rounded-lg border-2 p-4 flex items-center justify-start text-left transition-all duration-200 shadow-sm",
+                            getOptionClass(option)
+                        )}
+                        onClick={() => handleSelectAnswer(option)}
+                        >
+                        <div className="flex items-center w-full">
+                            <div className="font-bold mr-4">{String.fromCharCode(65 + index)}</div>
+                            <div className="flex-1">{option}</div>
+                        </div>
+                        </Card>
+                    ))}
+                    </div>
+                </div>
+            </Card>
+
+            <div className="flex justify-end mt-8">
+                <Button variant="outline" className="bg-white text-black hover:bg-gray-100">Submit Quiz</Button>
             </div>
-          </div>
-          <div className="flex justify-end">
-            <Button variant="outline" className="bg-white text-black hover:bg-gray-100">Submit</Button>
-          </div>
+
         </div>
       </main>
     </div>
   );
 }
-
-    

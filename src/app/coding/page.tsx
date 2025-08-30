@@ -211,7 +211,7 @@ export default function CodingPage() {
           {/* Right Column: Coding Environment */}
           <div className="flex flex-col h-full md:col-span-2 lg:col-span-3">
             <Card className="flex-1 flex flex-col">
-              <CardHeader className="flex-row items-center justify-between border-b">
+              <CardHeader className="flex-row items-center justify-between border-b p-4">
                 <div className="flex items-center gap-4">
                   <h2 className="text-xl font-semibold">
                     {languages.find(l => l.value === selectedLanguage)?.label} - {selectedTopic}

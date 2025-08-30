@@ -52,7 +52,9 @@ export default function Home() {
 
     const handleStorageChange = () => {
         const lastSelected = localStorage.getItem('selectedLanguage');
-        setLearningLanguage(lastSelected);
+        if (lastSelected && languages.includes(lastSelected)) {
+            setLearningLanguage(lastSelected);
+        }
     };
     window.addEventListener('storage', handleStorageChange);
     return () => {
@@ -76,7 +78,7 @@ export default function Home() {
              <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
                 Welcome back, {userName}!
               </h1>
-              <p className="text-muted-foreground text-lg">
+              <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
                 {quote ? `“${quote}”` : "Ready to continue your coding journey?"}
               </p>
            </div>
