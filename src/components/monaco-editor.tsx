@@ -24,7 +24,7 @@ export function MonacoEditor({ language = 'javascript', value = '', onChange, op
       const monaco = await import('monaco-editor');
       monacoInstance = monaco;
 
-      if (editorRef.current) {
+      if (editorRef.current && !monacoEditorRef.current) {
         const editorInstance = monaco.editor.create(editorRef.current, {
           value,
           language,
@@ -44,6 +44,7 @@ export function MonacoEditor({ language = 'javascript', value = '', onChange, op
     return () => {
       if (monacoEditorRef.current) {
         monacoEditorRef.current.dispose();
+        monacoEditorRef.current = null;
       }
     };
   }, []);
