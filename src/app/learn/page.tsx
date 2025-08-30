@@ -144,13 +144,9 @@ export default function LearnPage() {
           <div className="flex flex-1">
               <Sidebar variant="inset" collapsible="icon" className="md:border-r">
                 <SidebarContent>
-                    <Accordion type="multiple" defaultValue={hoveredLanguage ? [hoveredLanguage] : Object.keys(topicsByLanguage)} className="w-full" key={hoveredLanguage}>
-                       {hoveredLanguage ? (
-                            <LanguageProgress langKey={hoveredLanguage} langData={topicsByLanguage[hoveredLanguage]} />
-                       ) : (
-                           Object.entries(topicsByLanguage).map(([langKey, langData]) => (
-                               <LanguageProgress key={langKey} langKey={langKey as LanguageKey} langData={langData} />
-                           ))
+                    <Accordion type="single" collapsible value={hoveredLanguage || ""} className="w-full">
+                       {hoveredLanguage && (
+                           <LanguageProgress langKey={hoveredLanguage} langData={topicsByLanguage[hoveredLanguage]} />
                        )}
                     </Accordion>
                 </SidebarContent>
