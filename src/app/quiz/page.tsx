@@ -5,8 +5,9 @@ import { useState } from "react";
 import { Header } from "@/components/layout/header";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, ArrowLeft } from "lucide-react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import Link from "next/link";
 
 const languages = [
   { value: "c", label: "C" },
@@ -368,8 +369,16 @@ export default function QuizPage() {
   return (
     <div className="flex flex-col min-h-screen bg-background">
       <Header />
-      <main className="flex-1 container mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 flex items-center justify-center">
+      <main className="flex-1 container mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 flex flex-col items-center justify-center">
         <div className="w-full max-w-2xl">
+           <div className="w-full mb-8">
+            <Link href="/learn">
+              <Button variant="ghost">
+                <ArrowLeft className="mr-2 h-4 w-4" />
+                Back to Learn
+              </Button>
+            </Link>
+          </div>
           <div className="relative mb-8">
              <div className="absolute top-0 left-0">
                 <Select onValueChange={(value) => handleLanguageChange(value as LanguageKey)} defaultValue={selectedLanguage}>
@@ -439,5 +448,3 @@ export default function QuizPage() {
     </div>
   );
 }
-
-    
