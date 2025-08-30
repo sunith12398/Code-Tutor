@@ -4,7 +4,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Header } from "@/components/layout/header";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardFooter, CardTitle } from "@/components/ui/card";
 import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -35,6 +35,16 @@ const languages = [
     description: "Systems programming language",
   },
 ];
+
+const languageProgress = {
+  c: 4,
+  python: 8,
+  cpp: 2,
+  ruby: 1,
+  rust: 5,
+};
+
+const totalTopicsPerLanguage = 16;
 
 
 export default function LearnPage() {
@@ -91,6 +101,21 @@ export default function LearnPage() {
                   <CardContent className="flex-grow">
                       <CardDescription className="text-base">{lang.description}</CardDescription>
                   </CardContent>
+                  <CardFooter>
+                      <div className="w-full">
+                        <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                          <p className="text-sm text-muted-foreground font-medium">
+                            {languageProgress[lang.slug as keyof typeof languageProgress] || 0} / {totalTopicsPerLanguage} topics completed
+                          </p>
+                          <div className="w-full bg-muted rounded-full h-2 mt-2">
+                            <div
+                              className="bg-primary h-2 rounded-full"
+                              style={{ width: `${((languageProgress[lang.slug as keyof typeof languageProgress] || 0) / totalTopicsPerLanguage) * 100}%` }}
+                            ></div>
+                          </div>
+                        </div>
+                      </div>
+                  </CardFooter>
                   </Card>
               </Link>
             ))}
