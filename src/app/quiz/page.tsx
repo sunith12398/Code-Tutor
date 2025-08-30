@@ -9,12 +9,28 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 const languages = [
+  { value: "c", label: "C" },
   { value: "cpp", label: "C++" },
   { value: "python", label: "Python" },
+  { value: "ruby", label: "Ruby" },
   { value: "rust", label: "Rust" },
 ];
 
 const quizData = {
+  c: [
+    {
+      id: 1,
+      question: "Which header file is required for using printf() and scanf()?",
+      options: ["<stdio.h>", "<stdlib.h>", "<string.h>", "<math.h>"],
+      answer: "<stdio.h>",
+    },
+    {
+      id: 2,
+      question: "What is the correct way to declare a pointer in C?",
+      options: ["int *ptr;", "int &ptr;", "ptr int;", "pointer int;"],
+      answer: "int *ptr;",
+    },
+  ],
   cpp: [
     {
       id: 1,
@@ -67,6 +83,20 @@ const quizData = {
       answer: "Tuple",
     },
   ],
+  ruby: [
+    {
+      id: 1,
+      question: "How do you define an instance variable in Ruby?",
+      options: ["@@var", "$var", "@var", "var"],
+      answer: "@var",
+    },
+    {
+      id: 2,
+      question: "Which method is used to get the length of a string in Ruby?",
+      options: ["size", "length", "count", "Both A and B"],
+      answer: "Both A and B",
+    },
+  ],
   rust: [
       {
         id: 1,
@@ -86,7 +116,7 @@ const quizData = {
 type LanguageKey = keyof typeof quizData;
 
 export default function QuizPage() {
-  const [selectedLanguage, setSelectedLanguage] = useState<LanguageKey>("cpp");
+  const [selectedLanguage, setSelectedLanguage] = useState<LanguageKey>("c");
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
 
