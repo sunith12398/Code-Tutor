@@ -18,34 +18,142 @@ const languageData = {
   rust: { name: "Rust" },
 };
 
-const topics = {
-  beginner: [
-    { title: "Hello World", description: "Your first program", slug: "hello-world" },
-    { title: "Variables", description: "Store and manipulate data", slug: "variables" },
-    { title: "Data Types", description: "Understanding different data types", slug: "data-types" },
-    { title: "Operators", description: "Arithmetic operations", slug: "operators" },
-  ],
-  intermediate: [
-    { title: "Functions", description: "Reusable blocks of code", slug: "functions" },
-    { title: "Arrays", description: "Storing collections of data", slug: "arrays" },
-    { title: "Pointers", description: "Working with memory addresses", slug: "pointers" },
-    { title: "Structs", description: "Custom data types", slug: "structs" },
-  ],
-  advanced: [
-    { title: "File I/O", description: "Reading from and writing to files", slug: "file-io" },
-    { title: "Memory Management", description: "Dynamic memory allocation", slug: "memory-management" },
-    { title: "Concurrency", description: "Writing multi-threaded programs", slug: "concurrency" },
-    { title: "Macros", description: "Advanced preprocessor usage", slug: "macros" },
-  ],
-  expert: [
-    { title: "Advanced Data Structures", description: "Implementing complex data structures", slug: "advanced-data-structures" },
-    { title: "Networking", description: "Socket programming", slug: "networking" },
-    { title: "Compiler Internals", description: "How the compiler works", slug: "compiler-internals" },
-    { title: "Performance Optimization", description: "Writing highly performant code", slug: "performance-optimization" },
-  ],
+const topicsData = {
+  c: {
+    beginner: [
+      { title: "Hello World", description: "Your first program", slug: "hello-world" },
+      { title: "Variables & Data Types", description: "Store and manipulate data", slug: "variables-data-types" },
+      { title: "Operators", description: "Arithmetic and logical operations", slug: "operators" },
+      { title: "Control Flow", description: "If, else, and switch statements", slug: "control-flow" },
+    ],
+    intermediate: [
+      { title: "Functions", description: "Reusable blocks of code", slug: "functions" },
+      { title: "Arrays & Strings", description: "Storing collections of data", slug: "arrays-strings" },
+      { title: "Pointers", description: "Working with memory addresses", slug: "pointers" },
+      { title: "Structs", description: "Custom data types", slug: "structs" },
+    ],
+    advanced: [
+      { title: "File I/O", description: "Reading from and writing to files", slug: "file-io" },
+      { title: "Dynamic Memory Allocation", description: "Using malloc and free", slug: "memory-management" },
+      { title: "Function Pointers", description: "Pointers that point to functions", slug: "function-pointers" },
+      { title: "Preprocessor Macros", description: "Advanced preprocessor usage", slug: "macros" },
+    ],
+    expert: [
+      { title: "Data Structures", description: "Implementing linked lists, stacks", slug: "data-structures" },
+      { title: "Multi-threading", description: "Writing concurrent programs", slug: "multi-threading" },
+      { title: "Socket Programming", description: "Networking with sockets", slug: "networking" },
+      { title: "Bit Manipulation", description: "Low-level bitwise operations", slug: "bit-manipulation" },
+    ],
+  },
+  cpp: {
+    beginner: [
+      { title: "Hello World", description: "Your first C++ program", slug: "hello-world" },
+      { title: "Variables and Types", description: "Primitive data types", slug: "variables-types" },
+      { title: "Operators", description: "Arithmetic, relational, logical", slug: "operators" },
+      { title: "Control Structures", description: "If, switch, loops", slug: "control-structures" },
+    ],
+    intermediate: [
+      { title: "Functions", description: "Defining and calling functions", slug: "functions" },
+      { title: "Classes and Objects", description: "Introduction to OOP", slug: "classes-objects" },
+      { title: "Inheritance", description: "Base and derived classes", slug: "inheritance" },
+      { title: "Polymorphism", description: "Virtual functions and dynamic binding", slug: "polymorphism" },
+    ],
+    advanced: [
+      { title: "Templates", description: "Generic programming", slug: "templates" },
+      { title: "STL Containers", description: "Vector, list, map, etc.", slug: "stl-containers" },
+      { title: "Exception Handling", description: "Try, catch, throw", slug: "exception-handling" },
+      { title: "Smart Pointers", description: "RAII and memory management", slug: "smart-pointers" },
+    ],
+    expert: [
+        { title: "Move Semantics", description: "Rvalue references and move", slug: "move-semantics" },
+        { title: "Concurrency", description: "Threads, mutexes, and atomics", slug: "concurrency" },
+        { title: "Metaprogramming", description: "Compile-time programming with templates", slug: "metaprogramming" },
+        { title: "Design Patterns", description: "Common solutions to recurring problems", slug: "design-patterns" },
+    ],
+  },
+  python: {
+    beginner: [
+      { title: "Hello World", description: "Your first Python script", slug: "hello-world" },
+      { title: "Variables & Types", description: "Numbers, strings, booleans", slug: "variables-types" },
+      { title: "Lists, Tuples, Dictionaries", description: "Core data structures", slug: "data-structures" },
+      { title: "Control Flow", description: "If statements and loops", slug: "control-flow" },
+    ],
+    intermediate: [
+      { title: "Functions", description: "Defining and using functions", slug: "functions" },
+      { title: "Classes and Objects", description: "Object-Oriented Programming", slug: "classes-objects" },
+      { title: "Modules and Packages", description: "Organizing your code", slug: "modules-packages" },
+      { title: "File I/O", description: "Working with files", slug: "file-io" },
+    ],
+    advanced: [
+      { title: "Decorators", description: "Modifying functions", slug: "decorators" },
+      { title: "Generators", description: "Memory-efficient iteration", slug: "generators" },
+      { title: "Comprehensions", description: "Concise list/dict creation", slug: "comprehensions" },
+      { title: "Exception Handling", description: "Dealing with errors", slug: "exception-handling" },
+    ],
+    expert: [
+      { title: "Metaclasses", description: "Advanced class creation", slug: "metaclasses" },
+      { title: "Concurrency", description: "Asyncio and multithreading", slug: "concurrency" },
+      { title: "Performance Optimization", description: "Writing efficient Python", slug: "performance" },
+      { title: "Python C API", description: "Extending Python with C", slug: "c-api" },
+    ],
+  },
+  ruby: {
+    beginner: [
+      { title: "Hello World", description: "Your first Ruby script", slug: "hello-world" },
+      { title: "Variables and Constants", description: "Storing data", slug: "variables-constants" },
+      { title: "Data Types", description: "Numbers, Strings, Booleans", slug: "data-types" },
+      { title: "Methods", description: "Reusable code blocks", slug: "methods" },
+    ],
+    intermediate: [
+      { title: "Classes and Objects", description: "Ruby's OOP", slug: "classes-objects" },
+      { title: "Blocks, Procs, Lambdas", description: "Closures in Ruby", slug: "blocks-procs-lambdas" },
+      { title: "Modules and Mixins", description: "Code organization", slug: "modules-mixins" },
+      { title: "Enumerable Module", description: "Powerful iteration", slug: "enumerable" },
+    ],
+    advanced: [
+      { title: "Metaprogramming", description: "Writing code that writes code", slug: "metaprogramming" },
+      { title: "Gems", description: "Using and creating libraries", slug: "gems" },
+      { title: "File and I/O", description: "Working with files", slug: "file-io" },
+      { title: "Concurrency", description: "Threads and Fibers", slug: "concurrency" },
+    ],
+    expert: [
+      { title: "Ruby C Extension", description: "Writing C code for Ruby", slug: "c-extension" },
+      { title: "DSL Creation", description: "Domain-Specific Languages", slug: "dsl-creation" },
+      { title: "Ruby Internals", description: "How Ruby works under the hood", slug: "ruby-internals" },
+      { title: "Advanced Metaprogramming", description: "Refining metaprogramming techniques", slug: "advanced-metaprogramming" },
+    ],
+  },
+  rust: {
+    beginner: [
+      { title: "Hello, World!", description: "Your first Rust program", slug: "hello-world" },
+      { title: "Variables and Mutability", description: "let and mut", slug: "variables-mutability" },
+      { title: "Data Types", description: "Scalar and compound types", slug: "data-types" },
+      { title: "Functions", description: "Defining and calling functions", slug: "functions" },
+    ],
+    intermediate: [
+      { title: "Ownership", description: "Rust's core concept", slug: "ownership" },
+      { title: "Structs", description: "Custom data types", slug: "structs" },
+      { title: "Enums and Pattern Matching", description: "Control flow with match", slug: "enums-pattern-matching" },
+      { title: "Error Handling", description: "Result and Option enums", slug: "error-handling" },
+    ],
+    advanced: [
+      { title: "Traits", description: "Shared behavior", slug: "traits" },
+      { title: "Lifetimes", description: "Ensuring references are valid", slug: "lifetimes" },
+      { title: "Smart Pointers", description: "Box, Rc, RefCell", slug: "smart-pointers" },
+      { title: "Concurrency", description: "Fearless concurrency with threads", slug: "concurrency" },
+    ],
+    expert: [
+      { title: "Macros", description: "Declarative and procedural macros", slug: "macros" },
+      { title: "Unsafe Rust", description: "Opting out of some guarantees", slug: "unsafe-rust" },
+      { title: "FFI", description: "Foreign Function Interface", slug: "ffi" },
+      { title: "Async Programming", description: "Futures and async/await", slug: "async-programming" },
+    ],
+  },
 };
 
+
 type LanguageKey = keyof typeof languageData;
+type TopicsKey = keyof typeof topicsData;
 
 export default function LanguagePage() {
   const params = useParams();
@@ -56,6 +164,7 @@ export default function LanguagePage() {
   }
 
   const lang = languageData[language as LanguageKey];
+  const topics = topicsData[language as TopicsKey];
 
   return (
     <div className="flex flex-col min-h-screen bg-background">
