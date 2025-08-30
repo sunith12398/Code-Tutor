@@ -19,11 +19,11 @@ const languages = [
 ];
 
 const topics = {
-    cpp: ["Variables", "Functions", "Classes"],
-    c: ["Pointers", "Structs", "File I/O"],
-    python: ["Lists", "Dictionaries", "Asyncio"],
-    ruby: ["Blocks", "Gems", "Metaprogramming"],
-    rust: ["Ownership", "Traits", "Lifetimes"],
+    cpp: ["Variables", "Functions", "Classes", "Pointers", "Inheritance", "Polymorphism", "Templates", "STL Containers", "Exception Handling"],
+    c: ["Variables & Data Types", "Operators", "Control Flow", "Functions", "Arrays & Strings", "Pointers", "Structs", "File I/O", "Dynamic Memory Allocation", "Macros"],
+    python: ["Variables & Types", "Lists", "Dictionaries", "Functions", "Classes", "Modules", "File I/O", "Exceptions", "Decorators", "Generators", "Asyncio"],
+    ruby: ["Variables & Constants", "Methods", "Classes & Objects", "Blocks", "Modules & Mixins", "Enumerable", "Hashes", "Gems", "Metaprogramming"],
+    rust: ["Variables & Mutability", "Data Types", "Functions", "Ownership", "Structs", "Enums & Pattern Matching", "Traits", "Lifetimes", "Error Handling", "Generics"],
 }
 
 type LanguageKey = keyof typeof topics;
@@ -106,7 +106,7 @@ int main() {
                         ))}
                     </SelectContent>
                  </Select>
-                 <Select onValueChange={setSelectedTopic} defaultValue={selectedTopic}>
+                 <Select onValueChange={setSelectedTopic} value={selectedTopic}>
                     <SelectTrigger className="w-32">
                         <SelectValue placeholder="Topic" />
                     </SelectTrigger>
