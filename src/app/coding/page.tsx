@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { Maximize, Send, Settings, Code, Eye, Menu, Copy, Check, Play, ChevronDown, Bot, CodeXml, Loader2, Robot } from "lucide-react";
+import { Maximize, Send, Settings, Code, Eye, Menu, Copy, Check, Play, ChevronDown, Bot, CodeXml, Loader2 } from "lucide-react";
 import { MonacoEditor } from "@/components/monaco-editor";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { askTheTutor, AskTheTutorInput } from "@/ai/flows/ask-the-tutor";
@@ -147,7 +147,7 @@ export default function CodingPage() {
             <Card className="flex-1 flex flex-col h-full overflow-hidden">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <Robot className="h-6 w-6 animate-bounce" /> Ask Anything
+                  <Bot className="h-6 w-6 animate-bounce" /> Ask Anything
                 </CardTitle>
               </CardHeader>
               <CardContent className="flex-1 flex flex-col justify-between gap-4 overflow-auto">
@@ -334,5 +334,3 @@ export default function CodingPage() {
     </TooltipProvider>
   );
 }
-
-    
