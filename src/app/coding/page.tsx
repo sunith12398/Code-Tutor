@@ -170,14 +170,7 @@ export default function CodingPage() {
   }
 
   const handleEditorAction = async (action: 'cut' | 'copy' | 'paste') => {
-    if (action === 'paste') {
-        const newCode = await editorRef.current?.trigger(action);
-        if (typeof newCode === 'string') {
-            setCode(newCode);
-        }
-    } else {
-        editorRef.current?.trigger(action);
-    }
+    editorRef.current?.trigger(action);
   };
   
   const handleToggleFullscreen = () => {
@@ -262,7 +255,7 @@ export default function CodingPage() {
             <Card className="flex-1 flex flex-col bg-[#1e1e1e] rounded-lg">
               <div className="flex-1 relative flex flex-col" style={{minHeight: 0}}>
                 <div className="bg-[#1e1e1e] p-2 flex justify-between items-center text-white rounded-t-lg">
-                      <div className="flex items-center gap-1">
+                      <div className="flex items-center gap-2">
                           <DropdownMenu>
                             <Tooltip>
                               <TooltipTrigger asChild>
@@ -305,7 +298,17 @@ export default function CodingPage() {
                             </TooltipTrigger>
                             <TooltipContent><p>Paste</p></TooltipContent>
                           </Tooltip>
-                          
+                      </div>
+
+                      <div className="flex items-center gap-4">
+                          <div className="flex items-center gap-2 p-1 bg-[#2d2d2d] rounded-md">
+                            <Button variant={viewMode === 'editor' ? 'secondary' : 'ghost'} size="sm" onClick={() => setViewMode('editor')} className={cn("text-white h-7 px-3 text-xs", viewMode === 'editor' ? 'bg-white/10' : 'hover:bg-white/10')}>
+                                <Code className="mr-2 h-4 w-4"/> Editor
+                            </Button>
+                            <Button variant={viewMode === 'output' ? 'secondary' : 'ghost'} size="sm" onClick={() => setViewMode('output')} className={cn("text-white h-7 px-3 text-xs", viewMode === 'output' ? 'bg-white/10' : 'hover:bg-white/10')}>
+                                <Play className="mr-2 h-4 w-4"/> Output
+                            </Button>
+                          </div>
                           <DropdownMenu>
                             <Tooltip>
                               <TooltipTrigger asChild>
@@ -321,21 +324,13 @@ export default function CodingPage() {
                                 <DropdownMenuCheckboxItem checked={showMinimap} onCheckedChange={setShowMinimap}>
                                   <BookOpen className="mr-2 h-4 w-4" /><span>Code Overview</span>
                                 </DropdownMenuCheckboxItem>
-                                <DropdownMenuCheckboxItem checked={viewMode === 'output'} onCheckedChange={(checked) => setViewMode(checked ? 'output' : 'editor')}>
-                                  <Eye className="mr-2 h-4 w-4" /><span>Preview Output</span>
-                                </DropdownMenuCheckboxItem>
                              </DropdownMenuContent>
                           </DropdownMenu>
                       </div>
+
                       <div className="flex items-center gap-2">
-                          <Button variant={viewMode === 'editor' ? 'secondary' : 'ghost'} size="sm" onClick={() => setViewMode('editor')} className={cn("text-white", viewMode === 'editor' ? 'bg-white/20' : 'hover:bg-white/10')}>
-                              <Code className="mr-2 h-4 w-4"/> Editor
-                          </Button>
-                          <Button variant={viewMode === 'output' ? 'secondary' : 'ghost'} size="sm" onClick={() => setViewMode('output')} className={cn("text-white", viewMode === 'output' ? 'bg-white/20' : 'hover:bg-white/10')}>
-                              <Play className="mr-2 h-4 w-4"/> Output
-                          </Button>
                           <Select onValueChange={(value) => handleLanguageChange(value as LanguageKey)} defaultValue={selectedLanguage}>
-                            <SelectTrigger className="w-32 bg-[#3c3c3c] border-[#3c3c3c] text-white focus:ring-white/50">
+                            <SelectTrigger className="w-32 h-8 bg-[#2d2d2d] border-[#2d2d2d] text-white focus:ring-white/50 text-xs">
                                 <SelectValue placeholder="Language" />
                             </SelectTrigger>
                             <SelectContent className="bg-[#1e1e1e] text-white border-gray-700">
@@ -348,7 +343,7 @@ export default function CodingPage() {
                           </Select>
                            <Tooltip>
                               <TooltipTrigger asChild>
-                                  <Button variant="secondary" size="sm" className="bg-green-500 text-white hover:bg-green-600" onClick={handleRunCode}>
+                                  <Button variant="secondary" size="sm" className="bg-green-500 text-white hover:bg-green-600 h-8 px-3" onClick={handleRunCode}>
                                     <Play className="mr-2 h-4 w-4" /> Run
                                   </Button>
                               </TooltipTrigger>
