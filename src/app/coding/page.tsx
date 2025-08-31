@@ -119,12 +119,12 @@ export default function CodingPage() {
   };
 
   const handleRunCode = () => {
-      const trimmedCode = code.trim();
-      const expected = expectedOutput[selectedLanguage];
+      const trimmedOutput = expectedOutput[selectedLanguage]?.output.trim();
+      
       // A simple check to see if the user's code produces the expected output.
       // This is a simulation and not a real code execution environment.
-      if (trimmedCode.includes(expected.output)) {
-          setOutput(`> ${expected.output}`);
+      if (code.includes(trimmedOutput)) {
+          setOutput(`> ${trimmedOutput}`);
       } else {
           setOutput("> Output for custom code is not supported yet.\n> Try running the default example.");
       }
@@ -286,23 +286,26 @@ export default function CodingPage() {
                                 </DropdownMenuItem>
                              </DropdownMenuContent>
                           </DropdownMenu>
-                          <DropdownMenu>
-                            <Tooltip>
-                              <TooltipTrigger asChild>
-                                <DropdownMenuTrigger asChild>
-                                  <Button variant="ghost" size="icon" className="text-white hover:bg-white/10"><Edit className="h-4 w-4" /></Button>
-                                </DropdownMenuTrigger>
-                              </TooltipTrigger>
-                              <TooltipContent>
-                                <p>Edit</p>
-                              </TooltipContent>
-                            </Tooltip>
-                             <DropdownMenuContent className="w-48">
-                                <DropdownMenuItem onSelect={() => handleEditorAction('cut')}><Scissors className="mr-2 h-4 w-4" /><span>Cut</span></DropdownMenuItem>
-                                <DropdownMenuItem onSelect={() => handleEditorAction('copy')}><Files className="mr-2 h-4 w-4" /><span>Copy</span></DropdownMenuItem>
-                                <DropdownMenuItem onSelect={() => handleEditorAction('paste')}><ClipboardPaste className="mr-2 h-4 w-4" /><span>Paste</span></DropdownMenuItem>
-                             </DropdownMenuContent>
-                          </DropdownMenu>
+
+                          <Tooltip>
+                            <TooltipTrigger asChild>
+                              <Button variant="ghost" size="icon" className="text-white hover:bg-white/10" onClick={() => handleEditorAction('cut')}><Scissors className="h-4 w-4" /></Button>
+                            </TooltipTrigger>
+                            <TooltipContent><p>Cut</p></TooltipContent>
+                          </Tooltip>
+                          <Tooltip>
+                            <TooltipTrigger asChild>
+                              <Button variant="ghost" size="icon" className="text-white hover:bg-white/10" onClick={() => handleEditorAction('copy')}><Files className="h-4 w-4" /></Button>
+                            </TooltipTrigger>
+                            <TooltipContent><p>Copy</p></TooltipContent>
+                          </Tooltip>
+                          <Tooltip>
+                            <TooltipTrigger asChild>
+                              <Button variant="ghost" size="icon" className="text-white hover:bg-white/10" onClick={() => handleEditorAction('paste')}><ClipboardPaste className="h-4 w-4" /></Button>
+                            </TooltipTrigger>
+                            <TooltipContent><p>Paste</p></TooltipContent>
+                          </Tooltip>
+                          
                           <DropdownMenu>
                             <Tooltip>
                               <TooltipTrigger asChild>

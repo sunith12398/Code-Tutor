@@ -28,6 +28,16 @@ export const MonacoEditor = forwardRef<MonacoEditorRef, MonacoEditorProps>(
 
         editor.focus();
 
+        const selection = editor.getSelection();
+        const model = editor.getModel();
+
+        // If no text is selected, select all text for copy/cut operations.
+        const noSelection = selection?.isEmpty();
+
+        if ((action === 'copy' || action === 'cut') && noSelection && model) {
+            editor.setSelection(model.getFullModelRange());
+        }
+
         if (action === 'copy') {
             editor.trigger('source', 'editor.action.clipboardCopyAction', null);
         } else if (action === 'cut') {
@@ -36,20 +46,24 @@ export const MonacoEditor = forwardRef<MonacoEditorRef, MonacoEditorProps>(
             try {
                 const clipboardText = await navigator.clipboard.readText();
                 if (clipboardText) {
-                    const selection = editor.getSelection();
-                    if (selection) {
-                        const newCode = editor.getModel()?.getValue().substring(0, selection.startColumn - 1) + clipboardText + editor.getModel()?.getValue().substring(selection.endColumn - 1);
+                    const currentSelection = editor.getSelection(); // Re-get selection in case it was changed
+                    if (currentSelection) {
                         editor.executeEdits('clipboard', [{
-                            range: selection,
+                            range: currentSelection,
                             text: clipboardText,
                             forceMoveMarkers: true
                         }]);
-                        return newCode;
+                        // onChange?.(editor.getValue()); // This is handled by the event listener
                     }
                 }
             } catch (err) {
                 console.error('Failed to read clipboard contents: ', err);
             }
+        }
+        
+        // If we selected all for copy/cut, reset selection to original position
+        if ((action === 'copy' || action === 'cut') && noSelection && selection) {
+            setTimeout(() => editor.setSelection(selection), 100);
         }
       }
     }));
@@ -86,6 +100,7 @@ export const MonacoEditor = forwardRef<MonacoEditorRef, MonacoEditorProps>(
           monacoEditorRef.current = null;
         }
       };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
     useEffect(() => {
@@ -103,21 +118,18 @@ export const MonacoEditor = forwardRef<MonacoEditorRef, MonacoEditorProps>(
     }, [value]);
 
     useEffect(() => {
-      if (monacoEditorRef.current && monacoInstance) {
-        const model = monacoEditorRef.current.getModel();
-        if(model) {
-            monacoInstance.editor.setModelLanguage(model, language);
-        }
-      }
+        const setModelLanguage = async () => {
+            if (monacoEditorRef.current) {
+                const monaco = await import('monaco-editor');
+                const model = monacoEditorRef.current.getModel();
+                if(model) {
+                    monaco.editor.setModelLanguage(model, language);
+                }
+            }
+        };
+        setModelLanguage();
     }, [language]);
-
-    // A bit of a hack to get monaco instance. We need it to set the language.
-    // This is because the instance is created asynchronously in the useEffect hook.
-    let monacoInstance: typeof import('monaco-editor') | null = null;
-    if (isMounted) {
-      import('monaco-editor').then(monaco => monacoInstance = monaco);
-    }
-
+    
     return <div ref={editorRef} style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }} />;
   }
 );
