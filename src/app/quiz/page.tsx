@@ -390,7 +390,7 @@ export default function QuizPage() {
     <div className="flex flex-col min-h-screen bg-background">
       <Header />
       <main className="flex-1 container mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 flex flex-col items-center">
-        <div className="w-full max-w-3xl">
+        <div className="w-full max-w-4xl">
            <div className="w-full mb-8">
             <Link href="/learn">
               <Button variant="ghost" className="-ml-4">
@@ -400,10 +400,10 @@ export default function QuizPage() {
             </Link>
           </div>
 
-          <div className="flex justify-between items-center mb-4">
+          <div className="flex justify-between items-center mb-6">
             <div className="flex-1">
                 <Select onValueChange={(value) => handleLanguageChange(value as LanguageKey)} defaultValue={selectedLanguage}>
-                <SelectTrigger className="w-32">
+                <SelectTrigger className="w-40">
                     <SelectValue placeholder="Language" />
                 </SelectTrigger>
                 <SelectContent>
@@ -416,46 +416,32 @@ export default function QuizPage() {
                 </Select>
             </div>
             <div className="flex-1 text-center">
-              <h1 className="text-3xl font-bold">{languages.find(l => l.value === selectedLanguage)?.label} Quiz</h1>
+              <h1 className="text-4xl font-bold">{languages.find(l => l.value === selectedLanguage)?.label} Quiz</h1>
             </div>
             <div className="flex-1"></div>
           </div>
-           <p className="text-muted-foreground text-center mb-8">
+           <p className="text-muted-foreground text-center mb-12">
                 Test your knowledge with these multiple-choice questions.
             </p>
 
-            <Card className="p-6 sm:p-8">
+            <div className="mb-8">
                 <div className="flex items-center justify-center mb-8">
-                    <Button onClick={handlePrevQuestion} disabled={currentQuestionIndex === 0} variant="ghost" size="icon">
+                    <Button onClick={handlePrevQuestion} disabled={currentQuestionIndex === 0} variant="outline" size="icon">
                         <ChevronLeft className="h-5 w-5" />
                     </Button>
-                    <div className="flex items-center gap-2 mx-4">
-                    {Array.from({ length: totalQuestions }).map((_, index) => (
-                        <button
-                            key={index}
-                            onClick={() => {
-                                setCurrentQuestionIndex(index);
-                                setSelectedAnswer(null);
-                            }}
-                            className={cn(
-                            "h-8 w-8 rounded-full text-sm font-medium transition-colors",
-                            index === currentQuestionIndex
-                                ? "bg-primary text-primary-foreground"
-                                : "bg-muted text-muted-foreground hover:bg-muted/80"
-                            )}
-                        >
-                        {index + 1}
-                        </button>
-                    ))}
+                    <div className="flex-1 text-center mx-4">
+                      <p className="text-lg font-semibold text-muted-foreground">
+                        Question {currentQuestionIndex + 1} of {totalQuestions}
+                      </p>
                     </div>
-                    <Button onClick={handleNextQuestion} disabled={currentQuestionIndex === totalQuestions - 1} variant="ghost" size="icon">
+                    <Button onClick={handleNextQuestion} disabled={currentQuestionIndex === totalQuestions - 1} variant="outline" size="icon">
                         <ChevronRight className="h-5 w-5" />
                     </Button>
                 </div>
 
-                <div className="text-center">
-                    <h2 className="text-2xl font-bold mb-8 min-h-[6rem] flex items-center justify-center">{currentQuestion.question}</h2>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="text-center p-4 sm:p-8">
+                    <h2 className="text-2xl md:text-3xl font-bold mb-10 min-h-[6rem] flex items-center justify-center">{currentQuestion.question}</h2>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
                     {currentQuestion.options.map((option, index) => (
                         <Card
                         key={option}
@@ -466,19 +452,14 @@ export default function QuizPage() {
                         onClick={() => handleSelectAnswer(option)}
                         >
                         <div className="flex items-center w-full">
-                            <div className="font-bold mr-4">{String.fromCharCode(65 + index)}</div>
-                            <div className="flex-1">{option}</div>
+                            <div className="font-bold mr-4 text-primary">{String.fromCharCode(65 + index)}</div>
+                            <div className="flex-1 font-medium">{option}</div>
                         </div>
                         </Card>
                     ))}
                     </div>
                 </div>
-            </Card>
-
-            <div className="flex justify-end mt-8">
-                <Button variant="outline" className="bg-white text-black hover:bg-gray-100">Submit Quiz</Button>
             </div>
-
         </div>
       </main>
     </div>
