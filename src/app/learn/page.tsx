@@ -51,14 +51,6 @@ export default function LearnPage() {
         <Header />
         <main className="flex-1 container mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
           <div className="max-w-5xl mx-auto">
-            <div className="mb-8">
-              <Link href="/">
-                <Button variant="ghost" className="mb-4 -ml-4">
-                  <ArrowLeft className="mr-2 h-4 w-4" />
-                  Back to Home
-                </Button>
-              </Link>
-            </div>
             <div className="text-center mb-12">
               <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
                 Select a <span className="text-primary">Language</span>

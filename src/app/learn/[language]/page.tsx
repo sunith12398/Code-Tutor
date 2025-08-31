@@ -168,12 +168,6 @@ export default function LanguagePage({ params }: { params: { language: string } 
       <main className="flex-1 container mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
         <div className="max-w-5xl mx-auto">
           <div className="mb-8">
-            <Link href="/learn">
-              <Button variant="ghost" className="mb-4 -ml-4">
-                <ArrowLeft className="mr-2 h-4 w-4" />
-                Back to Languages
-              </Button>
-            </Link>
             <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-2">
               Learn {lang.name} Programming
             </h1>

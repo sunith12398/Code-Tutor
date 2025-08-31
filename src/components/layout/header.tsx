@@ -19,7 +19,7 @@ import { cn } from "@/lib/utils";
 
 
 const navLinks = [
-  { href: "/learn", label: "Learn/Practice", icon: Book },
+  { href: "/learn", label: "Learn", icon: Book },
   { href: "/quiz", label: "Quiz", icon: Puzzle },
   { href: "/coding", label: "Coding", icon: Code },
   { href: "/resources", label: "Resources", icon: GraduationCap },
@@ -31,11 +31,11 @@ export function Header() {
   const userName = "Alex";
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-t-2 border-t-black bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <header className="sticky top-0 z-50 w-full border-b border-t-2 border-t-primary bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 flex h-16 items-center justify-between">
         <div className="flex items-center">
           <Link href="/" className="flex items-center gap-2">
-            <GraduationCap className="h-6 w-6 text-foreground" />
+            <GraduationCap className="h-6 w-6 text-primary" />
             <span className="font-bold text-lg text-foreground">Code Tutor</span>
           </Link>
         </div>
@@ -47,8 +47,8 @@ export function Header() {
                 href={link.href}
                 className={cn(
                   "px-4 py-2 rounded-md transition-colors",
-                  pathname === link.href
-                    ? "bg-stone-500 text-white font-semibold"
+                  pathname.startsWith(link.href)
+                    ? "bg-muted text-primary font-semibold"
                     : "text-muted-foreground hover:bg-muted hover:text-foreground"
                 )}
               >
@@ -87,7 +87,7 @@ export function Header() {
                     href={link.href}
                     className={cn(
                       "flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary",
-                      pathname === link.href && "bg-muted text-primary font-semibold"
+                      pathname.startsWith(link.href) && "bg-muted text-primary font-semibold"
                     )}
                     onClick={() => setIsMenuOpen(false)}
                   >
@@ -111,7 +111,7 @@ function UserMenu({userName}: {userName: string}) {
     return (
         <DropdownMenu>
             <DropdownMenuTrigger asChild>
-                <Button variant="ghost" className="relative h-10 px-4 rounded-full bg-black text-white hover:bg-black/80">
+                <Button variant="secondary" className="relative h-10 px-4 rounded-full">
                   {userName}
                 </Button>
             </DropdownMenuTrigger>

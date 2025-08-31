@@ -391,19 +391,10 @@ export default function QuizPage() {
       <Header />
       <main className="flex-1 container mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 flex flex-col items-center">
         <div className="w-full max-w-4xl">
-           <div className="w-full mb-8">
-            <Link href="/learn">
-              <Button variant="ghost" className="-ml-4">
-                <ArrowLeft className="mr-2 h-4 w-4" />
-                Back to Learn
-              </Button>
-            </Link>
-          </div>
-
-          <div className="flex justify-between items-center mb-6">
-            <div className="flex-1">
+          <div className="flex flex-col sm:flex-row justify-between items-center mb-6 gap-4">
+            <div className="flex-1 w-full sm:w-auto">
                 <Select onValueChange={(value) => handleLanguageChange(value as LanguageKey)} defaultValue={selectedLanguage}>
-                <SelectTrigger className="w-40">
+                <SelectTrigger className="w-full sm:w-40">
                     <SelectValue placeholder="Language" />
                 </SelectTrigger>
                 <SelectContent>
@@ -416,7 +407,7 @@ export default function QuizPage() {
                 </Select>
             </div>
             <div className="flex-1 text-center">
-              <h1 className="text-4xl font-bold">{languages.find(l => l.value === selectedLanguage)?.label} Quiz</h1>
+              <h1 className="text-3xl sm:text-4xl font-bold">{languages.find(l => l.value === selectedLanguage)?.label} Quiz</h1>
             </div>
             <div className="flex-1"></div>
           </div>

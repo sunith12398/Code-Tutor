@@ -87,8 +87,8 @@ export default function Home() {
             <Card className="flex flex-col hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
               <CardHeader>
                 <div className="flex items-center gap-4">
-                  <div className="bg-white border p-3 rounded-full">
-                    <BookOpen className="w-6 h-6 text-black" />
+                  <div className="bg-muted p-3 rounded-full">
+                    <BookOpen className="w-6 h-6 text-foreground" />
                   </div>
                   <CardTitle className="text-xl font-semibold text-foreground">Continue Learning</CardTitle>
                 </div>
@@ -99,7 +99,7 @@ export default function Home() {
                 </CardDescription>
                 <div className="pt-6 flex gap-2">
                   <Link href={continueLearningLink} className="flex-1">
-                     <Button className="w-full bg-black text-white hover:bg-black/80">
+                     <Button className="w-full bg-primary text-primary-foreground hover:bg-primary/80">
                        {learningLanguage ? `Continue with ${learningLanguage}` : 'Go to Lessons'}
                        <ArrowRight className="ml-2 h-5 w-5" />
                      </Button>
@@ -126,8 +126,8 @@ export default function Home() {
             <Card className="flex flex-col hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
               <CardHeader>
                 <div className="flex items-center gap-4">
-                  <div className="bg-white border p-3 rounded-full">
-                    <Lightbulb className="w-6 h-6 text-black" />
+                  <div className="bg-muted p-3 rounded-full">
+                    <Lightbulb className="w-6 h-6 text-foreground" />
                   </div>
                   <CardTitle className="text-xl font-semibold text-foreground">Ask the Tutor</CardTitle>
                 </div>
@@ -138,7 +138,7 @@ export default function Home() {
                 </CardDescription>
                 <div className="pt-6">
                   <Link href="/coding" className="w-full">
-                    <Button className="w-full bg-black text-white hover:bg-black/80">
+                    <Button className="w-full bg-primary text-primary-foreground hover:bg-primary/80">
                       Ask the Tutor
                       <ArrowRight className="ml-2 h-5 w-5" />
                     </Button>

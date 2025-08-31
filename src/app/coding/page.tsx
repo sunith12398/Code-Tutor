@@ -5,7 +5,7 @@ import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { Header } from "@/components/layout/header";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { Maximize, Send, Code, Eye, Menu, Scissors, Files, ClipboardPaste, Play, Bot, CodeXml, Loader2, Home, Book, Puzzle, BookOpen, Minimize, XCircle } from "lucide-react";
@@ -194,12 +194,7 @@ export default function CodingPage() {
           {/* Left Column: AI Tutor */}
           <div className="flex flex-col h-full md:col-span-3">
             <Card className="flex-1 flex flex-col h-full overflow-hidden">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Bot className="h-6 w-6" /> Ask Anything
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="flex-1 flex flex-col justify-between gap-4 overflow-auto">
+              <CardContent className="flex-1 flex flex-col justify-between gap-4 overflow-auto p-4">
                   <div className="flex-1 space-y-4 pr-2 overflow-y-auto">
                       {isLoadingAi && !aiResponse && (
                          <div className="p-3 bg-muted rounded-lg text-sm">
@@ -399,5 +394,3 @@ export default function CodingPage() {
     </TooltipProvider>
   );
 }
-
-    
