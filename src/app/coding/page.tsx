@@ -12,6 +12,7 @@ import { Maximize, Send, Code, Eye, Menu, Scissors, Files, ClipboardPaste, Play,
 import { MonacoEditor, MonacoEditorRef } from "@/components/monaco-editor";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { askTheTutor } from "@/ai/flows/ask-the-tutor";
+import { executeCode } from "@/ai/flows/execute-code";
 import { useToast } from "@/hooks/use-toast";
 import {
   DropdownMenu,
@@ -76,20 +77,13 @@ fn main() {
 `,
 }
 
-const expectedOutput: { [key in LanguageKey]: { code: string, output: string } } = {
-    cpp: { code: defaultCode.cpp, output: "42" },
-    c: { code: defaultCode.c, output: "Hello, World!" },
-    python: { code: defaultCode.python, output: "Hello, World!" },
-    ruby: { code: defaultCode.ruby, output: "Hello, World!" },
-    rust: { code: defaultCode.rust, output: "Hello, World!" },
-}
-
 type LanguageKey = keyof typeof defaultCode;
 
 export default function CodingPage() {
   const [selectedLanguage, setSelectedLanguage] = useState<LanguageKey>("cpp");
   const [code, setCode] = useState(defaultCode.cpp);
   const [output, setOutput] = useState("");
+  const [isExecuting, setIsExecuting] = useState(false);
   const [aiResponse, setAiResponse] = useState("");
   const [aiQuestion, setAiQuestion] = useState("");
   const [isLoadingAi, setIsLoadingAi] = useState(false);
@@ -108,19 +102,24 @@ export default function CodingPage() {
     setOutput("");
   };
 
-  const handleRunCode = () => {
-      const languageDefault = expectedOutput[selectedLanguage];
-      // A simple check to see if the user's code produces the expected output.
-      // This is a simulation and not a real code execution environment.
-      // We normalize whitespace to make the check more robust.
-      const normalize = (str: string) => str.replace(/\s+/g, ' ').trim();
-
-      if (normalize(code) === normalize(languageDefault.code)) {
-          setOutput(`> ${languageDefault.output}`);
-      } else {
-          setOutput("> Output for custom code is not supported yet.\n> Try running the default example.");
-      }
+  const handleRunCode = async () => {
+      setIsExecuting(true);
+      setOutput('');
       setViewMode('output');
+      try {
+          const result = await executeCode({ code, language: selectedLanguage });
+          setOutput(`> ${result.output}`);
+      } catch (error) {
+          console.error(error);
+          toast({
+              variant: "destructive",
+              title: "Execution Error",
+              description: "There was an error running the code.",
+          });
+          setOutput("> An unexpected error occurred.");
+      } finally {
+          setIsExecuting(false);
+      }
   };
 
   const handleAskAi = async () => {
@@ -338,8 +337,9 @@ export default function CodingPage() {
                           </Select>
                            <Tooltip>
                               <TooltipTrigger asChild>
-                                  <Button variant="secondary" size="sm" className="bg-green-500 text-white hover:bg-green-600 h-8 px-3" onClick={handleRunCode}>
-                                    <Play className="mr-2 h-4 w-4" /> Run
+                                  <Button variant="secondary" size="sm" className="bg-green-500 text-white hover:bg-green-600 h-8 px-3" onClick={handleRunCode} disabled={isExecuting}>
+                                    {isExecuting ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Play className="mr-2 h-4 w-4" />}
+                                    Run
                                   </Button>
                               </TooltipTrigger>
                               <TooltipContent>
@@ -381,7 +381,12 @@ export default function CodingPage() {
                              </Button>
                         </div>
                         <div className="flex-1 p-4 font-mono text-sm overflow-auto">
-                          {output ? <pre>{output}</pre> : <span className="text-gray-500">Click "Run" to see the output.</span>}
+                          {isExecuting ? (
+                             <div className="flex items-center gap-2">
+                               <Loader2 className="h-4 w-4 animate-spin" />
+                               <span>Executing...</span>
+                             </div>
+                          ) : output ? <pre>{output}</pre> : <span className="text-gray-500">Click "Run" to see the output.</span>}
                         </div>
                     </div>
                   )}
