@@ -11,6 +11,7 @@ import { Maximize, Send, Code, Play, Bot, CodeXml, Loader2, Minimize, XCircle, C
 import { MonacoEditor, MonacoEditorRef } from "@/components/monaco-editor";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { askTheTutor } from "@/ai/flows/ask-the-tutor";
+import { executeCode } from "@/ai/flows/execute-code";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 
@@ -98,31 +99,19 @@ export default function CodingPage() {
     setViewMode('output');
 
     try {
-        const response = await fetch('/api/execute', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({ language: selectedLanguage, code }),
-        });
-
-        if (!response.ok) {
-            const errorResult = await response.json();
-            throw new Error(errorResult.error || 'Failed to execute code.');
-        }
-
-        const result = await response.json();
-        setOutput(result.output);
-
+      const selectedLangLabel = languages.find(l => l.value === selectedLanguage)?.label || selectedLanguage;
+      const result = await executeCode({ language: selectedLangLabel, code });
+      setOutput(result.output);
     } catch (error: any) {
-        setOutput(`Execution failed: ${error.message}`);
-        toast({
-            variant: "destructive",
-            title: "Execution Error",
-            description: error.message || "There was an error running your code.",
-        });
+      const errorMessage = error.message || "An unexpected error occurred.";
+      setOutput(`Execution failed: ${errorMessage}`);
+      toast({
+          variant: "destructive",
+          title: "Execution Error",
+          description: errorMessage,
+      });
     } finally {
-        setIsExecuting(false);
+      setIsExecuting(false);
     }
   };
 
