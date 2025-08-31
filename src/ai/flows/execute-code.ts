@@ -30,11 +30,27 @@ const prompt = ai.definePrompt({
   name: 'executeCodePrompt',
   input: {schema: ExecuteCodeInputSchema},
   output: {schema: ExecuteCodeOutputSchema},
-  prompt: `You are a code execution engine. Execute the following {{language}} code and return its standard output.
+  prompt: `You are a universal code interpreter. Your task is to analyze the provided code snippet in the specified language and return its exact standard output.
 
-Do not provide any explanation, only the direct output or error message.
+**Instructions:**
+1.  **Analyze the Code:** Carefully examine the code logic.
+2.  **Simulate Execution:** Determine what the code would print to the standard output.
+3.  **Return ONLY the Output:** Your response must contain *only* the raw output. Do not include any explanations, comments, or markdown formatting like backticks.
+4.  **Handle Errors:** If the code contains a syntax error or would result in a runtime error, return the standard error message that the language's compiler or interpreter would produce.
 
-Code:
+**Example 1: Successful Execution**
+*   **Language:** Python
+*   **Code:** \`print("Hello, World!")\`
+*   **Your Expected Output:** \`Hello, World!\`
+
+**Example 2: Error Handling**
+*   **Language:** C++
+*   **Code:** \`#include <iostream> int main() { std::cout << "Hello" << std::endl; }\`
+*   **Your Expected Output:** \`error: expected ';' after expression\`
+
+**Current Task:**
+*   **Language:** {{language}}
+*   **Code:**
 \`\`\`{{language}}
 {{{code}}}
 \`\`\`
