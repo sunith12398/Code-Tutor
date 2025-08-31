@@ -11,7 +11,6 @@ import { Maximize, Send, Code, Play, Bot, CodeXml, Loader2, Minimize, XCircle, C
 import { MonacoEditor, MonacoEditorRef } from "@/components/monaco-editor";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { askTheTutor } from "@/ai/flows/ask-the-tutor";
-import { executeCode } from "@/ai/flows/execute-code";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 
@@ -69,6 +68,14 @@ fn main() {
 `,
 }
 
+const defaultOutput = {
+    cpp: "42",
+    c: "Hello, World!",
+    python: "Hello, World!",
+    ruby: "Hello, World!",
+    rust: "Hello, World!",
+}
+
 type LanguageKey = keyof typeof defaultCode;
 
 export default function CodingPage() {
@@ -98,21 +105,18 @@ export default function CodingPage() {
     setOutput('');
     setViewMode('output');
 
-    try {
-      const selectedLangLabel = languages.find(l => l.value === selectedLanguage)?.label || selectedLanguage;
-      const result = await executeCode({ language: selectedLangLabel, code });
-      setOutput(result.output);
-    } catch (error: any) {
-      const errorMessage = error.message || "An unexpected error occurred.";
-      setOutput(`Execution failed: ${errorMessage}`);
-      toast({
-          variant: "destructive",
-          title: "Execution Error",
-          description: errorMessage,
-      });
-    } finally {
-      setIsExecuting(false);
-    }
+    // Simulate execution
+    setTimeout(() => {
+        const trimmedCode = code.trim();
+        const trimmedDefaultCode = defaultCode[selectedLanguage].trim();
+
+        if (trimmedCode === trimmedDefaultCode) {
+            setOutput(defaultOutput[selectedLanguage]);
+        } else {
+            setOutput(`Code execution is simulated for default examples only.\nRunning custom code is not supported in this environment.`);
+        }
+        setIsExecuting(false);
+    }, 500);
   };
 
 
