@@ -2,7 +2,6 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import Link from "next/link";
 import { Header } from "@/components/layout/header";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -69,14 +68,6 @@ fn main() {
 `,
 }
 
-const defaultOutput = {
-    cpp: "42",
-    c: "Hello, World!",
-    python: "Hello, World!",
-    ruby: "Hello, World!",
-    rust: "Hello, World!",
-};
-
 type LanguageKey = keyof typeof defaultCode;
 
 export default function CodingPage() {
@@ -105,21 +96,36 @@ export default function CodingPage() {
     setIsExecuting(true);
     setOutput('');
     setViewMode('output');
-    
-    // Simulate execution delay
-    await new Promise(resolve => setTimeout(resolve, 500));
 
-    const trimmedCode = code.trim();
-    const trimmedDefaultCode = defaultCode[selectedLanguage].trim();
+    try {
+        const response = await fetch('/api/execute', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ language: selectedLanguage, code }),
+        });
 
-    if (trimmedCode === trimmedDefaultCode) {
-        setOutput(`> ${defaultOutput[selectedLanguage]}`);
-    } else {
-        setOutput("> Execution of custom code is not supported in this environment.\n> Please run one of the default examples.");
+        if (!response.ok) {
+            const errorResult = await response.json();
+            throw new Error(errorResult.error || 'Failed to execute code.');
+        }
+
+        const result = await response.json();
+        setOutput(result.output);
+
+    } catch (error: any) {
+        setOutput(`Execution failed: ${error.message}`);
+        toast({
+            variant: "destructive",
+            title: "Execution Error",
+            description: error.message || "There was an error running your code.",
+        });
+    } finally {
+        setIsExecuting(false);
     }
-
-    setIsExecuting(false);
   };
+
 
   const handleAskAi = async () => {
     if (!aiQuestion.trim()) return;
@@ -348,5 +354,3 @@ export default function CodingPage() {
     </TooltipProvider>
   );
 }
-
-    
