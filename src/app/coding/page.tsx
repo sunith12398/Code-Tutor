@@ -1,24 +1,22 @@
 
 "use client";
 
-import { useState, useRef } from "react";
-import Image from "next/image";
+import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { Header } from "@/components/layout/header";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { Maximize, Send, Settings, Code, Eye, Menu, Copy, Check, Play, ChevronDown, Bot, CodeXml, Loader2, Home, Book, Puzzle, Clipboard, ClipboardCopy, ClipboardPaste, XCircle, Edit, Scissors, Files, EyeOff, BookOpen, Minimize } from "lucide-react";
+import { Maximize, Send, Code, Eye, Menu, Scissors, Files, ClipboardPaste, Play, Bot, CodeXml, Loader2, Home, Book, Puzzle, BookOpen, Minimize, XCircle } from "lucide-react";
 import { MonacoEditor, MonacoEditorRef } from "@/components/monaco-editor";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
-import { askTheTutor, AskTheTutorInput } from "@/ai/flows/ask-the-tutor";
+import { askTheTutor } from "@/ai/flows/ask-the-tutor";
 import { useToast } from "@/hooks/use-toast";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuSeparator,
   DropdownMenuCheckboxItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
@@ -32,14 +30,6 @@ const languages = [
   { value: "ruby", label: "Ruby" },
   { value: "rust", label: "Rust" },
 ];
-
-const topics = {
-    cpp: ["Variables", "Functions", "Classes", "Pointers", "Inheritance", "Polymorphism", "Templates", "STL Containers", "Exception Handling"],
-    c: ["Variables & Data Types", "Operators", "Control Flow", "Functions", "Arrays & Strings", "Pointers", "Structs", "File I/O", "Dynamic Memory Allocation", "Macros"],
-    python: ["Variables & Types", "Lists", "Dictionaries", "Functions", "Classes", "Modules", "File I/O", "Exceptions", "Decorators", "Generators", "Asyncio"],
-    ruby: ["Variables & Constants", "Methods", "Classes & Objects", "Blocks", "Modules & Mixins", "Enumerable", "Hashes", "Gems", "Metaprogramming"],
-    rust: ["Variables & Mutability", "Data Types", "Functions", "Ownership", "Structs", "Enums & Pattern Matching", "Traits", "Lifetimes", "Error Handling", "Generics"],
-}
 
 const defaultCode = {
     cpp: `// Welcome to the C++ Variables challenge!
@@ -94,7 +84,7 @@ const expectedOutput: { [key in LanguageKey]: { code: string, output: string } }
     rust: { code: defaultCode.rust, output: "Hello, World!" },
 }
 
-type LanguageKey = keyof typeof topics;
+type LanguageKey = keyof typeof defaultCode;
 
 export default function CodingPage() {
   const [selectedLanguage, setSelectedLanguage] = useState<LanguageKey>("cpp");
@@ -119,12 +109,14 @@ export default function CodingPage() {
   };
 
   const handleRunCode = () => {
-      const trimmedOutput = expectedOutput[selectedLanguage]?.output.trim();
-      
+      const languageDefault = expectedOutput[selectedLanguage];
       // A simple check to see if the user's code produces the expected output.
       // This is a simulation and not a real code execution environment.
-      if (code.includes(trimmedOutput)) {
-          setOutput(`> ${trimmedOutput}`);
+      // We normalize whitespace to make the check more robust.
+      const normalize = (str: string) => str.replace(/\s+/g, ' ').trim();
+
+      if (normalize(code) === normalize(languageDefault.code)) {
+          setOutput(`> ${languageDefault.output}`);
       } else {
           setOutput("> Output for custom code is not supported yet.\n> Try running the default example.");
       }
@@ -169,7 +161,7 @@ export default function CodingPage() {
       }
   }
 
-  const handleEditorAction = async (action: 'cut' | 'copy' | 'paste') => {
+  const handleEditorAction = (action: 'cut' | 'copy' | 'paste') => {
     editorRef.current?.trigger(action);
   };
   
@@ -178,13 +170,21 @@ export default function CodingPage() {
     if (!elem) return;
 
     if (!document.fullscreenElement) {
-      elem.requestFullscreen().then(() => setIsFullscreen(true)).catch(err => {
+      elem.requestFullscreen().catch(err => {
         console.error(`Error attempting to enable full-screen mode: ${err.message} (${err.name})`);
       });
     } else {
-      document.exitFullscreen().then(() => setIsFullscreen(false));
+      document.exitFullscreen();
     }
   };
+
+  useEffect(() => {
+    const onFullscreenChange = () => {
+      setIsFullscreen(!!document.fullscreenElement);
+    };
+    document.addEventListener('fullscreenchange', onFullscreenChange);
+    return () => document.removeEventListener('fullscreenchange', onFullscreenChange);
+  }, []);
 
   return (
     <TooltipProvider>
@@ -399,3 +399,5 @@ export default function CodingPage() {
     </TooltipProvider>
   );
 }
+
+    
