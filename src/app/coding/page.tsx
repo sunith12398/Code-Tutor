@@ -8,19 +8,12 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { Maximize, Send, Code, Eye, Menu, Scissors, Files, ClipboardPaste, Play, Bot, CodeXml, Loader2, Home, Book, Puzzle, BookOpen, Minimize, XCircle } from "lucide-react";
+import { Maximize, Send, Code, Play, Bot, CodeXml, Loader2, Minimize, XCircle } from "lucide-react";
 import { MonacoEditor, MonacoEditorRef } from "@/components/monaco-editor";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { askTheTutor } from "@/ai/flows/ask-the-tutor";
 import { executeCode } from "@/ai/flows/execute-code";
 import { useToast } from "@/hooks/use-toast";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuCheckboxItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
 
 
@@ -88,7 +81,6 @@ export default function CodingPage() {
   const [aiQuestion, setAiQuestion] = useState("");
   const [isLoadingAi, setIsLoadingAi] = useState(false);
   const [aiGeneratedCode, setAiGeneratedCode] = useState("");
-  const [showMinimap, setShowMinimap] = useState(false);
   const [viewMode, setViewMode] = useState<'editor' | 'output'>('editor');
   const [isFullscreen, setIsFullscreen] = useState(false);
   const { toast } = useToast();
@@ -159,10 +151,6 @@ export default function CodingPage() {
           toast({ title: "Code loaded from AI response." });
       }
   }
-
-  const handleEditorAction = (action: 'cut' | 'copy' | 'paste') => {
-    editorRef.current?.trigger(action);
-  };
   
   const handleToggleFullscreen = () => {
     const elem = fullscreenContainerRef.current;
@@ -250,52 +238,7 @@ export default function CodingPage() {
               <div className="flex-1 relative flex flex-col" style={{minHeight: 0}}>
                 <div className="bg-[#1e1e1e] p-2 flex justify-between items-center text-white rounded-t-lg">
                       <div className="flex items-center gap-2">
-                          <DropdownMenu>
-                            <Tooltip>
-                              <TooltipTrigger asChild>
-                                <DropdownMenuTrigger asChild>
-                                  <Button variant="ghost" size="icon" className="text-white hover:bg-white/10"><Menu className="h-4 w-4" /></Button>
-                                </DropdownMenuTrigger>
-                              </TooltipTrigger>
-                              <TooltipContent>
-                                <p>File</p>
-                              </TooltipContent>
-                            </Tooltip>
-                             <DropdownMenuContent className="w-48">
-                                <DropdownMenuItem asChild>
-                                  <Link href="/"><Home className="mr-2 h-4 w-4" /><span>Home</span></Link>
-                                </DropdownMenuItem>
-                                <DropdownMenuItem asChild>
-                                  <Link href="/learn"><Book className="mr-2 h-4 w-4" /><span>Learn/Practice</span></Link>
-                                </DropdownMenuItem>
-                                <DropdownMenuItem asChild>
-                                  <Link href="/quiz"><Puzzle className="mr-2 h-4 w-4" /><span>Quiz</span></Link>
-                                </DropdownMenuItem>
-                             </DropdownMenuContent>
-                          </DropdownMenu>
-
-                          <Tooltip>
-                            <TooltipTrigger asChild>
-                              <Button variant="ghost" size="icon" className="text-white hover:bg-white/10" onClick={() => handleEditorAction('cut')}><Scissors className="h-4 w-4" /></Button>
-                            </TooltipTrigger>
-                            <TooltipContent><p>Cut</p></TooltipContent>
-                          </Tooltip>
-                          <Tooltip>
-                            <TooltipTrigger asChild>
-                              <Button variant="ghost" size="icon" className="text-white hover:bg-white/10" onClick={() => handleEditorAction('copy')}><Files className="h-4 w-4" /></Button>
-                            </TooltipTrigger>
-                            <TooltipContent><p>Copy</p></TooltipContent>
-                          </Tooltip>
-                          <Tooltip>
-                            <TooltipTrigger asChild>
-                              <Button variant="ghost" size="icon" className="text-white hover:bg-white/10" onClick={() => handleEditorAction('paste')}><ClipboardPaste className="h-4 w-4" /></Button>
-                            </TooltipTrigger>
-                            <TooltipContent><p>Paste</p></TooltipContent>
-                          </Tooltip>
-                      </div>
-
-                      <div className="flex items-center gap-4">
-                          <div className="flex items-center gap-2 p-1 bg-[#2d2d2d] rounded-md">
+                         <div className="flex items-center gap-2 p-1 bg-[#2d2d2d] rounded-md">
                             <Button variant={viewMode === 'editor' ? 'secondary' : 'ghost'} size="sm" onClick={() => setViewMode('editor')} className={cn("text-white h-7 px-3 text-xs", viewMode === 'editor' ? 'bg-white/10' : 'hover:bg-white/10')}>
                                 <Code className="mr-2 h-4 w-4"/> Editor
                             </Button>
@@ -303,23 +246,6 @@ export default function CodingPage() {
                                 <Play className="mr-2 h-4 w-4"/> Output
                             </Button>
                           </div>
-                          <DropdownMenu>
-                            <Tooltip>
-                              <TooltipTrigger asChild>
-                                <DropdownMenuTrigger asChild>
-                                  <Button variant="ghost" size="icon" className="text-white hover:bg-white/10"><Eye className="h-4 w-4" /></Button>
-                                </DropdownMenuTrigger>
-                              </TooltipTrigger>
-                              <TooltipContent>
-                                <p>View</p>
-                              </TooltipContent>
-                            </Tooltip>
-                             <DropdownMenuContent className="w-48">
-                                <DropdownMenuCheckboxItem checked={showMinimap} onCheckedChange={setShowMinimap}>
-                                  <BookOpen className="mr-2 h-4 w-4" /><span>Code Overview</span>
-                                </DropdownMenuCheckboxItem>
-                             </DropdownMenuContent>
-                          </DropdownMenu>
                       </div>
 
                       <div className="flex items-center gap-2">
@@ -368,7 +294,7 @@ export default function CodingPage() {
                               onChange={(value) => setCode(value || "")}
                               options={{ 
                                 theme: 'vs-dark', 
-                                minimap: { enabled: showMinimap } 
+                                minimap: { enabled: false } 
                               }}
                           />
                       </div>
