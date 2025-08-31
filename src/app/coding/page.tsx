@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { Maximize, Send, Code, Play, Bot, CodeXml, Loader2, Minimize, XCircle } from "lucide-react";
+import { Maximize, Send, Code, Play, Bot, CodeXml, Loader2, Minimize, XCircle, Copy } from "lucide-react";
 import { MonacoEditor, MonacoEditorRef } from "@/components/monaco-editor";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { askTheTutor } from "@/ai/flows/ask-the-tutor";
@@ -125,7 +125,6 @@ export default function CodingPage() {
         const result = await askTheTutor({ question: aiQuestion, language: selectedLangLabel });
         setAiResponse(result.answer);
 
-        // Simple regex to extract code blocks from markdown
         const codeBlockRegex = /```[\w]*\n([\s\S]*?)\n```/g;
         const matches = [...result.answer.matchAll(codeBlockRegex)];
         if (matches.length > 0) {
@@ -164,6 +163,13 @@ export default function CodingPage() {
       document.exitFullscreen();
     }
   };
+
+  const handleCopyCode = () => {
+    if (editorRef.current) {
+        editorRef.current.trigger('copy');
+        toast({ title: "Code copied to clipboard." });
+    }
+  }
 
   useEffect(() => {
     const onFullscreenChange = () => {
@@ -261,6 +267,16 @@ export default function CodingPage() {
                                 ))}
                             </SelectContent>
                           </Select>
+                          <Tooltip>
+                              <TooltipTrigger asChild>
+                                  <Button variant="ghost" size="icon" className="text-white hover:bg-white/10 h-8 w-8" onClick={handleCopyCode}>
+                                    <Copy className="h-4 w-4" />
+                                  </Button>
+                              </TooltipTrigger>
+                              <TooltipContent>
+                                  <p>Copy Code</p>
+                              </TooltipContent>
+                          </Tooltip>
                            <Tooltip>
                               <TooltipTrigger asChild>
                                   <Button variant="secondary" size="sm" className="bg-green-500 text-white hover:bg-green-600 h-8 px-3" onClick={handleRunCode} disabled={isExecuting}>
