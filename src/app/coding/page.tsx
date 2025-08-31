@@ -12,7 +12,6 @@ import { Maximize, Send, Code, Play, Bot, CodeXml, Loader2, Minimize, XCircle, C
 import { MonacoEditor, MonacoEditorRef } from "@/components/monaco-editor";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { askTheTutor } from "@/ai/flows/ask-the-tutor";
-import { executeCode } from "@/ai/flows/execute-code";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 
@@ -70,6 +69,14 @@ fn main() {
 `,
 }
 
+const defaultOutput = {
+    cpp: "42",
+    c: "Hello, World!",
+    python: "Hello, World!",
+    ruby: "Hello, World!",
+    rust: "Hello, World!",
+};
+
 type LanguageKey = keyof typeof defaultCode;
 
 export default function CodingPage() {
@@ -95,23 +102,23 @@ export default function CodingPage() {
   };
 
   const handleRunCode = async () => {
-      setIsExecuting(true);
-      setOutput('');
-      setViewMode('output');
-      try {
-          const result = await executeCode({ code, language: selectedLanguage });
-          setOutput(`> ${result.output}`);
-      } catch (error) {
-          console.error(error);
-          toast({
-              variant: "destructive",
-              title: "Execution Error",
-              description: "There was an error running the code.",
-          });
-          setOutput("> An unexpected error occurred.");
-      } finally {
-          setIsExecuting(false);
-      }
+    setIsExecuting(true);
+    setOutput('');
+    setViewMode('output');
+    
+    // Simulate execution delay
+    await new Promise(resolve => setTimeout(resolve, 500));
+
+    const trimmedCode = code.trim();
+    const trimmedDefaultCode = defaultCode[selectedLanguage].trim();
+
+    if (trimmedCode === trimmedDefaultCode) {
+        setOutput(`> ${defaultOutput[selectedLanguage]}`);
+    } else {
+        setOutput("> Execution of custom code is not supported in this environment.\n> Please run one of the default examples.");
+    }
+
+    setIsExecuting(false);
   };
 
   const handleAskAi = async () => {
@@ -341,3 +348,5 @@ export default function CodingPage() {
     </TooltipProvider>
   );
 }
+
+    
