@@ -14,7 +14,6 @@ import {
   TabsList,
   TabsTrigger,
 } from '@/components/ui/tabs';
-import { generateCurriculum } from '@/ai/flows/generate-curriculum';
 
 const languageData = {
   c: { name: 'C' },
@@ -24,20 +23,101 @@ const languageData = {
   rust: { name: 'Rust' },
 };
 
+const topicsData = {
+  beginner: [
+    {
+      title: 'Hello, World!',
+      description: 'The classic first program.',
+      slug: 'hello-world',
+    },
+    {
+      title: 'Variables & Data Types',
+      description: 'Storing and using data.',
+      slug: 'variables-data-types',
+    },
+    {
+      title: 'Operators',
+      description: 'Performing calculations.',
+      slug: 'operators',
+    },
+    {
+      title: 'Conditional Statements',
+      description: 'Making decisions in code.',
+      slug: 'conditional-statements',
+    },
+  ],
+  intermediate: [
+    {
+      title: 'Loops',
+      description: 'Repeating actions.',
+      slug: 'loops',
+    },
+    {
+      title: 'Functions',
+      description: 'Organizing code into blocks.',
+      slug: 'functions',
+    },
+    {
+      title: 'Arrays & Lists',
+      description: 'Working with collections.',
+      slug: 'arrays-lists',
+    },
+    {
+      title: 'Strings',
+      description: 'Manipulating text.',
+      slug: 'strings',
+    },
+  ],
+  advanced: [
+    {
+      title: 'Pointers & Memory',
+      description: 'Understanding memory.',
+      slug: 'pointers-memory',
+    },
+    {
+      title: 'Object-Oriented Programming',
+      description: 'Modeling real-world objects.',
+      slug: 'object-oriented-programming',
+    },
+    {
+      title: 'File I/O',
+      description: 'Reading from and writing to files.',
+      slug: 'file-io',
+    },
+    {
+      title: 'Data Structures',
+      description: 'Advanced data organization.',
+      slug: 'data-structures',
+    },
+  ],
+  expert: [
+    {
+      title: 'Algorithms',
+      description: 'Solving complex problems.',
+      slug: 'algorithms',
+    },
+    {
+      title: 'Concurrency',
+      description: 'Running tasks in parallel.',
+      slug: 'concurrency',
+    },
+    {
+      title: 'Networking',
+      description: 'Communicating over networks.',
+      slug: 'networking',
+    },
+    {
+      title: 'Advanced Language Features',
+      description: 'Mastering the language.',
+      slug: 'advanced-language-features',
+    },
+  ],
+};
+
 type LanguageKey = keyof typeof languageData;
+type Topic = { title: string; description: string; slug: string };
 
-type Topic = {
-  title: string;
-  description: string;
-  slug: string;
-};
-
-type CurriculumLevel = {
-  level: string;
-  topics: Topic[];
-};
-
-export default async function LanguagePage({
+export default function LanguagePage({
   params,
 }: {
   params: { language: string };
@@ -49,34 +129,6 @@ export default async function LanguagePage({
   }
 
   const lang = languageData[languageSlug as LanguageKey];
-  let curriculumData: CurriculumLevel[] = [];
-
-  try {
-    const response = await generateCurriculum({ language: lang.name });
-    curriculumData = response.curriculum;
-  } catch (error) {
-    console.error('Failed to generate curriculum:', error);
-    // Render a fallback or error message
-    return (
-      <div className="flex flex-col min-h-screen bg-background">
-        <Header />
-        <main className="flex-1 container mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
-          <div className="max-w-5xl mx-auto text-center">
-            <h1 className="text-4xl md:text-5xl font-bold text-destructive mb-2">
-              Failed to Load Content
-            </h1>
-            <p className="text-muted-foreground text-lg">
-              There was an error generating the curriculum for {lang.name}.
-              Please try again later.
-            </p>
-          </div>
-        </main>
-      </div>
-    );
-  }
-  
-  const levels = curriculumData.map(level => level.level);
-  const defaultTab = levels.length > 0 ? levels[0].toLowerCase() : "";
 
   return (
     <div className="flex flex-col min-h-screen bg-background">
@@ -88,34 +140,46 @@ export default async function LanguagePage({
               Learn {lang.name} Programming
             </h1>
             <p className="text-muted-foreground text-lg">
-              Select a topic to begin your AI-generated learning journey
+              Select a topic to begin your learning journey
             </p>
           </div>
 
-          {curriculumData.length > 0 ? (
-            <Tabs defaultValue={defaultTab} className="w-full">
-              <TabsList className={`grid w-full grid-cols-${levels.length}`}>
-                {levels.map((level) => (
-                  <TabsTrigger key={level} value={level.toLowerCase()}>
-                    {level}
-                  </TabsTrigger>
-                ))}
-              </TabsList>
-              {curriculumData.map((levelData) => (
-                <TabsContent key={levelData.level} value={levelData.level.toLowerCase()} className="mt-8">
-                  <TopicGrid
-                    title={`${levelData.level} Topics`}
-                    language={languageSlug}
-                    topics={levelData.topics}
-                  />
-                </TabsContent>
-              ))}
-            </Tabs>
-          ) : (
-             <div className="text-center py-10">
-                <p className="text-muted-foreground">No curriculum could be generated at this time.</p>
-             </div>
-          )}
+          <Tabs defaultValue="beginner" className="w-full">
+            <TabsList className="grid w-full grid-cols-4">
+              <TabsTrigger value="beginner">Beginner</TabsTrigger>
+              <TabsTrigger value="intermediate">Intermediate</TabsTrigger>
+              <TabsTrigger value="advanced">Advanced</TabsTrigger>
+              <TabsTrigger value="expert">Expert</TabsTrigger>
+            </TabsList>
+            <TabsContent value="beginner" className="mt-8">
+              <TopicGrid
+                title="Beginner Topics"
+                language={languageSlug}
+                topics={topicsData.beginner}
+              />
+            </TabsContent>
+            <TabsContent value="intermediate" className="mt-8">
+              <TopicGrid
+                title="Intermediate Topics"
+                language={languageSlug}
+                topics={topicsData.intermediate}
+              />
+            </TabsContent>
+            <TabsContent value="advanced" className="mt-8">
+               <TopicGrid
+                title="Advanced Topics"
+                language={languageSlug}
+                topics={topicsData.advanced}
+              />
+            </TabsContent>
+            <TabsContent value="expert" className="mt-8">
+               <TopicGrid
+                title="Expert Topics"
+                language={languageSlug}
+                topics={topicsData.expert}
+              />
+            </TabsContent>
+          </Tabs>
         </div>
       </main>
     </div>
