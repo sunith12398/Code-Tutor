@@ -87,9 +87,33 @@ export default function TopicPage() {
 
           <div className="prose prose-base dark:prose-invert max-w-none text-foreground/90 prose-h3:text-foreground/90 prose-h3:font-semibold prose-code:bg-muted prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded-md prose-code:font-mono prose-code:text-primary prose-code:font-medium mb-12">
               {content.explanation.map((section, index) => (
-                  <div key={index} className="mb-6">
+                  <div key={index} className="mb-8">
                       <h3 className="text-xl font-bold text-primary mb-2">{section.subheading}</h3>
-                      <div dangerouslySetInnerHTML={{ __html: section.content }} />
+                      {section.content.map((item, itemIndex) => (
+                        item.type === 'paragraph' ? (
+                          <div key={itemIndex} dangerouslySetInnerHTML={{ __html: item.value }} className="mb-4" />
+                        ) : (
+                          <div key={itemIndex} className="mb-4 rounded-lg overflow-hidden">
+                            <SyntaxHighlighter 
+                              language={langSlug} 
+                              style={vscDarkPlus}
+                              customStyle={{
+                                  margin: 0,
+                                  padding: '1rem',
+                                  fontSize: '0.875rem',
+                                  borderRadius: '0.5rem'
+                              }}
+                              codeTagProps={{
+                                  style: {
+                                      fontFamily: 'var(--font-mono)'
+                                  }
+                              }}
+                            >
+                              {item.value}
+                            </SyntaxHighlighter>
+                          </div>
+                        )
+                      ))}
                   </div>
               ))}
           </div>
