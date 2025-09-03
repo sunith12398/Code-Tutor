@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { Header } from '@/components/layout/header';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { ArrowLeft, ArrowRight, Code } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Code, Terminal } from 'lucide-react';
 import { languageData, topicsData, learningContent } from '@/lib/learning-content';
 
 type LanguageKey = keyof typeof languageData;
@@ -66,33 +66,34 @@ export default function TopicPage({ params }: { params: { language: string, topi
             </p>
           </div>
 
-          <Card className="mb-8">
+          <Card className="mb-8 bg-card/50">
             <CardHeader>
               <CardTitle>Explanation</CardTitle>
             </CardHeader>
-            <CardContent className="prose prose-sm md:prose-base dark:prose-invert max-w-none text-foreground/90">
+            <CardContent className="prose prose-base dark:prose-invert max-w-none text-foreground/90 prose-code:bg-muted prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded-md prose-code:font-mono prose-code:text-primary prose-code:font-medium">
                 {content.explanation.split('\n\n').map((paragraph, index) => (
-                    <p key={index}>{paragraph}</p>
+                    <p key={index} dangerouslySetInnerHTML={{ __html: paragraph }} />
                 ))}
             </CardContent>
           </Card>
 
-          <Card className="mb-8">
-            <CardHeader className="flex flex-row items-center justify-between">
-              <CardTitle>Example</CardTitle>
-              <Link href={tryInEditorLink}>
-                <Button variant="secondary">
-                    <Code className="mr-2 h-4 w-4" />
-                    Try in Editor
-                </Button>
-              </Link>
-            </CardHeader>
-            <CardContent>
-              <div className="bg-[#1e1e1e] rounded-lg p-4 font-mono text-sm text-white overflow-x-auto">
-                <pre><code>{content.example}</code></pre>
-              </div>
-            </CardContent>
-          </Card>
+           <div className="mb-8">
+                <div className="flex flex-row items-center justify-between bg-[#2d2d2d] text-white px-4 py-2 rounded-t-lg">
+                    <div className="flex items-center gap-2">
+                        <Terminal className="w-5 h-5" />
+                        <h3 className="text-base font-semibold">Example Code</h3>
+                    </div>
+                    <Link href={tryInEditorLink}>
+                        <Button variant="secondary" size="sm" className="bg-primary/10 text-primary-foreground hover:bg-primary/20 h-8">
+                            <Code className="mr-2 h-4 w-4" />
+                            Try in Editor
+                        </Button>
+                    </Link>
+                </div>
+                <div className="bg-[#1e1e1e] rounded-b-lg p-4 font-mono text-sm text-white overflow-x-auto">
+                    <pre><code>{content.example}</code></pre>
+                </div>
+            </div>
 
           <div className="flex justify-between items-center">
             {prev ? (
