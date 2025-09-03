@@ -28,28 +28,19 @@ export type AskTheTutorOutput = z.infer<typeof AskTheTutorOutputSchema>;
 export async function askTheTutor(
   input: AskTheTutorInput
 ): Promise<AskTheTutorOutput> {
-  return askTheTutorFlow(input);
+  // TODO: Replace this with a call to your open-source AI model.
+  // This is a placeholder implementation that does not call any AI.
+  console.log('AI Tutor called with language:', input.language, 'and question:', input.question);
+  
+  // Simulate a delay to mimic a real network request.
+  await new Promise(resolve => setTimeout(resolve, 500));
+
+  return {
+    answer: "This is a placeholder response. Replace this flow with your custom open-source AI integration. You received the question: '" + input.question + "'"
+  };
 }
 
-const prompt = ai.definePrompt({
-  name: 'askTheTutorPrompt',
-  input: { schema: AskTheTutorInputSchema },
-  output: { schema: AskTheTutorOutputSchema },
-  prompt: `You are a helpful coding tutor. Please answer the following question about {{language}}.
-  Format the answer as a markdown string.
-
-  Question:
-  {{{question}}}`,
-});
-
-const askTheTutorFlow = ai.defineFlow(
-  {
-    name: 'askTheTutorFlow',
-    inputSchema: AskTheTutorInputSchema,
-    outputSchema: AskTheTutorOutputSchema,
-  },
-  async (input) => {
-    const { output } = await prompt(input);
-    return output!;
-  }
-);
+// The original Genkit flow and prompt have been removed.
+// You can re-introduce Genkit flows if you find a suitable plugin
+// for your open-source model, or you can directly implement the logic
+// in the askTheTutor function above.

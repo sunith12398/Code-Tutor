@@ -24,31 +24,16 @@ export type ExecuteCodeOutput = z.infer<typeof ExecuteCodeOutputSchema>;
 export async function executeCode(
   input: ExecuteCodeInput
 ): Promise<ExecuteCodeOutput> {
-  return executeCodeFlow(input);
+  // TODO: Replace this with a call to your open-source code execution model.
+  // This is a placeholder implementation that does not call any AI.
+  console.log('Code execution called for language:', input.language);
+  
+  // Simulate a delay to mimic a real network request.
+  await new Promise(resolve => setTimeout(resolve, 500));
+
+  return {
+    output: "Code execution is not implemented. This is a placeholder response."
+  };
 }
 
-const prompt = ai.definePrompt({
-  name: 'executeCodePrompt',
-  input: { schema: ExecuteCodeInputSchema },
-  output: { schema: ExecuteCodeOutputSchema },
-  prompt: `You are a universal code interpreter.
-  Execute the following {{language}} code and return only the output.
-  Do not explain the code or the output. Just return the raw output.
-
-  Code:
-  \`\`\`
-  {{{code}}}
-  \`\`\``,
-});
-
-const executeCodeFlow = ai.defineFlow(
-  {
-    name: 'executeCodeFlow',
-    inputSchema: ExecuteCodeInputSchema,
-    outputSchema: ExecuteCodeOutputSchema,
-  },
-  async (input) => {
-    const { output } = await prompt(input);
-    return output!;
-  }
-);
+// The original Genkit flow and prompt have been removed.
