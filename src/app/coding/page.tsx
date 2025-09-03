@@ -144,7 +144,10 @@ export default function CodingPage() {
     setAiResponse("");
     setAiGeneratedCode(null);
     try {
-        const response = await askTheTutor({ question: aiQuestion, language: selectedLanguage });
+        const questionToAsk = aiQuestion;
+        setAiQuestion(""); // Clear the input immediately
+
+        const response = await askTheTutor({ question: questionToAsk, language: selectedLanguage });
         setAiResponse(response.answer);
 
         const codeBlockRegex = /```[\s\S]*?```/g;
@@ -303,5 +306,3 @@ export default function CodingPage() {
     </TooltipProvider>
   );
 }
-
-  
