@@ -4,6 +4,8 @@
 import { useEffect } from 'react';
 import Link from 'next/link';
 import { notFound, useParams } from 'next/navigation';
+import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
+import { vscDarkPlus } from 'react-syntax-highlighter/dist/esm/styles/prism';
 import { Header } from '@/components/layout/header';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft, ArrowRight, Code, Terminal } from 'lucide-react';
@@ -69,7 +71,7 @@ export default function TopicPage() {
   const tryInEditorLink = `/coding?lang=${langSlug}&code=${encodedCode}`;
 
   return (
-    <div className="flex flex-col min-h-screen bg-background/80 backdrop-blur-sm">
+    <div className="flex flex-col min-h-screen bg-background">
       <Header />
       <main className="flex-1 container mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
         <div className="max-w-4xl mx-auto">
@@ -105,9 +107,24 @@ export default function TopicPage() {
                         </Button>
                     </Link>
                 </div>
-                <div className="bg-[#1e1e1e] rounded-b-lg p-4 font-mono text-sm text-white overflow-x-auto">
-                    <pre><code>{content.example}</code></pre>
-                </div>
+                 <SyntaxHighlighter 
+                    language={langSlug} 
+                    style={vscDarkPlus}
+                    customStyle={{
+                        margin: 0,
+                        borderBottomLeftRadius: '0.5rem',
+                        borderBottomRightRadius: '0.5rem',
+                        padding: '1rem',
+                        fontSize: '0.875rem',
+                    }}
+                    codeTagProps={{
+                        style: {
+                            fontFamily: 'var(--font-mono)'
+                        }
+                    }}
+                 >
+                    {content.example}
+                 </SyntaxHighlighter>
             </div>
 
           <div className="flex justify-between items-center mt-16">
