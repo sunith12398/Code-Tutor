@@ -69,11 +69,11 @@ export default function TopicPage() {
   const tryInEditorLink = `/coding?lang=${langSlug}&code=${encodedCode}`;
 
   return (
-    <div className="flex flex-col min-h-screen bg-background">
+    <div className="flex flex-col min-h-screen bg-background/80 backdrop-blur-sm">
       <Header />
-      <main className="flex-1 container mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+      <main className="flex-1 container mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
         <div className="max-w-4xl mx-auto">
-          <div className="mb-10">
+          <div className="mb-12">
             <Link href={`/learn/${langSlug}`} className="text-sm text-primary hover:underline flex items-center gap-2 mb-4">
                <ArrowLeft className="w-4 h-4" />
                Back to {language.name} Topics
@@ -110,7 +110,7 @@ export default function TopicPage() {
                 </div>
             </div>
 
-          <div className="flex justify-between items-center">
+          <div className="flex justify-between items-center mt-16">
             {prev ? (
               <Link href={prev.href}>
                  <Button variant="outline">
