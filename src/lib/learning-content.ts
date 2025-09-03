@@ -483,7 +483,7 @@ is_student = True
 
 print(name)
 print(age)
-print(f"The price is ${price}") # An f-string lets you embed variables
+print(f"The price is \${price}") # An f-string lets you embed variables
 print(f"Is a student? {is_student}")`,
     },
      'operators': {
