@@ -51,9 +51,9 @@ export const learningContent: LearningContent = {
   c: {
     'hello-world': {
       title: 'Hello, World!',
-      explanation: `The "Hello, World!" program is a classic tradition in computer programming. It's often the very first program a developer writes in a new language. Its purpose is simple: to print the phrase "Hello, World!" to the screen.
+      explanation: `The "Hello, World!" program is a classic tradition in computer programming. It's often the very first program a developer writes in a new language. Its purpose is simple: to print the phrase "Hello, World!" to the screen. This confirms that your environment is set up correctly and you can run a basic program.
 
-In C, this is done using the Standard Input/Output library, which is included using '#include <stdio.h>'. The 'printf' function is the key component; it "prints" the text inside the quotation marks to your console. The '\\n' is a special character that means "new line", which moves the cursor down for any subsequent output.`,
+In C, this is done using the Standard Input/Output library, which is included using '#include <stdio.h>'. Think of this line as telling your program, "I need to use some pre-written tools for standard input and output." The 'printf' function is the key tool from this library; it "prints" the text inside the quotation marks to your console. The '\\n' is a special character that means "new line," which moves the cursor down for any subsequent output. Every C program has a 'main' function, which is the starting point where execution begins.`,
       example: `#include <stdio.h>
 
 int main() {
@@ -63,28 +63,34 @@ int main() {
     },
     'variables-data-types': {
       title: 'Variables & Data Types',
-      explanation: `A variable is a name given to a storage area that our programs can manipulate. Think of it as a labeled box where you can store information. Each variable in C has a specific type, which determines the size and layout of the variable's memory.
+      explanation: `Imagine you're baking and you have several jars for your ingredients. You label each jar: "Flour," "Sugar," "Salt." In programming, these labeled jars are called **variables**. A variable is a name you give to a storage location in the computer's memory to hold a piece of data.
 
-Common data types include 'int' for integers (whole numbers), 'float' for single-precision floating-point numbers (decimals), 'double' for double-precision decimals, and 'char' for a single character. You must declare a variable's type before you can use it.`,
+In C, you must tell the computer what kind of data each "jar" will hold. This is its **data type**. For example, you can't store water in a jar meant only for flour. Common data types include 'int' for integers (whole numbers like 10, -5), 'float' for floating-point numbers (decimals like 3.14), and 'char' for a single character (like 'A').
+
+To create a variable, you first **declare** it by stating its type and name (e.g., 'int my_age;'). Then, you **assign** it a value using the equals sign (e.g., 'my_age = 30;'). You can also do both at once: 'int my_age = 30;'. This process reserves a spot in memory, gives it a name, and puts the data inside.`,
       example: `#include <stdio.h>
 
 int main() {
-    int age = 30;
-    float price = 19.99;
-    char grade = 'A';
+    int age = 30;          // An integer for a whole number
+    float price = 19.99;   // A float for a number with decimals
+    char grade = 'A';      // A char for a single character
 
-    printf("Age: %d\\n", age);
-    printf("Price: %.2f\\n", price);
-    printf("Grade: %c\\n", grade);
+    printf("Age: %d\\n", age);         // %d is a placeholder for an integer
+    printf("Price: %.2f\\n", price);   // %.2f is for a float with 2 decimal places
+    printf("Grade: %c\\n", grade);     // %c is for a single character
 
     return 0;
 }`,
     },
     'operators': {
         title: 'Operators',
-        explanation: `Operators are symbols that tell the compiler to perform specific mathematical or logical manipulations. C has a rich set of built-in operators.
+        explanation: `Operators are special symbols that tell the computer to perform an action, usually on one or more variables. Think of them as the verbs of mathematics and logic in your code. C has several types of operators.
 
-Arithmetic operators include +, -, *, /, and % (modulus, which gives the remainder of a division). Relational operators (==, !=, >, <, >=, <=) are used to compare values and result in true (1) or false (0). Logical operators (&& for AND, || for OR, ! for NOT) are used to combine or invert boolean conditions.`,
+**Arithmetic Operators:** These are for basic math. You have '+' (addition), '-' (subtraction), '*' (multiplication), and '/' (division). There's also '%' (modulus), which gives you the remainder of a division. For example, '10 % 3' would give you '1', because 10 divided by 3 is 3 with a remainder of 1.
+
+**Relational Operators:** These are for comparing two values. They include '==' (is equal to), '!=' (is not equal to), '>' (is greater than), and '<' (is less than). These comparisons always result in a true (represented by the number 1) or false (0).
+
+**Logical Operators:** These are for combining true/false conditions. '&&' means AND (both conditions must be true), while '||' means OR (at least one condition must be true). '!' means NOT, which inverts a condition from true to false, or false to true.`,
         example: `#include <stdio.h>
 
 int main() {
@@ -95,21 +101,21 @@ int main() {
     printf("a %% b = %d\\n", a % b);
 
     // Relational
-    printf("Is a > b? %d\\n", a > b);
+    printf("Is a > b? %d\\n", a > b); // Prints 1, which means true
 
     // Logical
     int sunny = 1; // true
     int warm = 0; // false
-    printf("Beach day? %d\\n", sunny && warm);
+    printf("Is it a good day for the beach? %d\\n", sunny && warm); // Prints 0 (false)
 
     return 0;
 }`
     },
     'conditional-statements': {
         title: 'Conditional Statements',
-        explanation: `Conditional statements allow your program to execute certain blocks of code only if a specific condition is met. The most common conditional statement is 'if-else'.
+        explanation: `Imagine giving someone directions. You might say, "**If** the light is green, cross the street. **Otherwise**, wait." This is a conditional statement. It allows your program to make decisions and run different pieces of code based on whether a condition is true or false.
 
-The 'if' statement checks a condition. If the condition is true, the code inside its block is executed. You can optionally add an 'else if' block to check another condition if the first was false, and an 'else' block that runs if none of the preceding conditions were true. This allows for complex decision-making in your code.`,
+The most common way to do this in C is with an 'if-else' statement. The code inside the 'if' block only runs if its condition is true. If it's false, the program skips it and checks the next condition in an 'else if' block (if you have one). The 'else' block at the end is a catch-all; its code runs only if all the previous 'if' and 'else if' conditions were false. This structure gives your program a way to react differently to different situations.`,
         example: `#include <stdio.h>
 
 int main() {
@@ -128,13 +134,16 @@ int main() {
     },
     'loops': {
         title: 'Loops',
-        explanation: `Loops are used to execute a block of code repeatedly. There are three main types of loops in C: 'for', 'while', and 'do-while'.
+        explanation: `Imagine you need to write "I will not be late for class" on a chalkboard 100 times. You wouldn't want to write the instruction 100 times in your code. A **loop** lets you execute a block of code repeatedly until a certain condition is met.
 
-A 'for' loop is ideal when you know exactly how many times you want to loop. A 'while' loop continues as long as a condition remains true, which is useful when the number of iterations is not known beforehand. A 'do-while' loop is similar to a 'while' loop, but it guarantees that the code block will be executed at least once.`,
+C has a few types of loops. The **'for' loop** is perfect when you know exactly how many times you want to repeat an action. You set up a counter, a condition to check, and a way to increment the counter, all in one line.
+
+The **'while' loop** is used when you don't know how many times you'll need to loop, but you know the condition that needs to be true for it to continue. It checks the condition first, and *then* runs the code block if it's true. The **'do-while' loop** is similar, but it runs the code block *at least once* before checking the condition.`,
         example: `#include <stdio.h>
 
 int main() {
     printf("For loop:\\n");
+    // 1. Initialize i=0; 2. Loop as long as i < 3; 3. Increment i after each loop
     for (int i = 0; i < 3; i++) {
         printf("i = %d\\n", i);
     }
@@ -143,7 +152,7 @@ int main() {
     int j = 0;
     while (j < 3) {
         printf("j = %d\\n", j);
-        j++;
+        j++; // It's important to change the condition variable inside the loop!
     }
 
     return 0;
@@ -151,40 +160,45 @@ int main() {
     },
     'functions': {
         title: 'Functions',
-        explanation: `A function is a block of code that performs a specific task. Functions help break our program into smaller, modular chunks, making it more organized, reusable, and easier to debug.
+        explanation: `Imagine you have a recipe for baking a cake. Instead of writing out all the steps every time you mention "bake a cake," you just refer to the recipe. A **function** in programming is exactly like that: it's a named, reusable block of code that performs a specific task.
 
-A function declaration tells the compiler about a function's name, return type, and parameters. A function definition provides the actual body of the function. You can 'call' a function from anywhere in your program to execute its code.`,
+Using functions makes your code more organized, easier to read, and prevents you from repeating yourself. A function can take in data, called **parameters** or **arguments** (the ingredients), do some work with them, and then **return** a result (the finished cake).
+
+In C, you first **declare** a function to let the rest of the program know it exists. Then, you **define** the function, which is where you write the actual code for what it does. Finally, you **call** the function by its name whenever you need to use it.`,
         example: `#include <stdio.h>
 
-// Function declaration
+// Function declaration (prototype)
 int add(int a, int b);
 
 int main() {
-    int result = add(5, 3); // Function call
+    // Function call
+    int result = add(5, 3);
     printf("The result is: %d\\n", result);
     return 0;
 }
 
-// Function definition
+// Function definition (the actual implementation)
 int add(int a, int b) {
-    return a + b;
+    return a + b; // It returns the sum of the two parameters
 }`
     },
     'arrays-lists': {
         title: 'Arrays',
-        explanation: `An array is a data structure that can store a fixed-size sequential collection of elements of the same type. Think of it as a row of numbered boxes, where each box holds the same kind of item.
+        explanation: `Imagine a street with a row of houses, each with a numbered address. An **array** is like that street: it's a collection of items of the same data type, stored one after another in memory. Each item has a numbered position, called an **index**.
 
-You declare an array by specifying the type of its elements and the number of elements it will hold. You can access individual elements using an index, starting from 0 for the first element.`,
+This is useful because instead of creating separate variables like 'score1', 'score2', 'score3', you can create a single array called 'scores' to hold all of them.
+
+The most important thing to remember is that indexing starts at **zero**. So, in an array of 5 items, the first item is at index 0, the second at index 1, and the last is at index 4. You declare an array by specifying the type of its elements and the number of elements it will hold in square brackets.`,
         example: `#include <stdio.h>
 
 int main() {
     // Declare an array of 5 integers
     int numbers[5] = {10, 20, 30, 40, 50};
 
-    // Access and print the third element (index 2)
+    // Access and print the third element (which is at index 2)
     printf("The third element is: %d\\n", numbers[2]);
 
-    // Change the first element
+    // Change the value of the first element (at index 0)
     numbers[0] = 5;
     printf("The first element is now: %d\\n", numbers[0]);
 
@@ -193,108 +207,106 @@ int main() {
     },
     'strings': {
       title: 'Strings',
-      explanation: `In C, a string is not a built-in data type. Instead, it is represented as an array of characters, ending with a special 'null' character ('\\0'). This null character marks the end of the string.
+      explanation: `How do we store text like a name or a sentence? In C, a **string** isn't a basic data type like 'int' or 'char'. Instead, it's treated as an **array of characters**.
 
-The '<string.h>' header file provides many useful functions for manipulating strings, such as 'strcpy' to copy a string, 'strcat' to concatenate (join) two strings, and 'strlen' to get the length of a string.`,
+To tell the computer where the string ends, C adds a special invisible character at the end called the **null character** ('\\0'). So, the string "Hello" is actually stored in memory as the characters 'H', 'e', 'l', 'l', 'o', followed by '\\0'.
+
+Because strings are just arrays, working with them can be manual. C provides a library of tools called '<string.h>' with helpful functions like 'strcpy' to copy a string, 'strcat' to join two strings together, and 'strlen' to get the length of a string (without counting the null character).`,
       example: `#include <stdio.h>
 #include <string.h>
 
 int main() {
-    char greeting[20] = "Hello, ";
-    char name[] = "World!";
+    char greeting[20] = "Hello, "; // An array of 20 chars, partially filled
+    char name[] = "World!";      // An array just big enough for "World!\\0"
 
-    // Concatenate name to greeting
+    // Join the 'name' string onto the end of the 'greeting' string
     strcat(greeting, name);
 
     printf("%s\\n", greeting);
-    printf("Length of string: %zu\\n", strlen(greeting));
+    printf("Length of the new string: %zu\\n", strlen(greeting));
     
     return 0;
 }`
     },
     'pointers-memory': {
         title: 'Pointers & Memory',
-        explanation: `A pointer is a special variable that stores the memory address of another variable. Instead of holding a value (like an 'int' or 'char'), it "points" to the location in memory where a value is stored.
+        explanation: `Every variable you create is stored somewhere in your computer's memory, and each memory location has a unique address, just like a house on a street. A **pointer** is a special kind of variable that doesn't hold a value like a number or character—it holds a **memory address**. It "points" to where another variable lives.
 
-Pointers are one of the most powerful and complex features of C. They are used for managing memory, creating complex data structures, and passing variables to functions by reference. The '&' operator gets the address of a variable, and the '*' operator (the dereference operator) gets the value at the address a pointer is holding.`,
+This is a very powerful concept. It allows you to work with memory directly, which is essential for many advanced tasks. You use the ampersand symbol ('&') to get the memory address of a variable. This is called the "address-of" operator.
+
+To declare a pointer, you use an asterisk ('*') between the data type and the variable name. For example, 'int *p_number;' declares a pointer that can hold the address of an integer. To get the value that a pointer is pointing to, you use the '*' again. This is called "dereferencing".`,
         example: `#include <stdio.h>
 
 int main() {
     int age = 30;
-    int *pAge = &age; // pAge is a pointer to an integer
+    int *p_age = &age; // p_age now stores the memory address of the 'age' variable
 
-    printf("Address of age: %p\\n", &age);
-    printf("Value in pAge: %p\\n", pAge);
-    printf("Value at the address pAge points to: %d\\n", *pAge);
+    printf("The value of age is: %d\\n", age);
+    printf("The memory address of age is: %p\\n", &age);
+    printf("The value stored in our pointer is: %p\\n", p_age);
+    printf("The value at the address the pointer points to is: %d\\n", *p_age);
     
     return 0;
 }`
     },
     'object-oriented-programming': {
       title: 'Object-Oriented Concepts in C',
-      explanation: `C is a procedural programming language and does not have built-in support for classes and objects like C++ or Python. However, you can simulate object-oriented principles using 'structs' and function pointers.
+      explanation: `C is a procedural language, meaning it's organized around functions and procedures. It does not have built-in support for classes and objects like C++ or Python. However, you can simulate some object-oriented ideas using tools that C does provide.
 
-A 'struct' allows you to group different data types together into a single unit, similar to the data members of a class. You can then create functions that operate on these structs, mimicking methods. Function pointers can even be included within structs to simulate polymorphism. This is an advanced technique used to write C in an object-oriented style.`,
+The key tool is the **'struct'** (structure). A struct lets you bundle different variables together into a single, custom data type. For example, you could create a 'Car' struct that contains a 'char' array for its model and an 'int' for its year. This is similar to defining the data attributes of a class.
+
+To simulate methods (the behaviors of an object), you can create functions that take a pointer to your struct as a parameter. These functions can then operate on the data within that specific struct instance. This is a manual way of achieving encapsulation, one of the core principles of Object-Oriented Programming (OOP).`,
       example: `#include <stdio.h>
 #include <stdlib.h>
 
-// Define a 'class' using a struct
+// Define a 'Car' data type using a struct
 typedef struct {
-    int x;
-    int y;
-} Point;
+    int year;
+    int mileage;
+} Car;
 
-// A 'method' for the Point 'class'
-void movePoint(Point *p, int dx, int dy) {
-    p->x += dx;
-    p->y += dy;
+// A 'method' for our Car type. It takes a pointer to a specific Car.
+void drive(Car *c, int miles) {
+    c->mileage += miles;
 }
 
 int main() {
-    // Create an 'object'
-    Point *myPoint = (Point*)malloc(sizeof(Point));
-    myPoint->x = 10;
-    myPoint->y = 20;
+    // Create an 'object' or 'instance' of our Car type
+    Car my_car;
+    my_car.year = 2021;
+    my_car.mileage = 15000;
 
-    printf("Original Point: (%d, %d)\\n", myPoint->x, myPoint->y);
-    movePoint(myPoint, 5, -5);
-    printf("Moved Point: (%d, %d)\\n", myPoint->x, myPoint->y);
+    printf("Initial mileage: %d\\n", my_car.mileage);
+    drive(&my_car, 250); // Pass the address of my_car to the function
+    printf("Mileage after driving: %d\\n", my_car.mileage);
     
-    free(myPoint);
     return 0;
 }`
     },
     'file-io': {
       title: 'File I/O',
-      explanation: `File I/O (Input/Output) in C allows your program to interact with files on your computer. You can read data from files and write data to them. This is essential for storing data permanently.
+      explanation: `So far, all our data disappears when the program ends. To store information permanently, we need to save it to a **file**. File I/O (Input/Output) in C allows your program to read from and write to files on your computer.
 
-The process involves using a 'FILE' pointer. First, you open a file using 'fopen()', specifying the file path and the mode ('r' for read, 'w' for write, 'a' for append). You can then use functions like 'fprintf()' to write to the file or 'fscanf()' to read from it. Finally, it's crucial to close the file using 'fclose()' to save changes and free up resources.`,
+The process starts with a special type of pointer called a 'FILE' pointer. Think of it as a bookmark that keeps track of which file you're working with and where you are in that file.
+
+1.  **Open:** You use the 'fopen()' function to open a file. You tell it the file's name and the "mode" you want to open it in ('r' for read, 'w' for write, 'a' for append).
+2.  **Read/Write:** Once the file is open, you can use functions like 'fprintf()' to write text to the file or 'fscanf()' to read text from it.
+3.  **Close:** This is very important! When you're done, you must use 'fclose()' to close the file. This saves all your changes and tells the operating system you're finished with it.`,
       example: `#include <stdio.h>
 
 int main() {
     FILE *pFile;
 
-    // Write to a file
+    // 1. Open a file in "write" mode
     pFile = fopen("example.txt", "w");
     if (pFile != NULL) {
-        fprintf(pFile, "Hello from C!\\n");
+        // 2. Write to the file
+        fprintf(pFile, "Hello from C!\\nThis is the second line.\\n");
+        // 3. Close the file
         fclose(pFile);
         printf("Wrote to file successfully.\\n");
     } else {
-        printf("Error opening file for writing.\\n");
-        return 1;
-    }
-
-    // Read from the same file
-    char content[100];
-    pFile = fopen("example.txt", "r");
-    if (pFile != NULL) {
-        if (fgets(content, 100, pFile) != NULL) {
-            printf("Read from file: %s", content);
-        }
-        fclose(pFile);
-    } else {
-        printf("Error opening file for reading.\\n");
+        printf("Error opening file!\\n");
         return 1;
     }
 
@@ -303,12 +315,15 @@ int main() {
     },
     'data-structures': {
       title: 'Data Structures (Structs)',
-      explanation: `A data structure is a way of organizing and storing data so that it can be accessed and worked with efficiently. In C, one of the primary tools for creating custom data structures is the 'struct'.
+      explanation: `A data structure is simply a way of organizing data to be used effectively. You've already used one of the simplest data structures: the array. A more versatile tool in C for creating custom data structures is the **'struct'**.
 
-A 'struct' (or structure) is a collection of variables (can be of different types) under a single name. This allows you to group related data together. For example, you could create a 'Student' struct that contains a 'char' array for their name, an 'int' for their ID, and a 'float' for their GPA. This is the foundation for creating more complex structures like linked lists or trees.`,
+A 'struct' (or structure) lets you group multiple related variables, even of different types, into a single, convenient package. Imagine you want to store information about a student. A student has a name (a character array), an ID (an integer), and a GPA (a float). Instead of tracking three separate variables, you can create a single 'Student' struct that holds all three.
+
+This makes your code much cleaner and more intuitive. You can then create variables of your new struct type and access the individual "member" variables inside it using a dot ('.').`,
       example: `#include <stdio.h>
 #include <string.h>
 
+// Define the blueprint for a Student data structure
 struct Student {
     char name[50];
     int studentID;
@@ -316,12 +331,15 @@ struct Student {
 };
 
 int main() {
+    // Create a variable of our new Student type
     struct Student student1;
 
+    // Assign values to the member variables
     strcpy(student1.name, "John Doe");
     student1.studentID = 12345;
     student1.gpa = 3.8;
 
+    // Access the members to print them
     printf("Student Name: %s\\n", student1.name);
     printf("Student ID: %d\\n", student1.studentID);
     printf("Student GPA: %.2f\\n", student1.gpa);
@@ -331,30 +349,36 @@ int main() {
     },
     'algorithms': {
         title: 'Algorithms (Sorting)',
-        explanation: `An algorithm is a step-by-step procedure for calculations. Algorithms are at the heart of computer science, used for sorting data, searching for items, and solving complex problems.
+        explanation: `An **algorithm** is a detailed, step-by-step set of instructions for solving a problem or accomplishing a task. You've already been writing simple algorithms! Even a recipe to bake a cake is a type of algorithm. In computer science, we often study algorithms for common tasks like searching for data or sorting it into order.
 
-A simple but fundamental sorting algorithm is the Bubble Sort. It repeatedly steps through the list, compares adjacent elements and swaps them if they are in the wrong order. The pass through the list is repeated until the list is sorted. While not the most efficient for large lists, its simplicity makes it a great starting point for understanding sorting algorithms.`,
+A classic example is the **Bubble Sort** algorithm. While not the fastest, it's one of the easiest to understand. Imagine you have a list of numbers you want to sort. Bubble Sort works by repeatedly stepping through the list, comparing each pair of adjacent items, and swapping them if they are in the wrong order. Passes through the list are repeated until no swaps are needed, which means the list is sorted. It's called "Bubble Sort" because the smaller or larger elements "bubble" up to their correct position.`,
         example: `#include <stdio.h>
 
+// A function to swap two numbers
+void swap(int *xp, int *yp) {
+    int temp = *xp;
+    *xp = *yp;
+    *yp = temp;
+}
+
+// The Bubble Sort algorithm
 void bubbleSort(int arr[], int n) {
-    int i, j, temp;
-    for (i = 0; i < n-1; i++) {
-        for (j = 0; j < n-i-1; j++) {
-            if (arr[j] > arr[j+1]) {
-                temp = arr[j];
-                arr[j] = arr[j+1];
-                arr[j+1] = temp;
+    for (int i = 0; i < n - 1; i++) {
+        // Last i elements are already in place
+        for (int j = 0; j < n - i - 1; j++) {
+            if (arr[j] > arr[j + 1]) {
+                swap(&arr[j], &arr[j + 1]);
             }
         }
     }
 }
 
 int main() {
-    int arr[] = {64, 34, 25, 12, 22};
-    int n = sizeof(arr)/sizeof(arr[0]);
+    int arr[] = {64, 34, 25, 12, 22, 11, 90};
+    int n = sizeof(arr) / sizeof(arr[0]);
     bubbleSort(arr, n);
     printf("Sorted array: \\n");
-    for (int i=0; i < n; i++)
+    for (int i = 0; i < n; i++)
         printf("%d ", arr[i]);
     printf("\\n");
     return 0;
@@ -362,13 +386,16 @@ int main() {
     },
     'concurrency': {
         title: 'Concurrency',
-        explanation: `Concurrency in C is typically handled at the operating system level using threads. C itself doesn't have built-in keywords for concurrency like some modern languages. The standard library for threading is POSIX Threads, or Pthreads.
+        explanation: `Normally, your program runs a single sequence of instructions from top to bottom. But what if you want it to do two things at once? For example, download a file while still allowing the user to click buttons in your application. This is called **concurrency**.
 
-A thread is the smallest sequence of programmed instructions that can be managed independently by a scheduler. Using threads, a single program can perform multiple tasks at the same time. This is useful for tasks like handling network requests while keeping a user interface responsive. This is a very advanced topic that involves careful management of shared data to avoid race conditions.`,
+In C, concurrency is usually achieved using **threads**. A thread is like a separate, mini-program running inside your main program. Each thread can execute a different function at the same time. The operating system is responsible for switching between the threads very quickly, giving the illusion that they are running in parallel.
+
+This is an advanced topic because when you have multiple threads accessing the same variables, you have to be very careful to avoid them interfering with each other. This often involves using special tools called mutexes to ensure only one thread can access a piece of data at a time.`,
         example: `#include <stdio.h>
-#include <pthread.h> // You need to link with -lpthread when compiling
+#include <pthread.h> // You may need to link with -lpthread when compiling
 
-void *printMessage(void *ptr) {
+// This is the function that our thread will run
+void *print_message_function(void *ptr) {
     char *message;
     message = (char *) ptr;
     printf("%s \\n", message);
@@ -377,25 +404,28 @@ void *printMessage(void *ptr) {
 
 int main() {
     pthread_t thread1, thread2;
-    char *message1 = "Hello from Thread 1";
-    char *message2 = "Hello from Thread 2";
+    const char *message1 = "Hello from Thread 1";
+    const char *message2 = "Hello from Thread 2";
 
-    pthread_create(&thread1, NULL, printMessage, (void*) message1);
-    pthread_create(&thread2, NULL, printMessage, (void*) message2);
+    // Create two new threads, each running our function
+    pthread_create(&thread1, NULL, print_message_function, (void*) message1);
+    pthread_create(&thread2, NULL, print_message_function, (void*) message2);
 
-    // Wait for threads to finish
+    // Wait for the threads to finish before the main program exits
     pthread_join(thread1, NULL);
     pthread_join(thread2, NULL);
 
-    printf("Threads have finished.\\n");
+    printf("Main program finished.\\n");
     return 0;
 }`
     },
     'networking': {
         title: 'Networking (Sockets)',
-        explanation: `Networking in C is done using sockets. A socket is an endpoint for sending or receiving data across a computer network. The C socket API (often Berkeley sockets or Winsock on Windows) provides functions to create sockets, connect to other computers, listen for connections, and exchange data.
+        explanation: `Networking allows your program to communicate with other programs over a network, like the internet. This is how web browsers talk to web servers, or how chat applications send messages.
 
-Socket programming is a low-level and complex topic. It involves understanding concepts like IP addresses, ports, and protocols like TCP (for reliable connections) and UDP (for fast, connectionless data transfer). The example shows a very basic client connecting to a server (which is not shown).`,
+The fundamental building block for network communication in C is the **socket**. A socket is an endpoint for communication that you can create in your program. Think of it like a telephone jack on the wall. Your program can "plug into" this socket to send or receive data.
+
+Socket programming is a very low-level and complex topic. It involves creating a socket, connecting it to a specific IP address and port number of a server, and then sending and receiving raw bytes of data. While powerful, it requires careful management of many details.`,
         example: `// NOTE: This is a simplified client example and requires a server to connect to.
 // It may not compile without specific socket libraries depending on the OS.
 #include <stdio.h>
@@ -408,9 +438,9 @@ Socket programming is a low-level and complex topic. It involves understanding c
 int main() {
     int sock = 0;
     struct sockaddr_in serv_addr;
-    char *hello = "Hello from client";
-    char buffer[1024] = {0};
-
+    const char *hello = "Hello from client";
+    
+    // 1. Create the socket
     if ((sock = socket(AF_INET, SOCK_STREAM, 0)) < 0) {
         printf("\\n Socket creation error \\n");
         return -1;
@@ -419,16 +449,19 @@ int main() {
     serv_addr.sin_family = AF_INET;
     serv_addr.sin_port = htons(PORT);
     
-    // Convert IPv4 and IPv6 addresses from text to binary form
+    // 2. Specify the server address to connect to (localhost)
     if(inet_pton(AF_INET, "127.0.0.1", &serv_addr.sin_addr)<=0) {
-        printf("\\nInvalid address/ Address not supported \\n");
+        printf("\\nInvalid address\\n");
         return -1;
     }
 
+    // 3. Connect to the server
     if (connect(sock, (struct sockaddr *)&serv_addr, sizeof(serv_addr)) < 0) {
         printf("\\nConnection Failed \\n");
         return -1;
     }
+
+    // 4. Send a message
     send(sock , hello , strlen(hello) , 0 );
     printf("Hello message sent\\n");
     return 0;
@@ -436,15 +469,18 @@ int main() {
     },
     'advanced-language-features': {
         title: 'Advanced Features (Macros)',
-        explanation: `The C preprocessor is a powerful tool that processes your source code before it is compiled. One of its most well-known features is the macro, created with '#define'.
+        explanation: `The C preprocessor is a tool that runs before the actual compiler. It scans your code for special directives that start with a '#' symbol. One of its most common features is the **macro**, created with '#define'.
 
-Macros allow you to define constants or create function-like replacements. For example, you can define a constant for PI, or create a macro that calculates the square of a number. While powerful, macros can be tricky because they are simple text replacements. This can lead to unexpected behavior if not used carefully, especially with complex expressions as arguments.`,
+A macro is essentially a find-and-replace rule. You can define a name to represent a constant value. For example, '#define PI 3.14159'. Every time the preprocessor sees 'PI' in your code, it will replace it with '3.14159' before the compiler even sees it.
+
+You can also create function-like macros that take arguments. This can be a way to create very short, fast operations. However, they can be tricky because it's a simple text replacement. If you're not careful with parentheses, you can get unexpected results from the order of operations.`,
         example: `#include <stdio.h>
 
-// Macro for a constant
+// A macro to define a constant
 #define PI 3.14159
 
-// Function-like macro
+// A function-like macro to calculate the square of a number.
+// The extra parentheses are very important for safety!
 #define SQUARE(x) ((x) * (x))
 
 int main() {
@@ -452,9 +488,9 @@ int main() {
     double area = PI * SQUARE(radius);
     printf("Area of circle with radius %d is %.2f\\n", radius, area);
 
-    // Be careful with macros!
-    // SQUARE(2+3) expands to ((2+3) * (2+3)) which is correct.
-    // If it were defined as x*x, it would be 2+3*2+3 = 11, which is wrong!
+    // This is why the extra parentheses matter:
+    // SQUARE(2+3) expands to ((2+3) * (2+3)), which correctly calculates 5*5=25.
+    // If we had written it as just x*x, it would have expanded to 2+3*2+3 = 11, which is wrong!
     int result = SQUARE(2 + 3);
     printf("Result of SQUARE(2+3) is %d\\n", result);
 
@@ -467,15 +503,21 @@ int main() {
       title: 'Hello, World!',
       explanation: `In Python, printing "Hello, World!" to the screen is famously straightforward. You use the built-in 'print()' function.
 
-The 'print()' function takes one or more arguments and displays them on the console. The text you want to display, called a string, is placed inside the parentheses and enclosed in either single ('') or double ("") quotes. Python handles the rest for you, making it one of the easiest languages to start with.`,
-      example: `# This is a comment in Python
+A **function** is a named block of code that performs a specific task. 'print()' is a function provided by Python whose job is to display things on the console. The text you want to display, called a **string**, is placed inside the parentheses. In Python, you can enclose strings in either single ('') or double ("") quotes. Python is designed to be readable and simple, which is why this common first step is so easy.`,
+      example: `# This is a comment in Python. The computer ignores it.
 print("Hello, World!")`,
     },
     'variables-data-types': {
       title: 'Variables & Data Types',
-      explanation: `A variable in Python is like a label you stick on a value. You create a variable by giving it a name and using the equals sign (=) to assign it a value. Python is dynamically typed, which means you don't have to declare the variable's type beforehand. Python figures it out automatically.
+      explanation: `A **variable** is a name you give to a piece of data you want to store and use later. Think of it as a label you stick on a value. To create one in Python, you just pick a name and use the equals sign (=) to assign it a value.
 
-Common data types include strings ('str') for text, integers ('int') for whole numbers, floats ('float') for decimal numbers, and booleans ('bool') for True/False values. You can check a variable's type using the 'type()' function.`,
+Python is **dynamically typed**, which is a fancy way of saying you don't have to tell Python what kind of data you're storing. It figures it out automatically. For example, if you write 'age = 30', Python knows 'age' holds an integer.
+
+The most common **data types** are:
+- **Strings ('str'):** For text, like "Alice".
+- **Integers ('int'):** For whole numbers, like 30.
+- **Floats ('float'):** For decimal numbers, like 19.99.
+- **Booleans ('bool'):** For representing only 'True' or 'False'.`,
       example: `name = "Alice"
 age = 30
 price = 19.99
@@ -483,14 +525,18 @@ is_student = True
 
 print(name)
 print(age)
-print(f"The price is \${price}") # An f-string lets you embed variables
+print(f"The price is \${price}") # An f-string lets you embed variables in text
 print(f"Is a student? {is_student}")`,
     },
      'operators': {
         title: 'Operators',
-        explanation: `Operators are special symbols in Python that carry out arithmetic or logical computation. The value that the operator operates on is called the operand.
+        explanation: `Operators are special symbols that perform operations on values and variables.
 
-Common operators include arithmetic operators (+, -, *, /, %, ** for exponent), comparison operators (==, !=, >, <, >=, <=) which compare values and return a Boolean, and logical operators (and, or, not) used to combine conditional statements.`,
+**Arithmetic Operators:** These perform standard math calculations: '+' (add), '-' (subtract), '*' (multiply), '/' (divide), and '**' (exponent, or "to the power of"). The '%' (modulus) operator gives you the remainder of a division.
+
+**Comparison Operators:** These compare two values and give you a Boolean ('True' or 'False') result. They include '==' (equal to), '!=' (not equal to), '>' (greater than), and '<' (less than).
+
+**Logical Operators:** These combine Boolean values. The main ones are 'and' (returns 'True' only if both sides are true), 'or' (returns 'True' if at least one side is true), and 'not' (flips 'True' to 'False' and 'False' to 'True').`,
         example: `a = 10
 b = 3
 
@@ -508,9 +554,11 @@ print(f"Beach day? {is_sunny and is_warm}")`
     },
     'conditional-statements': {
         title: 'Conditional Statements',
-        explanation: `Conditional statements allow your program to execute different actions based on certain conditions. In Python, this is achieved using 'if', 'elif' (else if), and 'else' statements.
+        explanation: `Conditional statements allow your program to make decisions. They let you run specific blocks of code only if a certain condition is true. In Python, this is done with 'if', 'elif' (short for "else if"), and 'else'.
 
-The program evaluates the condition in the 'if' statement. If it's True, the indented code block below it is executed. If it's False, it moves to the next 'elif' condition, and so on. The 'else' block runs if none of the preceding conditions are met. Indentation (whitespace at the beginning of a line) is crucial in Python; it's how you define code blocks.`,
+The program checks the condition next to 'if'. If it's 'True', the indented code block below it is executed, and the rest of the 'elif'/'else' blocks are skipped. If it's 'False', it moves down to the first 'elif' and checks its condition. The 'else' block at the end is a default; its code runs only if all the conditions above it were 'False'.
+
+**Indentation is very important in Python!** The spaces at the beginning of the line tell Python which code belongs to the 'if', 'elif', or 'else' block.`,
         example: `age = 19
 
 if age < 13:
@@ -522,147 +570,164 @@ else:
     },
     'loops': {
         title: 'Loops',
-        explanation: `Loops are used to execute a block of code repeatedly. The two main types of loops in Python are 'for' and 'while'.
+        explanation: `A **loop** is a way to repeat a block of code multiple times.
 
-A 'for' loop is used for iterating over a sequence (that is either a list, a tuple, a dictionary, a set, or a string). This is less like the 'for' keyword in other programming languages, and works more like an iterator method. A 'while' loop repeats as long as a certain boolean condition is met.`,
-        example: `# For loop over a list
+The **'for' loop** in Python is the most common. It's used for iterating over a sequence, which can be a list of items, a string of characters, or a range of numbers. For each item in the sequence, it runs the indented code block.
+
+The **'while' loop** is used to repeat a block of code as long as a certain condition is 'True'. The loop will keep running until the condition becomes 'False'. It's important to make sure that something inside the loop eventually changes the condition, otherwise you'll create an infinite loop!`,
+        example: `# 'for' loop over a list
 fruits = ["apple", "banana", "cherry"]
 for fruit in fruits:
     print(fruit)
 
 print("-" * 10)
 
-# While loop
+# 'while' loop
 count = 0
 while count < 3:
     print(f"Count is {count}")
-    count += 1`
+    count = count + 1 # Increment the count to eventually end the loop`
     },
     'functions': {
         title: 'Functions',
-        explanation: `A function is a block of organized, reusable code that is used to perform a single, related action. Functions provide better modularity for your application and a high degree of code reusing.
+        explanation: `A **function** is a reusable block of code that performs a specific task. You give it a name, and you can "call" it whenever you need it, which saves you from writing the same code over and over again.
 
-You define a function using the 'def' keyword, followed by the function name and parentheses. You can pass data, known as parameters, into a function. A function can also return data as a result using the 'return' keyword.`,
-        example: `def greet(name):
-    """This function greets the person passed in as a parameter."""
+You define a function using the 'def' keyword. A function can accept input values, called **parameters** (or arguments), which you list inside the parentheses. It can also produce an output value using the 'return' keyword. When a function returns a value, you can store that result in a variable.`,
+        example: `# Define a function named 'greet' that accepts one parameter, 'name'
+def greet(name):
+    """This is a docstring. It explains what the function does."""
     return f"Hello, {name}!"
 
-# Call the function
+# Call the function with the argument "Alice" and store the result
 message = greet("Alice")
 print(message)
 
+# Call it again with a different argument
 message_bob = greet("Bob")
 print(message_bob)`
     },
     'arrays-lists': {
         title: 'Lists',
-        explanation: `In Python, the most common equivalent to an array is a 'list'. A list is a collection which is ordered and changeable. This means you can add, remove, and change items after the list has been created. Lists are written with square brackets.
+        explanation: `The most common way to store a collection of items in Python is by using a **list**. A list is an ordered, changeable collection of items. This means you can add, remove, and change items after the list has been created. Lists are written with square brackets '[]', with items separated by commas.
 
-List items are indexed, the first item has index [0], the second item has index [1] etc. You can access elements, or a range of elements (called slicing), using these indices.`,
-        example: `# Create a list
+The items in a list are **indexed**, meaning they have a position number. The first item is at index 0, the second at index 1, and so on. You can access an item by using its index in square brackets.`,
+        example: `# Create a list of strings
 my_list = ["apple", "banana", "cherry"]
 
-# Access the first item
+# Access the first item (at index 0)
 print(f"First item: {my_list[0]}")
 
 # Change an item
 my_list[1] = "blueberry"
 print(f"Modified list: {my_list}")
 
-# Add an item to the end
+# Add an item to the end of the list
 my_list.append("orange")
 print(f"Appended list: {my_list}")`
     },
     'strings': {
         title: 'Strings',
-        explanation: `A string in Python is a sequence of characters. They are immutable, meaning they cannot be changed after they are created. Strings are created by enclosing characters in quotes. Python treats single quotes the same as double quotes.
+        explanation: `A **string** is a sequence of characters, used to represent text. In Python, strings are **immutable**, which means they cannot be changed after they are created. Any "change," like converting to uppercase, actually creates a brand new string.
 
-Python has a rich set of built-in methods you can use on strings. For example, you can convert a string to uppercase with '.upper()', find the position of a substring with '.find()', or replace parts of a string with '.replace()'. F-strings (formatted string literals) are a modern and convenient way to embed expressions inside string literals.`,
+Python has many built-in **methods** (functions that belong to an object) that you can use on strings. For example, '.upper()' creates an all-uppercase version, '.replace()' creates a new string with substitutions, and 'len()' (a general function, not a method) can tell you how many characters are in a string.`,
         example: `my_string = "Hello, Python!"
 
-# Get length
+# Get the length of the string
 print(f"Length: {len(my_string)}")
 
-# Convert to uppercase
+# Create a new, uppercase version
 print(f"Uppercase: {my_string.upper()}")
 
-# Replace a part of the string
+# Create a new string with a replacement
 new_string = my_string.replace("Python", "World")
 print(f"Replaced: {new_string}")
 
-# Slicing
+# "Slicing" to get a part of the string (from index 7 up to, but not including, 13)
 print(f"Slice: {my_string[7:13]}")`
     },
     'pointers-memory': {
         title: 'Pointers & Memory (Variables as References)',
-        explanation: `Python does not have pointers in the same way C does. You don't directly manage memory addresses. Instead, Python variables are more like references or labels pointing to objects in memory.
+        explanation: `Python manages memory for you automatically, so you don't use pointers like you do in C. Instead, Python variables work as **references**, or labels pointing to objects in memory.
 
-When you assign a variable, you're making the name refer to an object. If you assign that variable to another variable (e.g., 'b = a'), both names now refer to the *same* object. For mutable objects like lists, changing the object through one variable will affect the other. For immutable objects like numbers or strings, an assignment to one variable will often create a new object, leaving the other variable pointing to the original. The 'id()' function can show you the memory address of the object a variable refers to.`,
+When you write 'a = [1, 2, 3]', you create a list object, and the variable 'a' becomes a reference to it. If you then write 'b = a', you are **not** making a copy of the list. You are creating a second reference, 'b', that points to the *exact same* list object.
+
+This is important for **mutable** objects (like lists), because if you change the list using 'b' (e.g., 'b.append(4)'), you will see that change when you look at 'a'. **Immutable** objects (like numbers and strings) don't have this issue, because any "change" actually creates a new object with a new reference.`,
         example: `# Mutable object (list)
 list_a = [1, 2, 3]
-list_b = list_a  # Both variables refer to the SAME list
+list_b = list_a  # Both variables refer to the SAME list object
 
+# Modify the object through the second reference
 list_b.append(4)
 
-print(f"List A: {list_a}") # Changed through list_b
+print(f"List A: {list_a}") # The change is visible here too!
 print(f"List B: {list_b}")
-print(f"ID of A: {id(list_a)}, ID of B: {id(list_b)}") # They are the same
+print(f"ID of A: {id(list_a)}, ID of B: {id(list_b)}") # They have the same ID
 
 # Immutable object (integer)
 num_a = 10
-num_b = num_a
+num_b = num_a # Both refer to the object '10'
 
-num_b = 20 # Python creates a NEW object for 20
+# This does NOT change the original '10'. It makes 'num_b' refer to a new object '20'.
+num_b = 20
 
 print(f"Num A: {num_a}") # Unchanged
 print(f"Num B: {num_b}")
-print(f"ID of A: {id(num_a)}, ID of B: {id(num_b)}") # They are different`
+print(f"ID of A: {id(num_a)}, ID of B: {id(num_b)}") # They now have different IDs`
     },
     'object-oriented-programming': {
         title: 'Object-Oriented Programming (Classes)',
-        explanation: `Python is an object-oriented programming language from the ground up. Everything in Python is an object. You can define your own custom objects using the 'class' keyword.
+        explanation: `Object-Oriented Programming (OOP) is a way of modeling real-world things in your code. In Python, you can define your own custom object types using a **class**. A class is like a blueprint for creating objects.
 
-A class is like a blueprint for creating objects. It defines a set of attributes (data) and methods (functions) that the created objects will have. The '__init__()' method is a special method called a constructor, which is run when an object is created. 'self' is a parameter that refers to the instance of the class itself, allowing you to access its attributes and methods.`,
+For example, you could create a 'Dog' class. The blueprint would define the data that every dog has (its **attributes**, like 'name' and 'age') and the things every dog can do (its **methods**, like 'bark()').
+
+The '__init__()' method is a special method called the **constructor**. It runs automatically when you create a new object from the class. The 'self' parameter refers to the specific object instance being created, allowing you to set its unique attributes.`,
         example: `class Dog:
-    # Constructor
+    # The constructor method
     def __init__(self, name, age):
+        # Set the attributes for this specific dog instance
         self.name = name
         self.age = age
 
-    # Method
+    # A method
     def bark(self):
         return "Woof!"
 
-# Create an object (instance) of the Dog class
+# Create an object (an "instance") from the Dog class blueprint
 my_dog = Dog("Buddy", 3)
 
+# Access the object's attributes and call its methods
 print(f"My dog's name is {my_dog.name}.")
 print(f"He is {my_dog.age} years old.")
 print(f"He says: {my_dog.bark()}")`
     },
     'file-io': {
         title: 'File I/O',
-        explanation: `File I/O in Python is a common task, and Python provides simple ways to handle it. The 'open()' function is used to get a file object. The 'with' statement is the recommended way to work with files, as it automatically handles closing the file for you, even if errors occur.
+        explanation: `To save data permanently, you need to write it to a file. Python makes this easy. The recommended way to work with files is using a 'with' statement. This is great because it automatically closes the file for you when you're done, even if errors happen.
 
-You can open a file in different modes: 'r' for reading (default), 'w' for writing (which will overwrite the file), and 'a' for appending (which adds to the end of the file). You can then use methods like '.read()' to get the content or '.write()' to put content into the file.`,
-        example: `# Writing to a file
+You use the 'open()' function, giving it the filename and a "mode". The most common modes are:
+- **'r'** for reading from the file.
+- **'w'** for writing to the file (be careful, this will erase any existing content!).
+- **'a'** for appending to the file (adds new content to the end).
+
+Inside the 'with' block, you get a file object that has methods like '.read()' to get the content, or '.write()' to put new content into the file.`,
+        example: `# Writing to a file using the "write" mode ('w')
 with open("example.txt", "w") as f:
     f.write("Hello from Python!\\n")
     f.write("This is a new line.\\n")
 
-print("Wrote to file.")
+print("Finished writing to file.")
 
-# Reading from a file
+# Reading from a file using the "read" mode ('r')
 with open("example.txt", "r") as f:
     content = f.read()
-    print("Read from file:")
+    print("Content read from file:")
     print(content)`
     },
     'data-structures': {
         title: 'Data Structures (Dictionaries)',
-        explanation: `Beyond lists, Python has several other powerful built-in data structures. One of the most important is the dictionary ('dict'). A dictionary is an unordered collection of key-value pairs.
+        explanation: `Besides lists, Python's most important built-in data structure is the **dictionary** ('dict'). A dictionary is an unordered collection of **key-value pairs**. Think of it like a real dictionary: you look up a word (the key) to find its definition (the value).
 
-Dictionaries are written with curly braces {}, and they have keys and values. Each key is unique and is used to access its corresponding value. This is extremely useful for storing data that is related, like the properties of a user. Other useful data structures include tuples (immutable lists) and sets (unordered collections of unique items).`,
+Dictionaries are created with curly braces {}. Each item consists of a unique key, a colon, and a value. They are incredibly useful for storing related pieces of information, like a user's profile. You can easily access, add, or change a value by using its key in square brackets.`,
         example: `# Creating a dictionary
 student = {
     "name": "Alice",
@@ -670,7 +735,7 @@ student = {
     "gpa": 3.9
 }
 
-# Accessing a value by its key
+# Accessing a value using its key
 print(f"Student's name: {student['name']}")
 
 # Adding a new key-value pair
@@ -681,15 +746,16 @@ print(student)`
     },
     'algorithms': {
         title: 'Algorithms (Searching)',
-        explanation: `An algorithm is a set of instructions for accomplishing a task. Searching for an item in a collection is a common problem with many algorithmic solutions.
+        explanation: `An **algorithm** is a set of instructions for solving a problem. Searching for a specific item in a collection is a common problem solved by algorithms.
 
-Linear Search is the most basic search algorithm. It sequentially checks each element of the list for the target value until a match is found or until all the elements have been searched. While simple, it's not efficient for large lists. For sorted lists, a much faster algorithm like Binary Search is preferred.`,
+The simplest search algorithm is the **Linear Search**. It works just like you would expect: it starts at the beginning of a list and checks each item, one by one, until it finds the target value. If it finds the item, it returns its position (index). If it gets to the end of the list without finding the item, it indicates that the item wasn't found. While simple to understand, it can be slow for very large lists.`,
         example: `def linear_search(data_list, target):
-    """Searches for a target in a list. Returns the index or None."""
-    for i in range(len(data_list)):
-        if data_list[i] == target:
-            return i  # Found the target, return its index
-    return None # Target not found
+    """Searches for a target in a list. Returns the index or None if not found."""
+    # Loop through the list with both index and value
+    for i, value in enumerate(data_list):
+        if value == target:
+            return i  # Found it! Return the index.
+    return None # Looped through the whole list and didn't find it.
 
 my_list = [10, 20, 80, 30, 60, 50]
 target_value = 30
@@ -703,28 +769,30 @@ else:
     },
     'concurrency': {
         title: 'Concurrency (Threading)',
-        explanation: `Concurrency allows a program to handle multiple tasks at the same time. In Python, the 'threading' module is a common way to achieve this. A thread is a separate flow of execution.
+        explanation: `**Concurrency** is about making a program do multiple things at the same time. This is especially useful for tasks that involve waiting, like downloading a file from the internet. While your program is waiting for the download to finish, it could be doing other work, like keeping the user interface responsive.
 
-This is useful for tasks that are "I/O-bound", like waiting for a network request or reading a large file. While one thread is waiting, the program can switch to another thread to do other work, making the application more responsive. It's important to note that due to Python's Global Interpreter Lock (GIL), threading in standard Python is best for I/O tasks, not for CPU-intensive parallel computing (for which the 'multiprocessing' module is better).`,
+In Python, a common way to achieve this is with **threads**. A thread is like a separate worker that can run a function on its own timeline. You can start multiple threads to handle multiple tasks concurrently.
+
+Due to a feature in standard Python called the Global Interpreter Lock (GIL), threading is best used for I/O-bound tasks (tasks that involve waiting for input/output). For tasks that require heavy calculations on multiple CPU cores at once, Python's 'multiprocessing' module is a better choice.`,
         example: `import threading
 import time
 
 def task(name, delay):
-    print(f"Thread {name}: starting")
-    time.sleep(delay)
-    print(f"Thread {name}: finishing")
+    print(f"Thread {name}: starting its task.")
+    time.sleep(delay) # Simulate a task that takes time, like a download
+    print(f"Thread {name}: finishing.")
 
-# Create threads
+# Create two thread objects, telling each which function to run
 thread1 = threading.Thread(target=task, args=("A", 2))
 thread2 = threading.Thread(target=task, args=("B", 1))
 
-# Start threads
+# Start the threads. They will now run concurrently.
 thread1.start()
 thread2.start()
 
-print("Main: All threads have been started.")
+print("Main: All threads have been started and are running in the background.")
 
-# Wait for all threads to complete
+# The 'join' method tells the main program to wait here until a thread is finished.
 thread1.join()
 thread2.join()
 
@@ -732,46 +800,49 @@ print("Main: All threads have finished.")`
     },
     'networking': {
         title: 'Networking (Requests)',
-        explanation: `Python makes networking tasks, especially interacting with web services, incredibly easy thanks to powerful libraries. The 'requests' library is the de-facto standard for making HTTP requests.
+        explanation: `Networking is how programs communicate over the internet. A very common networking task is making HTTP requests to get information from websites and APIs (Application Programming Interfaces).
 
-With 'requests', you can easily get data from a web page or interact with a REST API. You can send GET requests to retrieve data, POST requests to submit data, and handle headers, cookies, and authentication with simple, readable code. Note: the 'requests' library is not part of the standard library and needs to be installed (e.g., 'pip install requests').`,
+While Python has built-in libraries for this, the third-party **'requests'** library is the standard choice because it's so powerful and easy to use. With 'requests', you can fetch the content of a webpage or get data from an API with a single line of code.
+
+Note: 'requests' is not part of the standard Python library, so you need to install it first in your environment, usually with the command: 'pip install requests'.`,
         example: `# Note: This requires the 'requests' library to be installed.
 # pip install requests
 
 import requests
 
 try:
-    # Make a GET request to a public API
+    # Make an HTTP GET request to a public API
     response = requests.get("https://api.publicapis.org/random")
 
-    # Check if the request was successful (status code 200)
+    # This will raise an error if the request was not successful (e.g., 404 Not Found)
     response.raise_for_status()
 
-    # Get the response data as JSON
+    # Get the response data, which is in JSON format, and convert it to a Python dictionary
     data = response.json()
     
+    # Extract a piece of data from the dictionary
     api_name = data['entries'][0]['API']
-    print(f"Successfully fetched data. Random API found: {api_name}")
+    print(f"Successfully fetched data. A random API is: {api_name}")
 
 except requests.exceptions.RequestException as e:
-    print(f"An error occurred: {e}")`
+    print(f"An error occurred during the network request: {e}")`
     },
     'advanced-language-features': {
         title: 'Advanced Features (List Comprehensions)',
-        explanation: `Python offers many elegant and powerful features that can make your code more concise and readable, often described as "Pythonic". One of the most popular is the list comprehension.
+        explanation: `Python has many features that allow you to write powerful code very concisely. One of the most popular is the **list comprehension**. It's a shorter, more readable way to create a new list based on an existing one.
 
-A list comprehension provides a short syntax for creating a new list based on the values of an existing list. It consists of brackets containing an expression followed by a 'for' clause, then zero or more 'for' or 'if' clauses. They are often a more compact and faster alternative to using a standard 'for' loop to build a list.`,
-        example: `# Traditional for loop to create a list of squares
+Instead of writing a 'for' loop to create a list, you can do it all in one line inside square brackets. The syntax is: '[expression for item in iterable]'. You can even add an 'if' condition at the end to filter items. This is often more efficient and is considered more "Pythonic" (the idiomatic way of writing Python code) than a standard loop.`,
+        example: `# The traditional way to create a list of squares using a for loop
 squares_loop = []
-for x in range(10):
+for x in range(10): # range(10) gives numbers 0 through 9
     squares_loop.append(x**2)
 print(f"Using a loop: {squares_loop}")
 
-# Using a list comprehension for the same task
+# The same task using a list comprehension
 squares_comp = [x**2 for x in range(10)]
 print(f"Using a comprehension: {squares_comp}")
 
-# You can also add conditions
+# You can also add a condition to only include squares of even numbers
 even_squares = [x**2 for x in range(10) if x % 2 == 0]
 print(f"Even squares only: {even_squares}")`
     },
@@ -779,9 +850,9 @@ print(f"Even squares only: {even_squares}")`
   cpp: {
     'hello-world': {
       title: 'Hello, World!',
-      explanation: `C++ is a superset of C, so its "Hello, World!" program looks similar but uses the C++ standard library's stream-based input/output, found in the '<iostream>' header.
+      explanation: `C++ is a powerful language that builds upon C. Its "Hello, World!" program uses the C++ standard library's stream-based input/output, which you access by including '<iostream>'.
 
-Instead of 'printf', C++ uses 'std::cout' (character output stream). The '<<' operator is the "stream insertion" operator, which sends the string "Hello, World!" to 'std::cout'. 'std::endl' is used to insert a newline character and flush the stream, ensuring the output appears immediately.`,
+Instead of a function like 'printf', C++ uses an object called 'std::cout' (character output stream). You use the '<<' operator, called the stream insertion operator, to send data "into" the stream, which then displays it on the console. 'std::endl' is used to add a newline character and ensure the output is displayed immediately. The 'std::' prefix means that 'cout' and 'endl' are part of the standard ('std') namespace, which helps organize code.`,
       example: `#include <iostream>
 
 int main() {
@@ -791,31 +862,33 @@ int main() {
     },
     'variables-data-types': {
       title: 'Variables & Data Types',
-      explanation: `Like in C, variables in C++ must be declared with a specific data type before they are used. This makes C++ a statically-typed language.
+      explanation: `Like in C, C++ is **statically-typed**, meaning you must declare the data type of a variable when you create it. A variable is a named location in memory for storing data.
 
-C++ supports all the basic data types from C, such as 'int', 'float', 'double', and 'char'. In addition, C++ introduces the 'bool' type for true/false values and the powerful 'std::string' class from the standard library, which makes working with text much easier and safer than C-style character arrays.`,
+C++ uses the same basic data types as C ('int' for integers, 'float' for decimals, 'char' for single characters), but adds some new ones. A very important addition is the 'bool' type, which can hold only the values 'true' or 'false'.
+
+Furthermore, the C++ standard library provides a powerful 'std::string' class. This is the modern way to work with text, as it's much safer and easier than the character arrays used in C. To use it, you must include the '<string>' header.`,
       example: `#include <iostream>
 #include <string>
 
 int main() {
     int age = 25;
-    double price = 49.95;
+    double price = 49.95;    // 'double' is a more precise type for decimals than 'float'
     char grade = 'A';
     bool is_active = true;
-    std::string name = "Alice";
+    std::string name = "Alice"; // The modern C++ string type
 
     std::cout << "Name: " << name << std::endl;
     std::cout << "Age: " << age << std::endl;
-    std::cout << "Is Active: " << is_active << std::endl;
+    std::cout << "Is Active: " << is_active << std::endl; // Prints 1 for true
 
     return 0;
 }`,
     },
      'operators': {
         title: 'Operators',
-        explanation: `C++ inherits most of its operators from C, including arithmetic (+, -, *, /, %), relational (==, !=, >, <), and logical (&&, ||, !) operators.
+        explanation: `C++ uses the same familiar operators as C for arithmetic ('+', '-', '*', '/'), comparison ('==', '>', '<'), and logic ('&&', '||', '!').
 
-C++ also introduces some new operators and allows for 'operator overloading'. This powerful feature lets you define the behavior of operators for your own custom types (classes). For example, you could define the '+' operator to add two 'Vector' objects together. The stream insertion '<<' and extraction '>>' operators used with 'cout' and 'cin' are classic examples of overloaded operators.`,
+A powerful feature in C++ is **operator overloading**. This means you can define how standard operators work with your own custom data types (your classes). For example, if you created a 'Vector2D' class to represent a point in space, you could "overload" the '+' operator to correctly add two 'Vector2D' objects together. The '<<' operator used with 'std::cout' is a great example of an overloaded operator that knows how to handle different data types like integers, strings, and booleans.`,
         example: `#include <iostream>
 
 int main() {
@@ -825,21 +898,24 @@ int main() {
     std::cout << "x / y = " << (x / y) << std::endl;
 
     // Relational
-    std::cout << "Is x == y? " << (x == y) << std::endl; // Prints 0 for false
+    std::cout << "Is x == y? " << (x == y) << std::endl; // Prints 0 for false, 1 for true
 
     // Logical
     bool has_key = true;
-    bool door_locked = true;
-    std::cout << "Can open door? " << (has_key && !door_locked) << std::endl;
+    bool door_is_locked = true;
+    // We can open the door if we have the key AND the door is NOT locked
+    std::cout << "Can open door? " << (has_key && !door_is_locked) << std::endl;
 
     return 0;
 }`
     },
     'conditional-statements': {
         title: 'Conditional Statements',
-        explanation: `Conditional logic in C++ is identical to C, primarily using 'if', 'else if', and 'else' statements. These constructs allow the program to make decisions and execute different code paths based on the result of a conditional expression.
+        explanation: `Conditional statements allow your program to execute different code depending on whether a condition is true or false. C++ uses the same 'if', 'else if', and 'else' structure as C.
 
-Additionally, C++ offers the 'switch' statement, which can be a cleaner alternative to a long series of 'if-else if' statements when you are checking a single variable against multiple constant values.`,
+The program evaluates the condition inside the 'if' parentheses. If it's true, the code in the following curly braces '{}' is executed. If it's false, the program skips to the 'else if' or 'else' block.
+
+C++ also has the **'switch'** statement. It's useful when you have one variable that you want to compare against a list of specific constant values. It can often be a cleaner alternative to a long chain of 'if-else if' statements.`,
         example: `#include <iostream>
 
 int main() {
@@ -858,23 +934,24 @@ int main() {
     },
     'loops': {
         title: 'Loops',
-        explanation: `C++ supports the same loop structures as C: 'for', 'while', and 'do-while' loops. Their behavior is identical, allowing for code to be executed repeatedly based on a condition or a counter.
+        explanation: `A **loop** is used to repeat a block of code. C++ has the same 'for', 'while', and 'do-while' loops that exist in C.
 
-In addition to these, modern C++ introduced the range-based 'for' loop. This provides a much simpler and safer way to iterate over all elements in a container (like an array, vector, or string) without needing to manage indices manually.`,
+Modern C++ also introduced a significant improvement: the **range-based for loop**. This loop provides a much cleaner and safer way to iterate over every element in a collection (like a vector, an array, or a string). You don't have to manage a counter variable or worry about going past the end of the collection, which helps prevent common bugs. You simply declare a variable that will hold each element in turn.`,
         example: `#include <iostream>
 #include <vector>
 #include <string>
 
 int main() {
-    // Traditional for loop
+    // A traditional for loop that uses a counter
     for (int i = 0; i < 3; ++i) {
         std::cout << "i = " << i << std::endl;
     }
 
     std::cout << "---" << std::endl;
 
-    // Range-based for loop (modern C++)
+    // A modern, range-based for loop
     std::vector<std::string> names = {"Alice", "Bob", "Charlie"};
+    // For each 'name' in the 'names' vector...
     for (const std::string &name : names) {
         std::cout << "Hello, " << name << std::endl;
     }
@@ -884,47 +961,50 @@ int main() {
     },
     'functions': {
         title: 'Functions',
-        explanation: `Functions in C++ work much like they do in C, serving as reusable blocks of code that perform a specific task. They improve code organization and reduce redundancy.
+        explanation: `A **function** is a named, reusable block of code. Using functions helps you break down large problems into smaller, manageable pieces.
 
-C++ enhances functions with several key features. One of the most important is 'function overloading', which allows you to define multiple functions with the same name, as long as their parameter lists are different (either by number of parameters or type of parameters). The compiler automatically chooses the correct version to call based on the arguments you provide.`,
+C++ enhances C's functions with several powerful features. One of the most important is **function overloading**. This allows you to define multiple functions with the same name, as long as they have different parameter lists (either a different number of parameters or different types). The compiler is smart enough to figure out which version to call based on the arguments you provide. This can make your code more intuitive to use.`,
         example: `#include <iostream>
 
-// Overloaded functions
+// An overloaded function 'add'. This one works with integers.
 int add(int a, int b) {
+    std::cout << "Using integer version: ";
     return a + b;
 }
 
+// This is also named 'add', but it works with doubles.
 double add(double a, double b) {
+    std::cout << "Using double version: ";
     return a + b;
 }
 
 int main() {
-    std::cout << "Adding integers: " << add(3, 4) << std::endl;
-    std::cout << "Adding doubles: " << add(3.5, 4.2) << std::endl;
+    std::cout << add(3, 4) << std::endl;
+    std::cout << add(3.5, 4.2) << std::endl;
     return 0;
 }`
     },
     'arrays-lists': {
         title: 'Arrays and Vectors',
-        explanation: `C++ supports C-style fixed-size arrays, but the C++ Standard Template Library (STL) provides a much more powerful and flexible alternative: 'std::vector'.
+        explanation: `While C++ still supports the fixed-size arrays from C, the modern and highly recommended way to handle collections of items is with the **'std::vector'**.
 
-A 'std::vector' is a dynamic array, meaning its size can grow or shrink as needed during program execution. It automatically manages its own memory, which helps prevent many common bugs found in C-style array management. Vectors provide useful methods like '.push_back()' to add an element to the end, '.size()' to get the current number of elements, and safe access to elements.`,
+A 'std::vector' is part of the C++ Standard Template Library (STL). It's a **dynamic array**, which means its size can grow and shrink as you add or remove elements. It handles all memory management for you automatically, which is much safer than manual memory management with C-style arrays. Vectors also provide many helpful methods, like '.push_back()' to add an element to the end and '.size()' to check how many elements it contains.`,
         example: `#include <iostream>
-#include <vector>
+#include <vector> // You must include the vector header
 
 int main() {
-    // Create a vector of integers
+    // Create a vector of integers. It starts empty.
     std::vector<int> numbers;
 
-    // Add elements to the vector
+    // Add elements to the end of the vector
     numbers.push_back(10);
     numbers.push_back(20);
     numbers.push_back(30);
 
-    // Access an element
+    // Access an element using its index
     std::cout << "The second element is: " << numbers[1] << std::endl;
 
-    // Iterate over the vector
+    // Iterate over the vector using a range-based for loop
     for (int num : numbers) {
         std::cout << num << " ";
     }
@@ -935,9 +1015,9 @@ int main() {
     },
     'strings': {
         title: 'Strings',
-        explanation: `While C++ still supports C-style null-terminated character arrays, the standard way to work with text is using the 'std::string' class, available by including the '<string>' header.
+        explanation: `The standard and modern way to work with text in C++ is by using the **'std::string'** class, which you get by including the '<string>' header.
 
-The 'std::string' class provides a much safer and more convenient way to handle strings. It manages its own memory, so you don't have to worry about buffer overflows. It also provides a rich set of member functions for operations like concatenation (+ operator), finding substrings, and getting the length.`,
+This is a huge improvement over C's character arrays. A 'std::string' object automatically manages its own memory, so you don't have to worry about buffer overflows. It also provides many useful features. You can easily join strings together with the '+' operator, find their length with the '.length()' method, and much more, making string manipulation both safer and more convenient.`,
         example: `#include <iostream>
 #include <string>
 
@@ -945,7 +1025,7 @@ int main() {
     std::string part1 = "Hello, ";
     std::string part2 = "C++ World!";
 
-    // Concatenate strings
+    // Concatenate strings using the '+' operator
     std::string greeting = part1 + part2;
 
     std::cout << greeting << std::endl;
@@ -956,91 +1036,98 @@ int main() {
     },
     'pointers-memory': {
         title: 'Pointers & Memory',
-        explanation: `C++ retains the same low-level memory management capabilities as C, including pointers ('*') and references ('&'). Pointers work identically, storing memory addresses.
+        explanation: `C++ gives you the same low-level power as C, including **pointers** (variables that store memory addresses). However, managing memory manually with pointers ('new' and 'delete') is a common source of bugs like memory leaks.
 
-However, modern C++ strongly encourages the use of 'smart pointers' for managing dynamically allocated memory. Smart pointers, like 'std::unique_ptr' and 'std::shared_ptr', are objects that wrap a raw pointer. They automatically handle memory deallocation when the object goes out of scope, which significantly reduces the risk of memory leaks.`,
+To solve this, modern C++ introduced **smart pointers**. Smart pointers are objects that act like pointers but automatically manage the memory they point to. When a smart pointer is destroyed (for example, when it goes out of scope), it automatically deletes the object it was managing.
+
+The most common type is **'std::unique_ptr'**, which represents exclusive ownership of a piece of memory. Using smart pointers is the recommended way to handle dynamic memory in modern C++. It makes your code vastly safer.`,
         example: `#include <iostream>
-#include <memory> // For smart pointers
+#include <memory> // Required for smart pointers
+
+class MyClass {
+public:
+    MyClass() { std::cout << "MyClass created!\\n"; }
+    ~MyClass() { std::cout << "MyClass destroyed!\\n"; } // Destructor
+};
 
 int main() {
-    // Old C-style dynamic allocation (requires manual delete)
-    // int* raw_ptr = new int(10);
-    // delete raw_ptr;
+    // Create a smart pointer.
+    // A MyClass object is created on the heap.
+    std::unique_ptr<MyClass> smart_ptr = std::make_unique<MyClass>();
 
-    // Modern C++ using a smart pointer (RAII)
-    // Memory is automatically freed when unique_ptr goes out of scope.
-    std::unique_ptr<int> smart_ptr = std::make_unique<int>(20);
-
-    std::cout << "Value from raw pointer (concept): 10" << std::endl;
-    std::cout << "Value from smart pointer: " << *smart_ptr << std::endl;
-
-    return 0; // No need to call delete, it's handled automatically!
+    // No need to call 'delete'. When main() ends, smart_ptr goes
+    // out of scope and automatically calls the destructor.
+    return 0;
 }`
     },
     'object-oriented-programming': {
         title: 'Object-Oriented Programming (Classes)',
-        explanation: `C++ was designed with Object-Oriented Programming (OOP) as a core paradigm. OOP is based on the concept of "objects", which can contain data (attributes) and code (methods). The 'class' is the blueprint for creating these objects.
+        explanation: `Object-Oriented Programming (OOP) is a core feature of C++. It allows you to model real-world concepts using **objects**. The blueprint for an object is called a **class**.
 
-Key principles of OOP supported by C++ include Encapsulation (bundling data and methods, with access control using 'public' and 'private' keywords), Inheritance (creating new classes that reuse and extend existing ones), and Polymorphism (allowing objects of different classes to be treated through a common interface).`,
+A class bundles together data (called **attributes** or member variables) and functions that operate on that data (called **methods** or member functions).
+
+A key principle of OOP is **encapsulation**. In C++, you can use the 'public' and 'private' keywords to control access. 'public' members can be accessed from anywhere, while 'private' members can only be accessed by the class's own methods. This helps protect your data from being changed in unexpected ways. The **constructor** is a special method that is called automatically when you create a new object of the class.`,
         example: `#include <iostream>
 #include <string>
 
 class Car {
-private:
+private: // Data is typically private
     std::string brand;
+    int year;
 
-public:
+public: // Methods are typically public
     // Constructor
-    Car(std::string b) {
+    Car(std::string b, int y) {
         brand = b;
+        year = y;
     }
 
     // Method
-    void honk() {
-        std::cout << brand << " says: Beep beep!" << std::endl;
+    void display_info() {
+        std::cout << "This is a " << year << " " << brand << "." << std::endl;
     }
 };
 
 int main() {
-    // Create an object of the Car class
-    Car myCar("Toyota");
-    myCar.honk();
+    // Create an object (instance) of the Car class
+    Car myCar("Toyota", 2022);
+    myCar.display_info();
 
     return 0;
 }`
     },
     'file-io': {
         title: 'File I/O',
-        explanation: `C++ provides a stream-based approach to file I/O through the '<fstream>' header. This is a more object-oriented and type-safe way to handle files than C's 'FILE*' approach.
+        explanation: `C++ uses a stream-based approach for File I/O (Input/Output), which is found in the '<fstream>' header. This is a more modern, object-oriented way to handle files compared to C.
 
-You use 'std::ofstream' to write to files (output file stream) and 'std::ifstream' to read from files (input file stream). These objects work just like 'std::cout' and 'std::cin', using the stream insertion '<<' and extraction '>>' operators, which makes file handling very intuitive.`,
+You use specific stream objects for reading and writing:
+- **'std::ofstream'** (output file stream) to write data *to* a file.
+- **'std::ifstream'** (input file stream) to read data *from* a file.
+
+These objects work just like 'std::cout' and 'std::cin'. You use the same stream insertion '<<' and extraction '>>' operators. This makes the code for writing to the console and writing to a file look very similar and intuitive. It's important to 'close()' the file stream when you're done.`,
         example: `#include <iostream>
-#include <fstream>
+#include <fstream> // File Stream header
 #include <string>
 
 int main() {
-    // Writing to a file
+    // Create an output file stream and open a file
     std::ofstream outFile("example.txt");
     if (outFile.is_open()) {
         outFile << "Hello from C++!" << std::endl;
         outFile << "This is a new line." << std::endl;
-        outFile.close();
-        std::cout << "Wrote to file." << std::endl;
-    } else {
-        std::cout << "Unable to open file for writing." << std::endl;
+        outFile.close(); // Close the file
+        std::cout << "Successfully wrote to file." << std::endl;
     }
 
-    // Reading from a file
+    // Create an input file stream and open the same file
     std::string line;
     std::ifstream inFile("example.txt");
     if (inFile.is_open()) {
-        std::cout << "Read from file:" << std::endl;
-        while (getline(inFile, line)) {
+        std::cout << "Reading from file:" << std::endl;
+        while (getline(inFile, line)) { // Read the file line by line
             std::cout << line << std::endl;
         }
-        inFile.close();
-    } else {
-        std::cout << "Unable to open file for reading." << std::endl;
+        inFile.close(); // Close the file
     }
 
     return 0;
@@ -1048,15 +1135,21 @@ int main() {
     },
     'data-structures': {
         title: 'Data Structures (STL)',
-        explanation: `C++ comes with the Standard Template Library (STL), a rich collection of powerful and efficient data structures and algorithms. This is a major advantage over C.
+        explanation: `One of the biggest advantages of C++ is its **Standard Template Library (STL)**, which provides a rich set of pre-built, highly efficient data structures and algorithms.
 
-Besides 'std::vector', the STL provides 'std::map' (a key-value store, like a dictionary), 'std::set' (a collection of unique sorted items), 'std::list' (a doubly-linked list), 'std::stack', and 'std::queue'. These containers are templated, meaning they can store any data type, and they come with a suite of algorithms to operate on them.`,
+Besides 'std::vector' (a dynamic array), some of the most useful data structures in the STL are:
+- **'std::map':** A collection of key-value pairs, sorted by key. Excellent for lookups, like a dictionary.
+- **'std::set':** A collection of unique items, kept in sorted order.
+- **'std::list':** A doubly-linked list, efficient at inserting or removing elements in the middle of the list.
+- **'std::stack' and 'std::queue':** Adaptors that provide Last-In, First-Out and First-In, First-Out data structures.
+
+Using these standard containers is almost always better than building your own from scratch.`,
         example: `#include <iostream>
 #include <map>
 #include <string>
 
 int main() {
-    // Create a map of string keys to integer values
+    // Create a map that links string keys to integer values
     std::map<std::string, int> student_ages;
 
     // Add elements to the map
@@ -1064,10 +1157,10 @@ int main() {
     student_ages["Bob"] = 22;
     student_ages.insert({"Charlie", 21});
 
-    // Access a value
+    // Access a value using its key
     std::cout << "Bob's age is: " << student_ages["Bob"] << std::endl;
 
-    // Iterate over the map
+    // Iterate over the map. The 'auto' keyword lets the compiler figure out the type.
     for (const auto& pair : student_ages) {
         std::cout << pair.first << " is " << pair.second << " years old." << std::endl;
     }
@@ -1077,12 +1170,14 @@ int main() {
     },
      'algorithms': {
         title: 'Algorithms (STL)',
-        explanation: `The C++ Standard Template Library (STL) includes a comprehensive set of generic algorithms in the '<algorithm>' header. These algorithms are designed to work with any STL container (like vector, list, etc.) through iterators.
+        explanation: `The C++ Standard Template Library (STL) doesn't just provide data structures; it also gives you a powerful library of **algorithms** to work with them. These are found in the '<algorithm>' header.
 
-This provides a powerful, efficient, and reusable way to perform common operations. For example, 'std::sort' can sort any container, 'std::find' can search for an element, and 'std::transform' can apply a function to every element. Using these pre-built algorithms is almost always better than writing your own from scratch.`,
+These algorithms are generic, meaning they can work on different types of data structures (like 'std::vector' or 'std::list') through a concept called **iterators**. An iterator is an object that acts like a pointer to an element in a container.
+
+Functions like 'std::sort', 'std::find', 'std::count', and 'std::for_each' provide efficient, battle-tested implementations of common tasks. Using the STL algorithms is faster, safer, and leads to more readable code than writing these loops by hand.`,
         example: `#include <iostream>
 #include <vector>
-#include <algorithm> // Required for std::sort
+#include <algorithm> // Required for STL algorithms
 
 void printVector(const std::vector<int>& vec) {
     for (int num : vec) {
@@ -1092,12 +1187,13 @@ void printVector(const std::vector<int>& vec) {
 }
 
 int main() {
-    std::vector<int> nums = {64, 34, 25, 12, 22};
+    std::vector<int> nums = {64, 34, 25, 12, 22, 11, 90};
     
     std::cout << "Unsorted vector: ";
     printVector(nums);
 
-    // Use the STL sort algorithm
+    // Use the STL sort algorithm.
+    // .begin() and .end() return iterators to the start and end of the vector.
     std::sort(nums.begin(), nums.end());
 
     std::cout << "Sorted vector:   ";
@@ -1108,60 +1204,64 @@ int main() {
     },
     'concurrency': {
         title: 'Concurrency (std::thread)',
-        explanation: `Modern C++ (since C++11) has built-in support for concurrency in its standard library through '<thread>'. This provides a portable, cross-platform way to create and manage threads, a significant improvement over relying on platform-specific APIs like Pthreads.
+        explanation: `Modern C++ (since the C++11 standard) includes built-in support for **concurrency** in its standard library, which you access via the '<thread>' header. This provides a standard, cross-platform way to work with threads, which is a major advantage.
 
-The 'std::thread' class allows you to create a new thread that executes a given function. The main program can then continue its work and later use the '.join()' method to wait for the thread to finish its execution. The library also provides tools like mutexes and condition variables to manage access to shared data safely.`,
+A **thread** is a separate flow of execution that can run concurrently with your main program. You can create a new thread by creating a 'std::thread' object and giving it a function to run. The main program can continue to do its own work while the new thread runs in the background.
+
+To wait for a thread to finish its work before continuing, you call its '.join()' method. This is important to ensure your main program doesn't exit before your threads have completed their tasks.`,
         example: `#include <iostream>
 #include <thread>
-#include <chrono>
+#include <chrono> // For time durations
 
 void task(std::string name) {
     std::cout << "Task " << name << " started." << std::endl;
+    // Make the thread sleep to simulate doing work
     std::this_thread::sleep_for(std::chrono::seconds(1));
     std::cout << "Task " << name << " finished." << std::endl;
 }
 
 int main() {
-    std::cout << "Main thread started." << std::endl;
+    std::cout << "Main program started." << std::endl;
 
-    // Create and start two threads
+    // Create and launch two new threads
     std::thread t1(task, "A");
     std::thread t2(task, "B");
 
-    // Wait for the threads to complete
+    // Wait for the threads to complete their execution
     t1.join();
     t2.join();
 
-    std::cout << "Main thread finished." << std::endl;
+    std::cout << "Main program finished." << std::endl;
     return 0;
 }`
     },
     'networking': {
         title: 'Networking (Libraries)',
-        explanation: `The C++ standard library does not include networking capabilities. To perform network programming in C++, developers typically use third-party libraries that provide a higher-level, more object-oriented abstraction over the low-level C-style socket APIs.
+        explanation: `The C++ standard library does not include high-level networking features like HTTP clients. To perform network programming, developers rely on powerful third-party libraries that are built on top of the low-level socket APIs provided by the operating system.
 
-One of the most popular and respected libraries for this is Boost.Asio (which has also been the basis for a standardized networking proposal for C++). Asio provides a robust framework for asynchronous, high-performance network programming. Other libraries like 'cpp-httplib' offer simpler, header-only solutions specifically for creating HTTP clients and servers.`,
-        example: `// NOTE: This is a conceptual example using a popular library, 'cpp-httplib'.
-// It requires downloading the httplib.h header file to compile.
+A very popular and powerful library for this is **Boost.Asio**. It provides a comprehensive framework for both synchronous and asynchronous network programming and has heavily influenced the official C++ networking proposal.
+
+For simpler tasks, especially just making HTTP requests, libraries like **'cpp-httplib'** are very popular. They are often header-only, meaning you can just drop a single file into your project to get started, which makes them very easy to use.`,
+        example: `// NOTE: This is a conceptual example using the popular 'cpp-httplib' library.
+// It requires downloading the 'httplib.h' header file to compile and run.
 
 #include <iostream>
-#include "httplib.h" // This is a third-party library header
+#include "httplib.h" // A third-party library header
 
 int main() {
-    // Create an HTTP client that connects to "www.example.com"
+    // Create an HTTP client object for a specific server
     httplib::Client cli("http://www.example.com");
 
-    // Send a GET request to the "/" path
+    // Send a GET request to the root path ("/")
     if (auto res = cli.Get("/")) {
-        // Check if the request was successful
+        // Check the status code of the response
         if (res->status == 200) {
-            // Print the response body
-            std::cout << "Successfully fetched page content." << std::endl;
-            // std::cout << res->body << std::endl; // The body is very long
+            std::cout << "Successfully fetched page content from example.com." << std::endl;
         } else {
-            std::cout << "HTTP status code: " << res->status << std::endl;
+            std::cout << "Server responded with status code: " << res->status << std::endl;
         }
     } else {
+        // If the request failed entirely (e.g., no internet connection)
         auto err = res.error();
         std::cout << "HTTP request failed: " << httplib::to_string(err) << std::endl;
     }
@@ -1171,28 +1271,25 @@ int main() {
     },
     'advanced-language-features': {
         title: 'Advanced Features (Templates)',
-        explanation: `Templates are a cornerstone of C++'s power, enabling generic programming. They allow you to write functions and classes that can work with any data type. This avoids code duplication and is the foundation of the Standard Template Library (STL).
+        explanation: `**Templates** are one of the most powerful features of C++. They are the foundation of generic programming in the language. Templates allow you to write functions and classes that can work with any data type, without having to rewrite the code for each type.
 
-You define a template using the 'template <typename T>' syntax, where 'T' is a placeholder for a data type. When you use the function or class with a specific type (e.g., 'int' or 'std::string'), the compiler generates a version of that code specifically for that type. This provides the flexibility of generic code with the performance of type-specific code.`,
+You define a template using the 'template <typename T>' syntax, where 'T' is a placeholder for any type. When you call a template function with an 'int', the compiler generates a version of that function specifically for 'int'. If you call it with a 'std::string', it generates another version for strings. This gives you the best of both worlds: the flexibility of generic code and the type safety and performance of specific code. The entire Standard Template Library (STL) is built on this concept.`,
         example: `#include <iostream>
 #include <string>
 
-// A function template
+// A function template. 'T' can be any type that supports the '>' operator.
 template <typename T>
 T get_max(T a, T b) {
     return (a > b) ? a : b;
 }
 
 int main() {
-    int max_int = get_max(5, 10);
-    double max_double = get_max(12.5, 9.8);
-    std::string s1 = "hello";
-    std::string s2 = "world";
-    std::string max_string = get_max(s1, s2);
-
-    std::cout << "Max int: " << max_int << std::endl;
-    std::cout << "Max double: " << max_double << std::endl;
-    std::cout << "Max string: " << max_string << std::endl;
+    // The compiler will generate three different versions of get_max for us:
+    // one for int, one for double, and one for std::string.
+    
+    std::cout << "Max of 5 and 10 is: " << get_max(5, 10) << std::endl;
+    std::cout << "Max of 12.5 and 9.8 is: " << get_max(12.5, 9.8) << std::endl;
+    std::cout << "Max of 'hello' and 'world' is: '" << get_max(std::string("hello"), std::string("world")) << "'" << std::endl;
 
     return 0;
 }`
@@ -1201,17 +1298,23 @@ int main() {
   ruby: {
     'hello-world': {
         title: 'Hello, World!',
-        explanation: `Ruby is known for its elegant and readable syntax. Printing "Hello, World!" is as simple as it gets. You use the 'puts' method.
+        explanation: `Ruby is famous for its clean and readable syntax, and its "Hello, World!" is a perfect example. You simply use the 'puts' method.
 
-'puts' stands for "put string". It prints the given string to the console and automatically adds a newline character at the end, which is very convenient. You can also use 'print', which does the same thing but without the automatic newline.`,
-        example: `# puts will print the string with a newline
+'puts' is short for "put string". It's a built-in method in Ruby that prints whatever you give it to the console. A nice feature is that 'puts' automatically adds a new line at the end, so your next piece of output will start on a fresh line. This makes it very convenient for displaying information.`,
+        example: `# In Ruby, comments start with a '#'
 puts "Hello, World!"`
     },
     'variables-data-types': {
         title: 'Variables & Data Types',
-        explanation: `Ruby is a dynamically and strongly typed language. Like Python, you don't need to declare a variable's type. You simply assign a value to a name, and that's your variable. Everything in Ruby is an object, including numbers and strings.
+        explanation: `In Ruby, **everything is an object**, even numbers and text. A **variable** is simply a name that refers to one of these objects. You create a variable by choosing a name and using the equals sign (=) to assign it to an object. By convention, variable names in Ruby use 'snake_case' (all lowercase, with words separated by underscores).
 
-Common types (classes) are 'String' for text, 'Integer' for whole numbers, 'Float' for decimals, and 'true'/'false' which are instances of 'TrueClass' and 'FalseClass'. Variable names in Ruby use 'snake_case' by convention (all lowercase with underscores).`,
+Like Python, Ruby is **dynamically typed**, so you don't have to declare a variable's type. Ruby understands the type of the object automatically.
+
+Common types (which are actually classes in Ruby) are:
+- **String:** For text, like "Jane".
+- **Integer:** For whole numbers.
+- **Float:** For decimal numbers.
+- **true** and **false:** Special objects representing boolean values.`,
         example: `first_name = "Jane"
 user_age = 28
 account_balance = 150.75
@@ -1219,20 +1322,25 @@ is_active = true
 
 puts first_name
 puts user_age
-puts "Balance: #{account_balance}" # String interpolation
+# String interpolation is a clean way to embed variables inside a string
+puts "Balance: #{account_balance}"
 puts "Active? #{is_active}"`
     },
     'operators': {
         title: 'Operators',
-        explanation: `In Ruby, most operators are actually methods in disguise. For example, when you write '5 + 3', you are actually calling the '+' method on the Integer object '5' with '3' as the argument. This allows operators to be redefined by classes.
+        explanation: `A unique aspect of Ruby is that most **operators are actually methods in disguise**. When you write '5 + 3', you are really calling the '+' method on the Integer object '5' and passing '3' as the argument. This means classes can define their own behavior for these operators.
 
-Ruby supports the standard set of arithmetic (+, -, *, /, %, ** for exponent), comparison (==, !=, >, <), and logical (&&, ||, !) operators. It also has range operators (..) and (...) for creating sequences of numbers or characters.`,
+Ruby supports the standard operators you'd expect:
+- **Arithmetic:** '+', '-', '*', '/', '**' (exponent), and '%' (modulus).
+- **Comparison:** '==', '!=', '>', '<', returning 'true' or 'false'.
+- **Logical:** '&&' (and), '||' (or), and '!' (not) for combining boolean expressions.`,
         example: `num1 = 15
 num2 = 4
 
 # Arithmetic
-puts "num1 / num2 = #{num1 / num2}" # Integer division
-puts "num1 % num2 = #{num1 % num2}"
+# In Ruby, dividing two integers results in an integer
+puts "num1 / num2 = #{num1 / num2}" # Result is 3
+puts "num1 % num2 = #{num1 % num2}" # Remainder is 3
 
 # Comparison
 puts "Is num1 < num2? #{num1 < num2}"
@@ -1244,9 +1352,11 @@ puts "Can access content? #{has_permission && is_logged_in}"`
     },
     'conditional-statements': {
         title: 'Conditional Statements',
-        explanation: `Conditional logic in Ruby is primarily handled with 'if', 'elsif', and 'else' statements. The structure is similar to other languages, but it is terminated with the 'end' keyword.
+        explanation: `Conditional statements let your program make decisions. In Ruby, the main structure is 'if', 'elsif', and 'else', which must be closed with an 'end' keyword.
 
-Ruby also offers modifier versions of conditionals, which can make simple checks more readable. For example, you can write 'puts "Success!" if status == 200'. Another useful conditional is the 'unless' statement, which is the opposite of 'if'—it executes code if the condition is false.`,
+Ruby also provides some elegant shortcuts for simple conditions. You can write a statement on a single line using a **modifier 'if'**. For example: 'puts "Welcome!" if user.is_admin?'.
+
+Another useful and readable conditional is **'unless'**, which is the opposite of 'if'. The code block for 'unless' runs only if the condition is 'false'. This can make your code read more like natural English.`,
         example: `temperature = 25
 
 if temperature > 30
@@ -1263,131 +1373,159 @@ puts "Go for a walk!" unless is_raining`
     },
     'loops': {
         title: 'Loops',
-        explanation: `Ruby provides several ways to loop and iterate. Traditional 'while' loops are available for repeating code as long as a condition is true.
+        explanation: `While Ruby has traditional loops like 'while', the more common and idiomatic way to repeat code is by using **iterators**. Iterators are methods that you call on objects (like an Array or a Range of numbers) to perform an action for each item.
 
-However, the more common and "Ruby-like" way to loop is to use iterators. Methods like '.each', '.times', and '.map' are called on objects (like Arrays or Ranges) and are passed a block of code (using either 'do...end' or '{...}') to execute for each item. This is considered more expressive and less error-prone than manual loops.`,
-        example: `# .times iterator
+You pass a **block** of code to these iterator methods. A block is a chunk of code enclosed in either 'do...end' or curly braces '{}' that you can pass to a method.
+
+Common iterators include:
+- **.times:** Runs a block a specific number of times.
+- **.each:** Runs a block for every element in a collection, like an array.
+This approach is often preferred because it's more expressive and less prone to errors than managing a loop counter manually.`,
+        example: `# The .times iterator
 3.times do |i|
+  # The |i| is the block variable, which holds the current loop number (0, 1, 2)
   puts "This is loop number #{i + 1}"
 end
 
 puts "---"
 
-# .each iterator on an array
+# The .each iterator on an array
 fruits = ["apple", "banana", "cherry"]
 fruits.each do |fruit|
+  # The 'fruit' variable holds the current element from the array
   puts "I love to eat #{fruit}s."
 end`
     },
     'functions': {
         title: 'Functions (Methods)',
-        explanation: `In Ruby, functions are more commonly called 'methods'. You define them using the 'def' keyword, followed by the method name and any parameters. The definition is closed with the 'end' keyword.
+        explanation: `In Ruby, functions are usually called **methods**. You define a method with the 'def' keyword, followed by the method name and its parameters. The method definition is closed with the 'end' keyword.
 
-An interesting feature of Ruby is implicit return. The value of the last evaluated expression in a method is automatically returned, so the 'return' keyword is optional. Parentheses for method calls are also often optional, which can lead to very clean-looking code.`,
+A key feature of Ruby is **implicit return**. This means the result of the very last line of code evaluated in a method is automatically returned. You can use the 'return' keyword to return early, but it's often not necessary for the final value.
+
+Another common convention is that parentheses are often optional when calling a method, which can lead to very clean, readable code.`,
         example: `def say_hello(name)
-  "Hello, #{name}!" # Implicit return
+  # This is the last expression, so its value will be returned automatically
+  "Hello, #{name}!"
 end
 
+# Call the method and store its return value
 greeting = say_hello("Ruby Developer")
 puts greeting
 
-# Method call without parentheses
+# You can also call it without parentheses
 puts say_hello "World"`
     },
     'arrays-lists': {
         title: 'Arrays',
-        explanation: `Arrays in Ruby are ordered, integer-indexed collections of any object. They are dynamic, meaning they can grow and shrink as you add or remove elements. Arrays are created using square brackets '[]'.
+        explanation: `An **Array** in Ruby is an ordered collection of objects. They are very flexible: they can hold objects of different types (numbers, strings, etc.) and they are **dynamic**, meaning you can add and remove items, and the array will grow or shrink automatically. Arrays are created using square brackets '[]'.
 
-Ruby's 'Array' class is very powerful, with a huge number of built-in methods for adding, removing, sorting, and transforming elements. You can add an element to the end with '<<' (the shovel operator) or '.push()'. You access elements using their index, starting at 0.`,
+Items in an array are accessed by their **index**, which starts at 0. Ruby's Array class is incredibly rich with helpful methods. You can add an item to the end with '<<' (the shovel operator) or '.push()', remove the last item with '.pop()', sort the array with '.sort()', and much more.`,
         example: `my_array = [10, "hello", 3.14, true]
 
-# Access an element
+# Access an element by its index
 puts "The second element is: #{my_array[1]}"
 
-# Add an element to the end
+# Add an element to the end of the array
 my_array << "new item"
 
-# Iterate over the array
+# Iterate over the array and print each item
 my_array.each do |item|
   puts "Item: #{item}"
 end`
     },
     'strings': {
         title: 'Strings',
-        explanation: `Strings in Ruby are objects that hold a sequence of characters. They are mutable, meaning you can change them after they've been created. You can create them with single ('') or double ("") quotes. Double-quoted strings are more powerful as they allow for string interpolation ('#{expression}') and escape sequences like '\\n'.
+        explanation: `**Strings** are objects that represent a sequence of characters. A key feature in Ruby is that strings are **mutable**, meaning you can modify them after they've been created.
 
-The 'String' class has a rich API. You can concatenate strings with '+', get the length with '.length', reverse them with '.reverse', and much more.`,
+You can create strings with single quotes ('') or double quotes (""). Double quotes are more powerful because they allow for **string interpolation** (embedding expressions with '#{}') and they interpret escape sequences like '\\n' for a new line.
+
+Ruby's 'String' class provides a vast number of useful methods for manipulation, such as '.upcase', '.reverse', and '.include?'.`,
         example: `name = "Ruby"
 
-# String interpolation
+# String interpolation only works in double-quoted strings
 greeting = "Hello, #{name}!"
 puts greeting
 
-# String methods
+# Some useful string methods
 puts "Uppercase: #{greeting.upcase}"
 puts "Reversed: #{greeting.reverse}"
-puts "Includes 'Ruby'? #{greeting.include?("Ruby")}"`
+puts "Does it include 'Ruby'? #{greeting.include?("Ruby")}"`
     },
     'pointers-memory': {
         title: 'Pointers & Memory (Object References)',
-        explanation: `Like Python, Ruby abstracts away direct memory management. There are no pointers in the C sense. All variables in Ruby are references to objects.
+        explanation: `Ruby handles memory management for you, so it does not have pointers in the way C does. Instead, every variable is a **reference** to an object.
 
-When you assign a variable, you are storing a reference to an object in that variable. If you assign 'variable_b = variable_a', both variables now point to the exact same object in memory. If that object is mutable (like an Array or a String), any modification made through one variable will be visible through the other. The '.object_id' method can be used to see the unique identifier for an object, serving a similar purpose to C's '&' operator for seeing if two variables refer to the same object.`,
-        example: `# A mutable string object
+This means when you write 'a = "hello"', the variable 'a' doesn't contain the string itself, but rather a reference (or pointer) to a String object in memory. If you then assign 'b = a', both 'a' and 'b' now refer to the *exact same* String object.
+
+Since many objects in Ruby (like Strings and Arrays) are **mutable**, modifying the object through one variable will be reflected in the other. You can see the unique ID of an object with the '.object_id' method to confirm if two variables are pointing to the same object.`,
+        example: `# A mutable String object
 str_a = "hello"
-str_b = str_a # Both variables refer to the SAME object
+# str_b now points to the same object as str_a
+str_b = str_a
 
-# Modify the object through one variable
-str_b.upcase! # The '!' denotes a method that modifies the object in-place
+# The '!' at the end of a method name is a convention indicating
+# that it modifies the object itself (a "destructive" method).
+str_b.upcase!
 
-puts "String A: #{str_a}" # Is now "HELLO"
+puts "String A: #{str_a}" # The change is visible here too!
 puts "String B: #{str_b}"
 puts "Object ID of A: #{str_a.object_id}"
-puts "Object ID of B: #{str_b.object_id}"`
+puts "Object ID of B: #{str_b.object_id}" # The IDs are identical`
     },
     'object-oriented-programming': {
         title: 'Object-Oriented Programming (Classes)',
-        explanation: `Ruby is a purely object-oriented language. Everything is an object, and all code is executed in the context of an object. You can create your own custom objects using the 'class' keyword.
+        explanation: `Ruby is a purely **object-oriented** language. Every value is an object, and objects are created from a blueprint called a **class**. A class defines the data and behaviors of its objects.
 
-A class defines the attributes (instance variables, which start with '@') and behaviors (methods) of its objects. The 'initialize' method is the constructor, called when you create a new object with '.new'. Ruby provides handy shortcuts like 'attr_accessor' to automatically create getter and setter methods for your instance variables.`,
+- **Attributes:** The data of an object is stored in **instance variables**, which always start with an '@' sign (e.g., '@name').
+- **Behaviors:** The behaviors are defined as **methods** inside the class.
+- **Constructor:** The 'initialize' method is a special method that acts as the constructor. It's called automatically when you create a new object with the '.new' method.
+
+Ruby provides helpful shortcuts like 'attr_accessor' to automatically create methods for reading and writing instance variables, which keeps your class definitions clean.`,
         example: `class Greeter
-  # Creates getter and setter methods for @name
+  # This is a shortcut that automatically creates a 'name' getter
+  # and a 'name=' setter method for the @name instance variable.
   attr_accessor :name
 
-  # Constructor
+  # The constructor
   def initialize(name = "World")
     @name = name
   end
 
-  # Instance method
+  # An instance method
   def say_hi
     puts "Hi, #{@name}!"
   end
 end
 
-# Create an object
+# Create a new Greeter object
 g = Greeter.new("Alice")
 g.say_hi
 
-# Use the setter created by attr_accessor
+# Use the 'name=' setter method created by attr_accessor
 g.name = "Bob"
 g.say_hi`
     },
     'file-io': {
         title: 'File I/O',
-        explanation: `Ruby provides a simple and elegant way to work with files through its 'File' class. The most common and safest way to handle files is to use the block form of 'File.open'.
+        explanation: `Ruby provides a simple and safe way to work with files using the 'File' class. The best practice is to use the **block form** of 'File.open'.
 
-When you pass a block to 'File.open', the file is opened, the code in your block is executed, and then Ruby automatically closes the file for you at the end of the block. This prevents you from accidentally leaving files open. You specify a mode like 'r' (read), 'w' (write), or 'a' (append) to determine what you can do with the file.`,
-        example: `# Write to a file
+When you pass a block of code (using 'do...end' or '{}') to 'File.open', Ruby guarantees that the file will be **automatically closed** for you when the block is finished. This is very safe and prevents common errors.
+
+You provide 'File.open' with a filename and a mode:
+- **'r'** to read from the file.
+- **'w'** to write to the file (this will overwrite the existing file).
+- **'a'** to append to the end of the file.`,
+        example: `# Write to a file using a block
 File.open("example.txt", "w") do |file|
   file.puts "Hello from Ruby!"
   file.puts "This is a new line."
 end
 puts "Wrote to file."
 
-# Read from a file
+# Read from the file, also using a block
 File.open("example.txt", "r") do |file|
   puts "Read from file:"
+  # .each_line is a convenient way to read a file line by line
   file.each_line do |line|
     print line
   end
@@ -1395,17 +1533,17 @@ end`
     },
     'data-structures': {
         title: 'Data Structures (Hashes)',
-        explanation: `The primary key-value data structure in Ruby is the 'Hash'. A Hash is a collection of unique keys and their values, similar to a dictionary in Python. Hashes are created with curly braces '{}'.
+        explanation: `Besides Arrays, the most important data structure in Ruby is the **Hash**. A Hash is a collection of **key-value pairs**, much like a dictionary in the real world. You use a unique key to look up its associated value.
 
-Keys in a Hash are often Symbols (e.g., ':name'), which are lightweight, immutable strings that are very efficient for use as keys. You access the value by providing its key. Hashes are incredibly versatile and are used extensively in Ruby for everything from passing named arguments to methods to representing JSON objects.`,
-        example: `# Creating a hash with symbol keys
+Hashes are created with curly braces '{}'. In modern Ruby, it's common to use **Symbols** as keys (e.g., ':name'). A Symbol is a lightweight, immutable identifier that is very efficient for use as a hash key. You access a value by providing its key in square brackets. Hashes are extremely versatile and are used everywhere in Ruby.`,
+        example: `# Creating a hash with symbol keys (the modern syntax)
 person = {
   name: "Alice",
   age: 30,
   city: "New York"
 }
 
-# Accessing a value
+# Accessing a value using its symbol key
 puts "Name: #{person[:name]}"
 
 # Adding a new key-value pair
@@ -1413,124 +1551,132 @@ person[:job] = "Developer"
 
 # Iterating over a hash
 person.each do |key, value|
-  puts "#{key.capitalize}: #{value}"
+  puts "#{key.to_s.capitalize}: #{value}"
 end`
     },
     'algorithms': {
         title: 'Algorithms (Enumerable)',
-        explanation: `Ruby's approach to algorithms is often centered around its powerful 'Enumerable' module. This module is mixed into collection classes like Array and Hash, providing them with a vast number of iteration and searching methods.
+        explanation: `Ruby has a powerful module called **Enumerable** that is included in collection classes like Array and Hash. This module provides dozens of built-in methods for iteration, searching, sorting, and transforming data.
 
-Instead of writing a manual search loop, you can use methods like '.find' or '.detect' to find the first element that matches a condition. You can use '.select' to find all elements that match, or '.sort' to sort the collection. Leveraging the Enumerable module leads to more concise, readable, and idiomatic Ruby code.`,
+The "Ruby way" to solve many algorithmic problems is to leverage these Enumerable methods rather than writing manual loops. For example, instead of writing a 'for' loop to find an item, you can just use the '.find' method and give it a block of code that defines what you're looking for. This leads to code that is more declarative (you say *what* you want, not *how* to get it), more concise, and easier to read.`,
         example: `numbers = [4, 8, 15, 16, 23, 42]
 
-# Find the first number greater than 20
+# Find the first number that is greater than 20
 found = numbers.find { |n| n > 20 }
-puts "First number greater than 20: #{found}" #=> 23
+puts "First number > 20: #{found}" #=> 23
 
-# Select all even numbers
+# Select all numbers that are even
 evens = numbers.select { |n| n.even? }
 puts "Even numbers: #{evens.inspect}" #=> [4, 8, 16, 42]
 
-# Check if any number is less than 5
+# Check if *any* number is less than 5
 any_small = numbers.any? { |n| n < 5 }
-puts "Any numbers less than 5? #{any_small}" #=> true`
+puts "Any numbers < 5? #{any_small}" #=> true`
     },
     'concurrency': {
         title: 'Concurrency (Threads)',
-        explanation: `Ruby has built-in support for concurrency using its 'Thread' class. You can create a new thread to run a block of code concurrently with the main program.
+        explanation: `**Concurrency** is about having different parts of your program make progress at the same time. Ruby provides a 'Thread' class for this purpose. A **thread** is a separate path of execution that can run a block of code concurrently with the rest of your program.
 
-Similar to Python, Ruby has a Global VM Lock (GVL), which means that only one thread can execute Ruby code at any given time within a single process. This makes Ruby's threading model best suited for I/O-bound tasks (like web requests or file operations) where threads spend a lot of time waiting. For true parallelism on multi-core CPUs, Ruby's 'Ractor' actor-model feature (in newer versions) or separate processes are used.`,
+This is very useful for tasks that involve waiting, like making a request over the internet. While one thread is waiting for the network response, another thread can continue doing other work.
+
+Like Python, standard Ruby has a Global VM Lock (GVL), which means only one thread can be executing Ruby code at any single moment. This makes threading ideal for I/O-bound tasks (where the program spends time waiting), but not for CPU-bound tasks (heavy calculations) that you want to run in parallel on a multi-core processor.`,
         example: `puts "Main program started."
 
-# Create and run a new thread
+# Create and run a new thread. The code inside the block will run concurrently.
 t1 = Thread.new do
-  puts "Thread 1: starting."
-  sleep(1) # Simulate I/O work
-  puts "Thread 1: finishing."
+  puts "Thread 1: Starting task..."
+  sleep(1) # Simulate a task that involves waiting (like a network request)
+  puts "Thread 1: Finished."
 end
 
-# The main thread continues while t1 runs
-puts "Main program continues its work."
+puts "Main program continues while the thread is running."
 
-# Wait for the thread to complete
+# The .join method makes the main program wait here until the thread is complete.
 t1.join
 
 puts "Main program finished."`
     },
     'networking': {
         title: 'Networking (Net::HTTP)',
-        explanation: `Ruby's standard library includes powerful modules for networking. For making HTTP requests, the 'Net::HTTP' library is the built-in solution.
+        explanation: `Ruby's standard library comes with built-in tools for networking. The primary library for making HTTP requests (the language of the web) is **'Net::HTTP'**.
 
-'Net::HTTP' provides a complete API for creating HTTP clients that can send GET, POST, and other types of requests. While it is very powerful, its API can be a bit verbose for simple tasks. For this reason, many developers prefer third-party gems like 'HTTParty' or 'Faraday', which provide a simpler, more modern interface on top of the standard library.`,
+'Net::HTTP' allows you to create client requests to communicate with web servers. You can use it to fetch web pages, interact with APIs, and more. While it's very powerful and always available, its API can be a bit detailed for simple requests. Because of this, many Ruby developers use third-party libraries (gems) like 'HTTParty' or 'Faraday' that provide a simpler interface for common networking tasks.`,
         example: `require 'net/http'
 require 'json'
+require 'uri'
 
-# Create a URI object from the URL
-uri = URI('https://api.publicapis.org/random')
+# Create a URI object from the URL string
+uri = URI.parse('https://api.publicapis.org/random')
 
 begin
-  # Make the GET request
-  response = Net::HTTP.get(uri)
+  # Make the HTTP GET request and get the response
+  response = Net::HTTP.get_response(uri)
 
-  # Parse the JSON response body
-  data = JSON.parse(response)
-
-  api_name = data['entries'][0]['API']
-  puts "Successfully fetched data. Random API found: #{api_name}"
-
+  # Check if the request was successful
+  if response.is_a?(Net::HTTPSuccess)
+    # Parse the JSON response body into a Ruby Hash
+    data = JSON.parse(response.body)
+    api_name = data['entries'][0]['API']
+    puts "Successfully fetched data. Random API found: #{api_name}"
+  else
+    puts "Request failed with status: #{response.code}"
+  end
 rescue => e
   puts "An error occurred: #{e.message}"
 end`
     },
     'advanced-language-features': {
         title: 'Advanced Features (Blocks, Procs, Lambdas)',
-        explanation: `One of Ruby's most defining and powerful features is its flexible use of 'blocks'. A block is a piece of code that you can pass to a method, which can then 'yield' control to it. This is what makes iterators like '.each' and '.times' work.
+        explanation: `One of Ruby's most powerful and distinctive features is its use of **blocks**. A block is a piece of code that can be passed to a method. The method can then "yield" control to the block, executing it at a specific point. This is the mechanism that powers all of Ruby's iterators like '.each' and '.times'.
 
-Blocks are not objects, but they can be converted into objects called 'Procs' or 'lambdas'. These are closures, meaning they remember the context in which they were created. They can be stored in variables, passed around, and executed later. This enables a very powerful style of functional programming in Ruby.`,
+Blocks are not objects themselves, but they can be converted into objects called **Procs** or **lambdas**. These are a type of **closure**, which means they are functions that can be stored in variables and passed around, all while remembering the environment in which they were created. This enables a powerful functional programming style and is a key part of what makes Ruby so flexible.`,
         example: `# A method that accepts a block
 def my_method
   puts "Entering the method"
-  yield # This executes the block that was passed in
+  yield # This keyword executes the block that was passed in
   puts "Exiting the method"
 end
 
-# Calling the method with a block
+# Calling the method and passing it a block using 'do...end'
 my_method do
-  puts "This is inside the block!"
+  puts "This is the code inside the block!"
 end
 
 puts "---"
 
-# Storing a block in a Proc
+# Storing a block in a variable as a Proc object
 my_proc = Proc.new { |name| puts "Hello, #{name}!" }
 
-# Calling the Proc
+# Calling the Proc object later
 my_proc.call("Proc")`
     },
   },
   rust: {
     'hello-world': {
         title: 'Hello, World!',
-        explanation: `Rust's "Hello, World!" program introduces a few core concepts. A program must have a 'main' function ('fn main()'), which is the entry point.
+        explanation: `Rust is a systems programming language focused on safety and performance. Its "Hello, World!" program introduces a few core ideas. Every executable Rust program must have a 'main' function ('fn main()'), which is the first code that runs.
 
-To print to the console, Rust uses a macro called 'println!'. Macros in Rust look like functions but end with an exclamation mark. They are a way of writing code that writes other code (meta-programming), which allows for more powerful features than functions alone. The text string "Hello, world!" is a string literal, which is stored directly in the program's binary.`,
+To print text, Rust uses a **macro** called 'println!'. Macros in Rust are different from functions and are identified by the exclamation mark '!'. They are a way for code to write other code, which allows them to do more than regular functions. Here, 'println!' takes a string literal ("Hello, world!") and prints it to the console, followed by a new line.`,
         example: `fn main() {
     println!("Hello, world!");
 }`
     },
     'variables-data-types': {
         title: 'Variables & Data Types',
-        explanation: `Rust is a statically and strongly typed language. This means the compiler must know the type of every variable at compile time. Variables are declared with the 'let' keyword and are immutable by default. To make a variable mutable (changeable), you must use the 'mut' keyword. This emphasis on immutability helps you write safer, more predictable code.
+        explanation: `Rust is a **statically-typed** language, which means it must know the type of every variable when the code is compiled. This helps catch errors early.
 
-Rust has a rich set of primitive types, including signed integers ('i32', 'i64'), unsigned integers ('u32', 'u64'), floating-point numbers ('f32', 'f64'), booleans ('bool'), and characters ('char').`,
+You declare variables with the 'let' keyword. A key feature of Rust is that variables are **immutable by default**. This means once you assign a value to a variable, you cannot change it. This is a safety feature that helps prevent bugs. If you need a variable that you can change, you must explicitly declare it as mutable using 'let mut'.
+
+Rust has standard data types like 'i32' (a 32-bit signed integer), 'f64' (a 64-bit float), 'bool' (for 'true' or 'false'), and 'char' for single characters.`,
         example: `fn main() {
-    // Immutable variable
+    // An immutable variable. Its value can never be changed.
     let x = 5;
     println!("The value of x is: {}", x);
 
-    // x = 6; // This would cause a compile error!
+    // This would cause a compile-time error:
+    // x = 6;
 
-    // Mutable variable
+    // A mutable variable. We can change its value.
     let mut y = 10;
     println!("The initial value of y is: {}", y);
     y = 20;
@@ -1539,15 +1685,19 @@ Rust has a rich set of primitive types, including signed integers ('i32', 'i64')
     },
      'operators': {
         title: 'Operators',
-        explanation: `Rust supports the standard set of operators you would expect from a systems language. This includes arithmetic (+, -, *, /, %), comparison (==, !=, >, <), and logical (&&, ||, !) operators. Their behavior is straightforward and similar to languages like C++ or Java.
+        explanation: `Rust includes the standard set of operators you'd find in most programming languages.
 
-Rust does not support operator overloading in the same flexible way as C++, but it does allow you to implement specific traits (like interfaces) from the standard library (e.g., 'std::ops::Add') on your custom types to enable operators like '+'. This is a more structured and explicit way to define operator behavior.`,
+- **Arithmetic:** '+', '-', '*', '/', and '%' (modulus for remainder).
+- **Comparison:** '==', '!=', '>', '<', '>=', '<='. These evaluate to a boolean ('true' or 'false').
+- **Logical:** '&&' (and), '||' (or), and '!' (not). These work with boolean values to create more complex conditions.
+
+Unlike some languages, Rust is more restrictive about operator overloading. You can't freely define any operator for your types. Instead, you can implement specific **traits** (like interfaces) from the standard library, such as 'std::ops::Add', to enable operators like '+' for your custom structs. This makes the process more explicit and safe.`,
         example: `fn main() {
     let a = 12;
     let b = 5;
 
     // Arithmetic
-    println!("a % b = {}", a % b);
+    println!("a % b = {}", a % b); // Remainder is 2
 
     // Comparison
     println!("Is a > 10? {}", a > 10); // Prints true
@@ -1560,9 +1710,9 @@ Rust does not support operator overloading in the same flexible way as C++, but 
     },
     'conditional-statements': {
         title: 'Conditional Statements',
-        explanation: `Rust's conditional statements are powerful and expressive. The standard 'if-else' construct is available and works as you'd expect. The condition for an 'if' statement must evaluate to a boolean ('bool').
+        explanation: `Rust uses 'if', 'else if', and 'else' for conditional logic. The condition you check **must** be a 'bool' (true or false). Rust will not automatically convert other types (like the number 0) to false.
 
-A key feature in Rust is that 'if' is an expression, not just a statement. This means it can evaluate to a value, allowing you to use it on the right side of a 'let' binding. This can lead to very concise code for assigning a value based on a condition.`,
+A powerful feature in Rust is that 'if' is an **expression**, not just a statement. This means it can produce a value. You can use an 'if-else' block on the right side of a 'let' statement to assign a value to a variable. This allows for very concise and readable code. Both blocks of the 'if-else' expression must return a value of the same type.`,
         example: `fn main() {
     let number = 6;
 
@@ -1574,20 +1724,23 @@ A key feature in Rust is that 'if' is an expression, not just a statement. This 
         println!("number is not divisible by 4 or 3");
     }
 
-    // 'if' as an expression
+    // Using 'if' as an expression to assign a value
     let condition = true;
-    let value = if condition { 5 } else { 0 };
+    let value = if condition { 5 } else { 0 }; // The value of the expression is 5
     println!("The value is: {}", value);
 }`
     },
     'loops': {
         title: 'Loops',
-        explanation: `Rust provides three kinds of loops: 'loop', 'while', and 'for'.
+        explanation: `Rust provides three ways to repeat code: 'loop', 'while', and 'for'.
 
-The 'loop' keyword creates an infinite loop, which you can break out of using the 'break' keyword. 'while' loops continue as long as a condition is true. The most common and idiomatic loop in Rust is the 'for' loop, which is used to iterate over any type that implements the 'Iterator' trait, such as a Range ('1..4') or a collection like an array or vector.`,
+- **'loop':** This creates an infinite loop that will run forever until you explicitly tell it to stop, usually with the 'break' keyword.
+- **'while':** This loop will continue as long as its condition remains 'true'.
+- **'for':** This is the most common and powerful loop in Rust. It is used to iterate over a collection of items, like an array, a vector, or a range of numbers ('1..4'). It's safer than traditional C-style 'for' loops because it's impossible to accidentally go past the end of the collection.`,
         example: `fn main() {
     println!("For loop:");
-    for number in 1..4 { // The range 1..4 includes 1, 2, and 3
+    // A 'for' loop over a range. The range '1..4' includes numbers 1, 2, and 3.
+    for number in 1..4 {
         println!("{}!", number);
     }
 
@@ -1603,31 +1756,37 @@ The 'loop' keyword creates an infinite loop, which you can break out of using th
     },
     'functions': {
         title: 'Functions',
-        explanation: `Functions are defined in Rust using the 'fn' keyword. Rust uses 'snake_case' as the conventional style for function and variable names.
+        explanation: `You define functions in Rust with the 'fn' keyword. By convention, function and variable names use 'snake_case'.
 
-You must declare the type of each function parameter. Functions can return a value, and the return type must be declared after an arrow '->'. The return value of the function is the value of the final expression in the function's body. You can return early from a function by using the 'return' keyword and specifying a value, but this is often not needed for the final expression.`,
+Rust is strongly typed, so you **must** declare the data type of every function parameter.
+
+If your function returns a value, you must declare its type after an arrow '->'. In Rust, the last line of a function is an **expression**, and its value will be automatically returned without needing the 'return' keyword or a semicolon. You can use 'return' to return a value early, but for the final expression, it's idiomatic to omit it.`,
         example: `fn main() {
     let result = add_five(10);
     println!("The result is {}", result);
 }
 
-// This function takes one i32 parameter and returns an i32
+// This function takes one parameter 'x' of type 'i32' (32-bit integer)
+// and returns a value of type 'i32'.
 fn add_five(x: i32) -> i32 {
-    x + 5 // This is an expression, so it's the return value
+    x + 5 // No semicolon means this is an expression, and its value is returned.
 }`
     },
     'arrays-lists': {
         title: 'Arrays and Vectors',
-        explanation: `Rust has two primary collection types for sequences: arrays and vectors.
+        explanation: `Rust has two main types for storing a sequence of items: arrays and vectors.
 
-An array is a collection of objects of the same type stored in contiguous memory. Arrays have a fixed length, which is defined at compile time. A vector ('Vec<T>'), provided by the standard library, is a growable, heap-allocated data structure. Vectors are more flexible than arrays because their size can change at runtime. For this reason, vectors are used more commonly than arrays.`,
+An **array** is a simple, fixed-size collection where all elements must have the same type. The length of an array is part of its type and cannot be changed. Arrays are useful when you know exactly how many elements you will have.
+
+A **vector** ('Vec<T>') is a more flexible, growable collection provided by the standard library. It stores its data on the heap, which allows it to change size at runtime. You can add elements with '.push()' and remove them with '.pop()'. Because of their flexibility, vectors are used more often than arrays.`,
         example: `fn main() {
-    // An array with a fixed size of 3
+    // An array of type [i32; 3] (3 integers)
     let a: [i32; 3] = [1, 2, 3];
     println!("The second element of the array is: {}", a[1]);
 
-    // A vector, which can grow
+    // A vector of integers. It starts empty.
     let mut v: Vec<i32> = Vec::new();
+    // Use .push() to add elements. The vector will grow automatically.
     v.push(5);
     v.push(6);
     v.push(7);
@@ -1636,17 +1795,21 @@ An array is a collection of objects of the same type stored in contiguous memory
     },
     'strings': {
         title: 'Strings',
-        explanation: `Rust has two main types of strings: the string slice 'str' (usually seen as its borrowed form, '&str') and the owned, growable 'String'.
+        explanation: `Rust's handling of strings is a key part of its focus on safety and memory management. There are two main string types:
 
-A string literal ("hello") is a string slice ('&str') that is stored in the program's binary and is immutable. The 'String' type is allocated on the heap and can be modified. This distinction is a core part of Rust's ownership system for managing memory safely. You can convert a '&str' to a 'String' using the '.to_string()' method.`,
+1.  **'&str' (string slice):** This is a "view" into some string data. It's a reference to a sequence of characters stored somewhere else, often in your program's binary code. String literals (like '"hello"') are of this type. They are lightweight but immutable (you can't change them).
+
+2.  **'String':** This is an owned, growable string type provided by the standard library. It manages its own memory on the heap, so you can modify it, add to it, and grow it as needed.
+
+This distinction is crucial for Rust's ownership system. You'll often see functions that take '&str' because it's more flexible, as you can easily create a slice from a 'String'.`,
         example: `fn main() {
-    // A string slice (immutable)
+    // s1 is a string slice (&str). It's a reference to text hardcoded into the program.
     let s1 = "hello";
 
-    // An owned, mutable String
+    // s2 is an owned String. We can modify it.
     let mut s2 = String::from("world");
 
-    // We can add to a mutable String
+    // Add more text to our owned String
     s2.push_str(", welcome!");
     
     println!("s1: {}", s1);
@@ -1655,100 +1818,112 @@ A string literal ("hello") is a string slice ('&str') that is stored in the prog
     },
     'pointers-memory': {
         title: 'Pointers & Memory (Ownership and Borrowing)',
-        explanation: `Rust's most unique and central feature is its ownership system, which is how it guarantees memory safety without needing a garbage collector. It's a set of rules the compiler checks at compile time.
+        explanation: `Rust's most revolutionary feature is its **ownership system**, which guarantees memory safety without a garbage collector. The compiler enforces a set of rules:
 
-There are three main rules:
-1. Each value in Rust has a variable that’s called its owner.
-2. There can only be one owner at a time.
-3. When the owner goes out of scope, the value will be dropped.
+1.  Every value has a variable that is its **owner**.
+2.  There can only be **one owner** at a time.
+3.  When the owner goes out of scope, the value is **dropped** (its memory is freed).
 
-Instead of "moving" ownership, you can create "references" ('&') to a value, which is known as 'borrowing'. The compiler ensures that references are always valid, preventing dangling pointers and data races.`,
+When you pass a complex type like a 'String' to a function, its ownership is **moved**. The original variable can no longer be used. For simple types like integers, the value is **copied**.
+
+Instead of giving away ownership, you can lend it out by creating a **reference** ('&'). This is called **borrowing**. The compiler's "borrow checker" ensures that references never outlive the data they point to, which eliminates entire classes of bugs.`,
         example: `fn main() {
+    // s1 owns a String object
     let s1 = String::from("hello");
 
-    // s1's ownership is "moved" to the function takes_ownership.
-    // s1 cannot be used after this line.
-    takes_ownership(s1); 
+    // Ownership of the String is moved into the function.
+    // After this call, s1 is no longer valid.
+    takes_ownership(s1);
     // println!("{}", s1); // This would be a compile-time error!
 
     let x = 5;
-    // x is a simple integer, so its value is "copied".
-    // x can still be used after this line.
+    // For simple types like i32, the value is copied, not moved.
+    // x is still valid after this call.
     makes_copy(x);
     println!("x is still valid: {}", x);
-}
+} // x goes out of scope, then nothing happens for s1 as it was moved.
 
 fn takes_ownership(some_string: String) {
     println!("{}", some_string);
-} // Here, some_string goes out of scope and 'drop' is called.
+} // Here, some_string goes out of scope, its memory is freed.
 
 fn makes_copy(some_integer: i32) {
     println!("{}", some_integer);
-}`
+} // Here, some_integer goes out of scope.`
     },
     'object-oriented-programming': {
         title: 'Object-Oriented Programming (Structs and Impl)',
-        explanation: `Rust is not a traditional object-oriented language like Java or C#, but it has features that allow you to write code in an OOP style. Instead of 'classes', Rust has 'structs' to hold data and 'impl' blocks to define methods on those structs.
+        explanation: `Rust is not a typical object-oriented language, but it has features that provide similar benefits, like encapsulation and polymorphism, in a safe way.
 
-A 'struct' is used to define the data attributes. An 'impl' (implementation) block is where you define functions (methods) associated with that struct. The first parameter of a method is always 'self' (or '&self' or '&mut self'), which represents the instance of the struct the method is being called on. This provides encapsulation. Rust uses traits for inheritance and polymorphism.`,
+Instead of classes, you group data together using a **'struct'**. To define behavior for a struct, you create an **implementation block** ('impl'). All the functions within an 'impl' block are associated with the struct and are called its **methods**.
+
+The first parameter of a method is always a version of 'self', which represents the instance of the struct the method is being called on. '&self' means the method borrows the instance immutably (it can read the data but not change it), while '&mut self' would mean it borrows it mutably (it can change the data).`,
         example: `struct Rectangle {
     width: u32,
     height: u32,
 }
 
-// Implementation block for the Rectangle struct
+// An implementation block for our Rectangle struct
 impl Rectangle {
-    // A method that "borrows" the instance immutably
+    // This is a method. It takes an immutable reference to 'self'.
     fn area(&self) -> u32 {
         self.width * self.height
     }
 }
 
 fn main() {
+    // Create an instance of our struct
     let rect1 = Rectangle { width: 30, height: 50 };
 
+    // Call the method on our instance
     println!(
         "The area of the rectangle is {} square pixels.",
-        rect1.area() // Call the method
+        rect1.area()
     );
 }`
     },
     'file-io': {
         title: 'File I/O',
-        explanation: `File I/O in Rust is handled by the standard library, primarily through the 'std::fs::File' struct. Rust's approach to I/O, like many other operations that can fail, is built around the 'Result<T, E>' enum.
+        explanation: `Rust handles operations that might fail, like File I/O, using a special 'enum' called **'Result<T, E>'**. A 'Result' can be one of two things: 'Ok(T)', containing the successful value (like the file), or 'Err(E)', containing an error.
 
-When you perform an operation like opening a file, it doesn't return the file directly. It returns a 'Result' which will be either 'Ok(file)' if successful, or 'Err(error)' if it failed. You must handle this 'Result', typically with a '.expect()' call (which will panic on error) or a 'match' statement for robust error handling. This forces you to acknowledge and handle potential errors, leading to more robust programs.`,
+This system forces you to handle potential errors, leading to more robust programs. You can't just ignore the possibility that a file might not exist. A common way to handle 'Result' is with the '?' operator. If the result is 'Ok', it unwraps the value and continues. If it's 'Err', it immediately returns the error from the current function. This makes error handling clean and explicit.`,
         example: `use std::fs::File;
 use std::io::prelude::*;
 
+// The function returns a Result to indicate it might fail
 fn main() -> std::io::Result<()> {
-    // Write to a file
+    // Create a file and write bytes to it. The '?' will handle any errors.
     let mut file_out = File::create("example.txt")?;
     file_out.write_all(b"Hello from Rust!")?;
     println!("Wrote to file.");
 
-    // Read from a file
+    // Open the same file for reading.
     let mut file_in = File::open("example.txt")?;
     let mut contents = String::new();
+    // Read the entire file into a string.
     file_in.read_to_string(&mut contents)?;
     println!("Read from file: {}", contents);
 
+    // If we get here, everything was successful.
     Ok(())
 }`
     },
     'data-structures': {
         title: 'Data Structures (Enums and Structs)',
-        explanation: `Rust's data structuring capabilities are very powerful, primarily through 'structs' and 'enums'. A 'struct' is a product type, meaning it contains multiple fields together (field A *and* field B).
+        explanation: `Rust has two incredibly powerful tools for creating custom data types: **'structs'** and **'enums'**.
 
-An 'enum' is a sum type, meaning it can be one of several possible variants. Rust's enums are particularly powerful because each variant can have its own data associated with it. This allows you to encode rich state in your types. The 'Option<T>' and 'Result<T, E>' types, which are fundamental to Rust, are just enums from the standard library.`,
-        example: `// An enum where each variant can hold different data
+A **'struct'** lets you group related data together. It's a "product type," meaning an instance of the struct has *all* of its fields (e.g., a 'User' has a name *and* an ID).
+
+An **'enum'** (enumeration) is a "sum type," meaning a value can be *one of* several possible variants. Rust's enums are extremely powerful because each variant can have different data associated with it. This allows you to create very expressive types that represent a set of distinct states. The 'match' control flow construct is often used with enums to execute different code for each variant in a way that the compiler guarantees is exhaustive.`,
+        example: `// An enum where each variant can hold different types and amounts of data
 enum Message {
-    Quit, // No data
-    Move { x: i32, y: i32 }, // Anonymous struct
-    Write(String), // A String
-    ChangeColor(u8, u8, u8), // Three u8 values
+    Quit,
+    Move { x: i32, y: i32 },
+    Write(String),
+    ChangeColor(u8, u8, u8),
 }
 
+// A function that uses 'match' to handle each possible variant of Message
 fn process_message(msg: Message) {
     match msg {
         Message::Quit => println!("Quit message received"),
@@ -1765,65 +1940,72 @@ fn main() {
     },
      'algorithms': {
         title: 'Algorithms (Iterators)',
-        explanation: `Rust's approach to algorithms is heavily influenced by functional programming and is centered around the 'Iterator' trait. An iterator is a structure that produces a sequence of values. Any collection type, like a 'Vec', can be turned into an iterator.
+        explanation: `Rust's approach to algorithms is built on the **'Iterator' trait**. An iterator is any type that can produce a sequence of items. Collections like vectors can be converted into iterators.
 
-Iterators are lazy, meaning they have no effect until you consume them with methods like '.collect()'. They also have a rich set of "iterator adaptors"—methods like '.map()', '.filter()', and '.fold()'—that let you chain operations together in a highly efficient and expressive way. Writing a 'for' loop is often just syntax sugar for using an iterator.`,
+Iterators in Rust are **lazy**, which means they don't do any work until you call a "consuming" method on them, like '.collect()' or '.sum()'.
+
+The power of iterators comes from **adaptors**: methods like '.map()', '.filter()', and '.fold()' that you can chain together to build up complex data processing pipelines. This approach is highly efficient because it often avoids creating intermediate collections, and it results in code that is declarative and easy to read.`,
         example: `fn main() {
     let numbers = vec![1, 2, 3, 4, 5];
 
-    // Use iterator adaptors to perform a calculation
+    // Build a processing pipeline using iterator adaptors
     let sum_of_even_squares: i32 = numbers
-        .iter() // Create an iterator
-        .filter(|&&n| n % 2 == 0) // Keep only the even numbers
-        .map(|&n| n * n) // Square each of them
-        .sum(); // Sum the results
+        .iter()                // Create an iterator over the vector
+        .filter(|&&n| n % 2 == 0) // Keep only the items where the condition is true
+        .map(|&n| n * n)       // Apply a transformation to each item
+        .sum();                // Consume the iterator by summing the results
 
     println!("The original vector: {:?}", numbers);
-    println!("The sum of even squares is: {}", sum_of_even_squares);
+    println!("The sum of the squares of even numbers is: {}", sum_of_even_squares);
 }`
     },
     'concurrency': {
         title: 'Concurrency (Threads and Channels)',
-        explanation: `Rust's ownership and type system provide powerful compile-time guarantees against common concurrency bugs like data races. This makes writing concurrent code in Rust significantly safer than in many other languages.
+        explanation: `Rust's ownership system makes concurrent programming significantly safer than in many other languages, by preventing data races at compile time. A **data race** occurs when multiple threads access the same memory location concurrently, and at least one of them is a write, leading to unpredictable behavior.
 
-You can spawn threads using 'std::thread::spawn'. For communication between threads, Rust encourages a message-passing approach using 'channels'. A channel has a transmitter ('tx') and a receiver ('rx'). One thread sends data through the transmitter, and another receives it on the receiver. The ownership system ensures that data sent across a channel cannot be accidentally used by the sending thread afterward.`,
-        example: `use std::sync::mpsc; // multiple producer, single consumer
+You can spawn new threads with 'std::thread::spawn'. To communicate between threads, Rust encourages a message-passing style using **channels**. A channel is a one-way communication pipe with a transmitter ('tx') and a receiver ('rx'). One thread sends data, and another receives it. The ownership system ensures that once you send a value down a channel, you can't accidentally use it again in the sending thread, which prevents many common concurrency bugs.`,
+        example: `use std::sync::mpsc; // multiple producer, single consumer channel
 use std::thread;
-use std::time::Duration;
 
 fn main() {
-    // Create a channel
+    // Create a new channel
     let (tx, rx) = mpsc::channel();
 
-    // Spawn a thread that will send a message
+    // Spawn a new thread. The 'move' keyword moves ownership of 'tx' into the thread.
     thread::spawn(move || {
         let val = String::from("hi from the spawned thread");
         println!("Thread: sending message...");
-        tx.send(val).unwrap();
-        // println!("{}", val); // Compile error! Ownership has moved.
+        tx.send(val).unwrap(); // Send the message. 'val' is now owned by the other thread.
     });
 
-    // Wait for the message in the main thread
+    // In the main thread, wait to receive the message. This call blocks until a message arrives.
     let received = rx.recv().unwrap();
     println!("Main: Got message: '{}'", received);
 }`
     },
     'networking': {
         title: 'Networking (Libraries)',
-        explanation: `Like C++, Rust's standard library provides low-level networking primitives like 'TcpStream', but for higher-level protocols like HTTP, the community relies on external libraries called "crates".
+        explanation: `Rust's standard library provides low-level networking types like 'TcpStream', but for high-level protocols like HTTP, the community uses external libraries called **crates**.
 
-The Rust ecosystem has a mature and vibrant set of networking libraries. For asynchronous networking, 'tokio' is the dominant runtime. For HTTP clients and servers, crates like 'hyper' (low-level and fast), 'reqwest' (a convenient client), and 'axum' (a modern web framework) are extremely popular and widely used in production.`,
-        example: `// NOTE: This requires adding the 'reqwest' crate to your Cargo.toml
+The Rust ecosystem for networking is mature and powerful. **'tokio'** is the industry-standard asynchronous runtime that powers most networking applications. On top of this, you'll find popular crates like:
+- **'reqwest':** A very convenient and easy-to-use HTTP client.
+- **'hyper':** A low-level, fast, and correct HTTP implementation, often used as a foundation for other libraries.
+- **'axum', 'actix-web':** Modern, high-performance web frameworks for building servers and APIs.
+
+You manage these dependencies in your project's 'Cargo.toml' file.`,
+        example: `// NOTE: This requires adding dependencies to your project's Cargo.toml file:
 // [dependencies]
 // reqwest = { version = "0.11", features = ["blocking", "json"] }
+// serde_json = "1.0"
 
 fn main() -> Result<(), reqwest::Error> {
     println!("Fetching a random public API...");
 
-    // Make a blocking GET request using the reqwest crate
+    // Make a blocking HTTP GET request using the reqwest crate
     let response: serde_json::Value = reqwest::blocking::get("https://api.publicapis.org/random")?
-        .json()?;
+        .json()?; // The '?' handles any potential errors
     
+    // Parse the JSON and get a value
     let api_name = response["entries"][0]["API"].as_str().unwrap_or("Unknown");
 
     println!("Found a random API: {}", api_name);
@@ -1833,13 +2015,15 @@ fn main() -> Result<(), reqwest::Error> {
     },
     'advanced-language-features': {
         title: 'Advanced Features (Lifetimes)',
-        explanation: `Lifetimes are one of Rust's most advanced and unique features, and they are a key part of the ownership system that guarantees memory safety. A lifetime is a construct the compiler uses to ensure that all borrows (references) are valid.
+        explanation: `**Lifetimes** are a unique and advanced feature of Rust, and they are the final piece of the ownership system that guarantees memory safety. A lifetime annotation is a way of telling the compiler the scope for which a reference is valid.
 
-Essentially, a lifetime annotation tells the compiler how long a reference is allowed to live. In many cases, the compiler can infer lifetimes automatically (this is called "lifetime elision"). But in complex scenarios, especially in functions that take and return references, you may need to add explicit lifetime annotations (e.g., <'a>) to help the compiler understand the relationships between the lifetimes of the references.`,
-        example: `// A function that takes two string slices and returns the longest one.
-// The <'a> is a lifetime annotation.
-// It tells Rust that the returned reference will live as long as the
-// shortest of the two input references.
+In most cases, the compiler is smart enough to figure out lifetimes for you through a process called "lifetime elision." However, in some complex situations, like a function that takes multiple references and returns one, you need to help the compiler by adding explicit lifetime annotations (like <'a>).
+
+These annotations don't change how long any of the references live. Instead, they describe the relationships between the lifetimes of multiple references, allowing the borrow checker to verify that the code is safe and will never have a dangling reference.`,
+        example: `// This function takes two string slices and returns the longest one.
+// The <'a> is a generic lifetime parameter.
+// It tells Rust: "The returned reference will be valid for as long as *both*
+// of the input references are valid."
 fn longest<'a>(x: &'a str, y: &'a str) -> &'a str {
     if x.len() > y.len() {
         x
@@ -1853,11 +2037,11 @@ fn main() {
     let result;
     {
         let string2 = String::from("xyz");
+        // The compiler knows 'result' can't live longer than 'string2'
         result = longest(string1.as_str(), string2.as_str());
         println!("The longest string is '{}'", result);
-    }
-    // If we tried to print 'result' here, it would be a compile error,
-    // because string2 (which result might be pointing to) does not live long enough.
+    } // 'string2' goes out of scope here.
+    // println!("The result is {}", result); // This would be a compile-time error!
 }`
     },
   },
