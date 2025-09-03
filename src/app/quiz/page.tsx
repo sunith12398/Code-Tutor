@@ -1,13 +1,12 @@
 
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Header } from "@/components/layout/header";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { ChevronLeft, ChevronRight, ArrowLeft } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import Link from "next/link";
 import { Card } from "@/components/ui/card";
 
 const languages = [
@@ -22,329 +21,210 @@ const quizData = {
   c: [
     {
       id: 1,
-      question: "In C, what is the primary purpose of the `#include <stdio.h>` directive?",
-      options: ["To declare standard variables", "To include the standard input/output library", "To start the main function", "To define a new data type"],
-      answer: "To include the standard input/output library",
+      question: "In C, what is a `struct` used for?",
+      options: ["Grouping different data types into a single unit", "Creating a loop", "Defining a function", "Allocating memory automatically"],
+      answer: "Grouping different data types into a single unit",
     },
     {
       id: 2,
-      question: "What does the `%d` format specifier mean in a `printf` statement?",
-      options: ["It's a placeholder for a decimal (integer) value", "It's a placeholder for a double value", "It stands for 'display'", "It divides the number by 100"],
-      answer: "It's a placeholder for a decimal (integer) value",
+      question: "What does the `&` operator do when used with a variable in C?",
+      options: ["It gets the memory address of the variable", "It performs a logical AND operation", "It copies the value of the variable", "It declares a new variable"],
+      answer: "It gets the memory address of the variable",
     },
     {
       id: 3,
-      question: "What is the result of the expression `10 % 3` in C?",
-      options: ["3", "3.33", "1", "0"],
-      answer: "1",
+      question: "What is the purpose of the `\0` character in a C string?",
+      options: ["It signifies the end of the string", "It represents a space", "It creates a new line", "It is an error character"],
+      answer: "It signifies the end of the string",
     },
     {
       id: 4,
-      question: "In an `if-else if-else` chain, when is the `else` block executed?",
-      options: ["Always", "Only when the `if` condition is false", "Only when all preceding `if` and `else if` conditions are false", "Never"],
+      question: "In C, when is the code inside an `else` block executed?",
+      options: ["Only when all preceding `if` and `else if` conditions are false", "Always", "Only when the `if` condition is true", "When there is a compile error"],
       answer: "Only when all preceding `if` and `else if` conditions are false",
     },
     {
       id: 5,
-      question: "In C, array indexing always starts at which number?",
-      options: ["1", "-1", "0", "It depends on the declaration"],
-      answer: "0",
-    },
-    {
-      id: 6,
-      question: "What special character is automatically added to the end of a string literal like \"hello\"?",
-      options: ["Newline character (\\n)", "Null character (\\0)", "End-of-file (EOF)", "Tab character (\\t)"],
-      answer: "Null character (\\0)",
-    },
-    {
-      id: 7,
-      question: "What does a pointer variable store?",
-      options: ["An integer value", "A character", "A memory address", "A floating-point number"],
-      answer: "A memory address",
-    },
-    {
-      id: 8,
-      question: "How do you simulate an 'object' in C, grouping different data types together?",
-      options: ["Using an `enum`", "Using a `class`", "Using a `struct`", "Using an array"],
-      answer: "Using a `struct`",
-    },
-    {
-      id: 9,
-      question: "Which function is used to open a file in C?",
-      options: ["open()", "file_open()", "fopen()", "start_file()"],
-      answer: "fopen()",
-    },
-    {
-      id: 10,
-      question: "What is the purpose of a function-like macro in C?",
-      options: ["To define a true function", "To perform a simple text replacement before compilation", "To create a new data type", "To manage memory automatically"],
-      answer: "To perform a simple text replacement before compilation",
+      question: "How do you open a file for writing in C?",
+      options: ["Using `fopen()` with the mode \"w\"", "Using `open_file()`", "Using `File.write()`", "Using `fopen()` with the mode \"r\""],
+      answer: "Using `fopen()` with the mode \"w\"",
     },
   ],
   cpp: [
     {
       id: 1,
-      question: "What does `std::cout` represent in C++?",
-      options: ["A standard function for counting", "The standard character output stream", "A standard C-style output", "A type of variable"],
-      answer: "The standard character output stream",
+      question: "What is the main advantage of `std::vector` over a C-style array in C++?",
+      options: ["It can automatically grow or shrink in size", "It is always faster", "It can only hold integers", "It has a fixed size"],
+      answer: "It can automatically grow or shrink in size",
     },
     {
       id: 2,
-      question: "What is a major advantage of `std::string` over C-style character arrays?",
-      options: ["It's faster for all operations", "It automatically manages its own memory", "It can only hold ASCII characters", "It is statically sized"],
-      answer: "It automatically manages its own memory",
+      question: "In C++, what is a 'constructor'?",
+      options: ["A special method that is automatically called when an object is created", "A function for destroying objects", "A variable that holds class data", "A tool for debugging code"],
+      answer: "A special method that is automatically called when an object is created",
     },
     {
       id: 3,
-      question: "What is 'function overloading' in C++?",
-      options: ["A function that is too slow", "Defining multiple functions with the same name but different parameters", "A function that has a memory leak", "Defining a function that calls itself"],
-      answer: "Defining multiple functions with the same name but different parameters",
+      question: "What problem do smart pointers like `std::unique_ptr` help solve?",
+      options: ["They help prevent memory leaks by managing memory automatically", "They make the program run faster", "They are pointers that can point to multiple objects at once", "They are used for arithmetic operations"],
+      answer: "They help prevent memory leaks by managing memory automatically",
     },
     {
       id: 4,
-      question: "What is the modern, preferred way to handle a dynamic collection of items in C++?",
-      options: ["A C-style array", "A pointer to a block of memory", "A `std::vector`", "A `struct`"],
-      answer: "A `std::vector`",
+      question: "What does the `private` keyword in a C++ class do?",
+      options: ["It restricts access to members from outside the class", "It makes the members visible to everyone", "It deletes the members", "It makes the class run in a private mode"],
+      answer: "It restricts access to members from outside the class",
     },
     {
       id: 5,
-      question: "What problem do smart pointers like `std::unique_ptr` help solve?",
-      options: ["Slow program execution", "Difficult syntax", "Memory leaks by automating memory deallocation", "Network latency"],
-      answer: "Memory leaks by automating memory deallocation",
-    },
-    {
-      id: 6,
-      question: "In C++ classes, what is the purpose of the `private` keyword?",
-      options: ["To declare variables that can only be used by one person", "To hide implementation details and protect data", "To make methods run faster", "To indicate the class cannot be inherited"],
-      answer: "To hide implementation details and protect data",
-    },
-    {
-      id: 7,
-      question: "Which C++ header is required for file I/O operations like `std::ofstream`?",
-      options: ["<iostream>", "<fstream>", "<string>", "<vector>"],
-      answer: "<fstream>",
-    },
-    {
-      id: 8,
-      question: "What is the primary function of the Standard Template Library (STL)?",
-      options: ["To provide a standard for C++ syntax", "To provide a set of common, efficient data structures and algorithms", "To create graphical user interfaces", "To handle network connections"],
-      answer: "To provide a set of common, efficient data structures and algorithms",
-    },
-    {
-      id: 9,
-      question: "How do you start a new thread of execution in modern C++?",
-      options: ["By using `fork()`", "By creating an instance of `std::thread`", "By calling `pthread_create()`", "By using a special macro"],
-      answer: "By creating an instance of `std::thread`",
-    },
-    {
-      id: 10,
-      question: "What do templates allow you to do in C++?",
-      options: ["Create website templates", "Write generic code that works with any data type", "Design UI layouts", "Automatically format your code"],
-      answer: "Write generic code that works with any data type",
+      question: "What is the purpose of the Standard Template Library (STL) in C++?",
+      options: ["To provide a collection of well-tested, efficient data structures and algorithms", "To create user interfaces", "To handle network connections", "To design 3D graphics"],
+      answer: "To provide a collection of well-tested, efficient data structures and algorithms",
     },
   ],
   python: [
     {
       id: 1,
-      question: "What does it mean that Python is 'dynamically typed'?",
-      options: ["You must declare the type of a variable", "The type of a variable is checked at runtime and can change", "Python code is very dynamic and exciting", "Variables are immutable"],
-      answer: "The type of a variable is checked at runtime and can change",
+      question: "What is a 'list comprehension' in Python used for?",
+      options: ["Creating a new list based on an existing one in a concise way", "Commenting out a list", "Defining a function", "A special type of list that is immutable"],
+      answer: "Creating a new list based on an existing one in a concise way",
     },
     {
       id: 2,
-      question: "What is the output of the code `print(2 ** 3)`?",
-      options: ["6", "5", "8", "9"],
-      answer: "8",
-    },
-    {
-      id: 3,
-      question: "In Python, what is the key difference between a list and a tuple?",
-      options: ["Lists are ordered, tuples are not", "Lists can hold integers, tuples can only hold strings", "Lists are mutable, while tuples are immutable", "Lists use `()` and tuples use `[]`"],
+      question: "What is the key difference between a list and a tuple in Python?",
+      options: ["Lists are mutable, while tuples are immutable", "Lists can only hold numbers, and tuples can only hold strings", "Tuples are faster for all operations", "There is no difference"],
       answer: "Lists are mutable, while tuples are immutable",
     },
     {
+      id: 3,
+      question: "In a Python class, what is the `__init__()` method?",
+      options: ["The constructor method that initializes a new object", "A method for destroying an object", "A private method for internal use only", "A method that returns the class name"],
+      answer: "The constructor method that initializes a new object",
+    },
+    {
       id: 4,
-      question: "How do you get the number of items in a list named `my_list`?",
-      options: ["my_list.size()", "my_list.count", "length(my_list)", "len(my_list)"],
-      answer: "len(my_list)",
+      question: "What does it mean that Python is 'dynamically typed'?",
+      options: ["You don't have to declare the type of a variable; it's determined at runtime", "Variables must have their type declared", "Python code is very dynamic and fast", "All variables are of type 'dynamic'"],
+      answer: "You don't have to declare the type of a variable; it's determined at runtime",
     },
     {
       id: 5,
       question: "What is a dictionary in Python used for?",
-      options: ["Storing a sequence of ordered items", "Storing a collection of key-value pairs", "Defining words for a spellchecker", "Storing only unique items"],
+      options: ["Storing a collection of key-value pairs", "Storing an ordered sequence of items", "Storing only unique items", "A list of definitions for a spellchecker"],
       answer: "Storing a collection of key-value pairs",
-    },
-    {
-      id: 6,
-      question: "In Python classes, what is the name of the special method that acts as a constructor?",
-      options: ["constructor()", "__init__()", "initialize()", "start()"],
-      answer: "__init__()",
-    },
-    {
-      id: 7,
-      question: "What is the purpose of the `with open(...)` statement when working with files?",
-      options: ["It automatically closes the file when the block is exited", "It opens the file in a special secure mode", "It makes the file read-only", "It allows other programs to access the file"],
-      answer: "It automatically closes the file when the block is exited",
-    },
-    {
-      id: 8,
-      question: "What does a list comprehension like `[x*2 for x in range(5)]` create?",
-      options: ["A list of numbers from 0 to 4", "An error", "A list containing [0, 2, 4, 6, 8]", "A list containing [2, 4, 6, 8, 10]"],
-      answer: "A list containing [0, 2, 4, 6, 8]",
-    },
-    {
-      id: 9,
-      question: "If `a = [1,2]` and you then run `b = a`, what happens when you run `b.append(3)`?",
-      options: ["`a` remains `[1,2]` and `b` becomes `[1,2,3]`", "`a` becomes `[1,2,3]` and `b` becomes `[1,2,3]`", "It causes an error", "`a` becomes `[1,2]` and `b` becomes `[3]`"],
-      answer: "`a` becomes `[1,2,3]` and `b` becomes `[1,2,3]`",
-    },
-    {
-      id: 10,
-      question: "What is threading in Python best used for?",
-      options: ["CPU-bound tasks that require heavy calculations", "I/O-bound tasks where the program waits for external resources", "Running code on multiple CPU cores in parallel", "Replacing all `for` loops"],
-      answer: "I/O-bound tasks where the program waits for external resources",
     },
   ],
   ruby: [
     {
       id: 1,
-      question: "In Ruby, what is a key feature of the `puts` method?",
-      options: ["It only prints numbers", "It automatically adds a newline character after its output", "It can only be used once in a program", "It returns the length of the string"],
-      answer: "It automatically adds a newline character after its output",
-    },
-    {
-      id: 2,
-      question: "Which of the following is the convention for local variable names in Ruby?",
-      options: ["camelCase", "PascalCase", "snake_case", "kebab-case"],
-      answer: "snake_case",
-    },
-    {
-      id: 3,
-      question: "What does the `unless` keyword do in Ruby?",
-      options: ["It's a typo for 'if'", "It executes its code block only if the condition is false", "It creates an infinite loop", "It defines a new variable"],
-      answer: "It executes its code block only if the condition is false",
-    },
-    {
-      id: 4,
-      question: "What is the most idiomatic way to loop a specific number of times in Ruby?",
-      options: ["A `for` loop with a counter", "A `while` loop", "The `.times` iterator method", "A recursive function"],
-      answer: "The `.times` iterator method",
-    },
-    {
-      id: 5,
-      question: "What does 'implicit return' mean in a Ruby method?",
-      options: ["Methods cannot return values", "You must use the `return` keyword", "The value of the last evaluated expression is automatically returned", "The method returns `nil` by default"],
-      answer: "The value of the last evaluated expression is automatically returned",
-    },
-    {
-      id: 6,
-      question: "In Ruby, what is a `Hash`?",
-      options: ["A collection of ordered, indexed items", "A collection of unique items", "A collection of key-value pairs", "A special type of string"],
-      answer: "A collection of key-value pairs",
-    },
-    {
-      id: 7,
-      question: "In a Ruby class, what is the name of the method that acts as the constructor?",
-      options: ["__init__", "constructor", "initialize", "new"],
-      answer: "initialize",
-    },
-    {
-      id: 8,
-      question: "What is the purpose of the `Enumerable` module in Ruby?",
-      options: ["To count the number of variables in a program", "To provide powerful methods for searching, sorting, and iterating over collections", "To handle network errors", "To define class inheritance"],
-      answer: "To provide powerful methods for searching, sorting, and iterating over collections",
-    },
-    {
-      id: 9,
-      question: "What is a 'block' in Ruby?",
-      options: ["A type of variable", "A chunk of code that can be passed to a method", "An error in the program", "A way to comment out code"],
+      question: "In Ruby, what is a 'block'?",
+      options: ["A chunk of code that can be passed to a method", "A type of variable", "An error in the program", "A way to comment out code"],
       answer: "A chunk of code that can be passed to a method",
     },
     {
-      id: 10,
-      question: "If `str_a = \"hello\"` and `str_b = str_a`, what happens if you run `str_b.upcase!`?",
-      options: ["Only `str_b` becomes 'HELLO'", "`str_a` and `str_b` both become 'HELLO'", "It causes an error", "`str_a` remains 'hello'"],
-      answer: "`str_a` and `str_b` both become 'HELLO'",
+      id: 2,
+      question: "What does 'implicit return' mean in a Ruby method?",
+      options: ["The value of the last evaluated expression is automatically returned", "You must use the `return` keyword", "Methods cannot return values", "The method returns `nil` by default"],
+      answer: "The value of the last evaluated expression is automatically returned",
+    },
+    {
+      id: 3,
+      question: "What is a `Hash` in Ruby?",
+      options: ["A collection of key-value pairs", "A collection of ordered, indexed items", "A special type of string", "A collection of unique items"],
+      answer: "A collection of key-value pairs",
+    },
+    {
+      id: 4,
+      question: "What is the purpose of the `Enumerable` module in Ruby?",
+      options: ["To provide powerful methods for searching, sorting, and iterating over collections", "To handle network errors", "To count the number of variables in a program", "To define class inheritance"],
+      answer: "To provide powerful methods for searching, sorting, and iterating over collections",
+    },
+    {
+      id: 5,
+      question: "In a Ruby class, what is the name of the method that acts as the constructor?",
+      options: ["initialize", "__init__", "constructor", "new"],
+      answer: "initialize",
     },
   ],
   rust: [
-      {
-        id: 1,
-        question: "In Rust, variables declared with `let` are what by default?",
-        options: ["Mutable", "Global", "Immutable", "Type-inferred"],
-        answer: "Immutable",
-      },
-      {
-        id: 2,
-        question: "What is a key characteristic of an `if` statement in Rust?",
-        options: ["The condition can be an integer", "It is an expression that can return a value", "It does not need curly braces", "It must have an `else` block"],
-        answer: "It is an expression that can return a value",
-      },
-      {
-        id: 3,
-        question: "What is the most common and safe way to loop over a collection in Rust?",
-        options: ["A C-style `for` loop with an index", "A `while` loop", "An infinite `loop` with a break condition", "A `for...in` loop"],
-        answer: "A `for...in` loop",
-      },
-      {
-        id: 4,
-        question: "How is an implicit return value written in a Rust function?",
-        options: ["With the `return` keyword", "It's not possible", "As the last expression in the function without a semicolon", "By assigning to a special `ret` variable"],
-        answer: "As the last expression in the function without a semicolon",
-      },
-      {
-        id: 5,
-        question: "What is the core principle of Rust's ownership system?",
-        options: ["Every value can have multiple owners", "Every value has a single owner, and when the owner goes out of scope, the value is dropped", "Memory is managed by a garbage collector", "You must manually free all memory"],
-        answer: "Every value has a single owner, and when the owner goes out of scope, the value is dropped",
-      },
-      {
-        id: 6,
-        question: "What does it mean to 'borrow' a value in Rust?",
-        options: ["To copy the value", "To create a reference (`&`) to the value without taking ownership", "To permanently move the value", "To convert the value to a pointer"],
-        answer: "To create a reference (`&`) to the value without taking ownership",
-      },
-      {
-        id: 7,
-        question: "In Rust, how do you define methods for a `struct`?",
-        options: ["Inside the struct definition", "In a separate `class` block", "In an `impl` (implementation) block", "As global functions"],
-        answer: "In an `impl` (implementation) block",
-      },
-      {
-        id: 8,
-        question: "What is the purpose of the `Result<T, E>` enum in Rust?",
-        options: ["To store the result of a mathematical calculation", "To handle operations that might fail, returning either `Ok(T)` or `Err(E)`", "To compare two values", "To create a list of results"],
-        answer: "To handle operations that might fail, returning either `Ok(T)` or `Err(E)`",
-      },
-      {
-        id: 9,
-        question: "What is a key feature of iterators in Rust?",
-        options: ["They are 'eager' and compute all values at once", "They are 'lazy' and don't do any work until consumed", "They can only be used on arrays", "They are unsafe and rarely used"],
-        answer: "They are 'lazy' and don't do any work until consumed",
-      },
-      {
-        id: 10,
-        question: "What is the primary benefit of Rust's ownership and borrowing rules?",
-        options: ["They make code faster to write", "They guarantee memory safety and prevent data races at compile time", "They simplify web development", "They allow for dynamic typing"],
-        answer: "They guarantee memory safety and prevent data races at compile time",
-      },
-  ]
+    {
+      id: 1,
+      question: "What is the core principle of Rust's ownership system?",
+      options: ["Every value has a single owner, and when the owner goes out of scope, the value is dropped", "Every value can have multiple owners", "Memory is managed by a garbage collector", "You must manually free all memory"],
+      answer: "Every value has a single owner, and when the owner goes out of scope, the value is dropped",
+    },
+    {
+      id: 2,
+      question: "In Rust, what does it mean to 'borrow' a value?",
+      options: ["To create a reference (`&`) to the value without taking ownership", "To copy the value", "To permanently move the value", "To convert the value to a pointer"],
+      answer: "To create a reference (`&`) to the value without taking ownership",
+    },
+    {
+      id: 3,
+      question: "What is the purpose of the `Result<T, E>` enum in Rust?",
+      options: ["To handle operations that might fail, returning either `Ok(T)` or `Err(E)`", "To store the result of a mathematical calculation", "To compare two values", "To create a list of results"],
+      answer: "To handle operations that might fail, returning either `Ok(T)` or `Err(E)`",
+    },
+    {
+      id: 4,
+      question: "In Rust, how do you define methods for a `struct`?",
+      options: ["In an `impl` (implementation) block", "Inside the struct definition", "In a separate `class` block", "As global functions"],
+      answer: "In an `impl` (implementation) block",
+    },
+    {
+      id: 5,
+      question: "What are 'iterators' in Rust known for being?",
+      options: ["'Lazy', meaning they don't do any work until consumed", "'Eager', meaning they compute all values at once", "Only usable on arrays", "Unsafe and rarely used"],
+      answer: "'Lazy', meaning they don't do any work until consumed",
+    },
+  ],
 };
 
 type LanguageKey = keyof typeof quizData;
+type QuizQuestion = {
+  id: number;
+  question: string;
+  options: string[];
+  answer: string;
+};
+
+// Fisher-Yates shuffle algorithm
+const shuffleArray = <T>(array: T[]): T[] => {
+  const shuffled = [...array];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled;
+};
 
 export default function QuizPage() {
   const [selectedLanguage, setSelectedLanguage] = useState<LanguageKey>("c");
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
+  const [currentQuiz, setCurrentQuiz] = useState<QuizQuestion[]>([]);
 
-  const currentQuiz = quizData[selectedLanguage];
-  const totalQuestions = currentQuiz.length;
+  useEffect(() => {
+    // This effect runs whenever the selectedLanguage changes
+    const originalQuestions = quizData[selectedLanguage];
+    
+    // Shuffle the questions
+    const shuffledQuestions = shuffleArray(originalQuestions);
+
+    // Shuffle the options for each question
+    const questionsWithShuffledOptions = shuffledQuestions.map(q => ({
+      ...q,
+      options: shuffleArray(q.options)
+    }));
+    
+    setCurrentQuiz(questionsWithShuffledOptions);
+    setCurrentQuestionIndex(0);
+    setSelectedAnswer(null);
+  }, [selectedLanguage]);
+
 
   const handleLanguageChange = (lang: LanguageKey) => {
     setSelectedLanguage(lang);
-    setCurrentQuestionIndex(0);
-    setSelectedAnswer(null);
   }
 
   const handleSelectAnswer = (option: string) => {
@@ -354,7 +234,7 @@ export default function QuizPage() {
   };
 
   const handleNextQuestion = () => {
-    if (currentQuestionIndex < totalQuestions - 1) {
+    if (currentQuestionIndex < currentQuiz.length - 1) {
       setCurrentQuestionIndex(currentQuestionIndex + 1);
       setSelectedAnswer(null);
     }
@@ -367,7 +247,12 @@ export default function QuizPage() {
     }
   };
   
+  if (currentQuiz.length === 0) {
+    return <div>Loading quiz...</div>;
+  }
+  
   const currentQuestion = currentQuiz[currentQuestionIndex];
+  const totalQuestions = currentQuiz.length;
 
   const getOptionClass = (option: string) => {
     if (selectedAnswer === null) {
