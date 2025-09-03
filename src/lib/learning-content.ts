@@ -593,7 +593,7 @@ int main() {
             content: 'The C <code>preprocessor</code> is a program that runs before the actual compiler. It scans your code for special directives that start with a \'#\' symbol. One of its most common features is the <code>macro</code>, created with <code>#define</code>.'
         },{
             subheading: 'Macros',
-            content: 'A macro is essentially a find-and-replace rule. You can define a name to represent a constant value. For example, \'#define PI 3.14159\'. Every time the preprocessor sees \'PI\' in your code, it will replace it with \'3.14159\' before the compiler even sees it.'
+            content: 'A macro is essentially a find-and-replace rule. You can define a name to represent a constant value. For example, `#define PI 3.14159`. Every time the preprocessor sees `PI` in your code, it will replace it with `3.14159` before the compiler even sees it.'
         },{
             subheading: 'Function-like Macros',
             content: 'You can also create function-like macros that take arguments. This can be a way to create very short, fast operations. However, they must be used with care, because it\'s a simple text replacement. If you\'re not careful with parentheses, you can get unexpected results from the order of operations.'

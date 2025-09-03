@@ -93,8 +93,8 @@ export default function TopicPage() {
             </CardHeader>
             <CardContent className="prose prose-base dark:prose-invert max-w-none text-foreground/90 prose-h3:text-foreground/90 prose-h3:font-semibold prose-code:bg-muted prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded-md prose-code:font-mono prose-code:text-primary prose-code:font-medium">
                 {content.explanation.map((section, index) => (
-                    <div key={index}>
-                        <h3>{section.subheading}</h3>
+                    <div key={index} className="mb-6">
+                        <h3 className="text-xl font-bold text-primary mb-2">{section.subheading}</h3>
                         <p dangerouslySetInnerHTML={{ __html: section.content }} />
                     </div>
                 ))}
