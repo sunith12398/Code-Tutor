@@ -55,7 +55,7 @@ export function AskTutorForm({
           />
            <Button 
             size="icon" 
-            className="absolute bottom-2 right-2 h-8 w-8" 
+            className="absolute bottom-2 right-2 h-8 w-8 bg-black text-white hover:bg-black/80" 
             onClick={handleAskAi} 
             disabled={isLoadingAi || !aiQuestion.trim()}
           >
@@ -63,14 +63,14 @@ export function AskTutorForm({
           </Button>
         </div>
         
-        <div className="flex-1 flex flex-col border rounded-lg" style={{minHeight: 0}}>
+        <div className="flex-1 flex flex-col rounded-lg" style={{minHeight: 0}}>
           <div className="p-2 border-b flex justify-between items-center">
             <h3 className="text-sm font-semibold">Response</h3>
             {aiGeneratedCode && (
               <TooltipProvider>
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <Button variant="ghost" size="sm" onClick={handleLoadCode} className="h-7 px-2">
+                    <Button variant="secondary" size="sm" onClick={handleLoadCode} className="h-7 px-2 bg-black text-white hover:bg-black/80">
                       <CodeXml className="mr-2 h-4 w-4"/> Load Code
                     </Button>
                   </TooltipTrigger>
