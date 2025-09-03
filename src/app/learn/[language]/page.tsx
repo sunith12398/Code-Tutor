@@ -16,6 +16,7 @@ import {
   TabsTrigger,
 } from '@/components/ui/tabs';
 import { languageData, topicsData, type LanguageKey, type Topic } from '@/lib/learning-content';
+import { ArrowLeft } from 'lucide-react';
 
 export default function LanguagePage({
   params,
@@ -36,6 +37,10 @@ export default function LanguagePage({
       <main className="flex-1 container mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
         <div className="max-w-5xl mx-auto">
           <div className="mb-8">
+            <Link href="/learn" className="text-sm text-primary hover:underline flex items-center gap-2 mb-4">
+               <ArrowLeft className="w-4 h-4" />
+               Back to Languages
+            </Link>
             <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-2">
               Learn {lang.name} Programming
             </h1>
