@@ -40,20 +40,19 @@ export default function Home() {
   useEffect(() => {
     setQuote(motivationalQuotes[Math.floor(Math.random() * motivationalQuotes.length)]);
     
-    const lastSelected = localStorage.getItem('selectedLanguage');
-    if (lastSelected && languages.includes(lastSelected)) {
-      setLearningLanguage(lastSelected);
-    } else if (languages.length > 0) {
-      // Set a default if nothing is selected or stored value is invalid
-      const defaultLang = languages[0];
-      setLearningLanguage(defaultLang);
-      localStorage.setItem('selectedLanguage', defaultLang);
+    let lastSelected = localStorage.getItem('selectedLanguage');
+    if (!lastSelected || !languages.includes(lastSelected)) {
+        if (languages.length > 0) {
+            lastSelected = languages[0];
+            localStorage.setItem('selectedLanguage', lastSelected);
+        }
     }
+    setLearningLanguage(lastSelected);
 
     const handleStorageChange = () => {
-        const lastSelected = localStorage.getItem('selectedLanguage');
-        if (lastSelected && languages.includes(lastSelected)) {
-            setLearningLanguage(lastSelected);
+        const storedLang = localStorage.getItem('selectedLanguage');
+        if (storedLang && languages.includes(storedLang)) {
+            setLearningLanguage(storedLang);
         }
     };
     window.addEventListener('storage', handleStorageChange);
