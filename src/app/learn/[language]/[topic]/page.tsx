@@ -11,6 +11,7 @@ import { Button } from '@/components/ui/button';
 import { ArrowLeft, ArrowRight, Code, Terminal } from 'lucide-react';
 import { languageData, topicsData, learningContent } from '@/lib/learning-content';
 import type { LanguageKey } from '@/lib/learning-content';
+import { Card, CardContent } from '@/components/ui/card';
 
 type TopicKey = keyof typeof learningContent[LanguageKey];
 
@@ -85,71 +86,75 @@ export default function TopicPage() {
             </h1>
           </div>
 
-          <div className="prose prose-base dark:prose-invert max-w-none text-foreground/90 prose-h3:text-foreground/90 prose-h3:font-semibold prose-code:bg-muted prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded-md prose-code:font-mono prose-code:text-primary prose-code:font-medium mb-12">
-              {content.explanation.map((section, index) => (
-                  <div key={index} className="mb-8">
-                      <h3 className="text-xl font-bold text-primary mb-2">{section.subheading}</h3>
-                      {section.content.map((item, itemIndex) => (
-                        item.type === 'paragraph' ? (
-                          <div key={itemIndex} dangerouslySetInnerHTML={{ __html: item.value }} className="mb-4" />
-                        ) : (
-                          <div key={itemIndex} className="mb-4 rounded-lg overflow-hidden">
-                            <SyntaxHighlighter 
-                              language={langSlug} 
-                              style={vscDarkPlus}
-                              customStyle={{
-                                  margin: 0,
-                                  padding: '1rem',
-                                  fontSize: '0.875rem',
-                                  borderRadius: '0.5rem'
-                              }}
-                              codeTagProps={{
-                                  style: {
-                                      fontFamily: 'var(--font-mono)'
-                                  }
-                              }}
-                            >
-                              {item.value}
-                            </SyntaxHighlighter>
-                          </div>
-                        )
-                      ))}
-                  </div>
-              ))}
-          </div>
+          <Card className="shadow-lg">
+            <CardContent className="pt-8">
+              <div className="prose prose-base dark:prose-invert max-w-none text-foreground/90 prose-h3:text-foreground/90 prose-h3:font-semibold prose-code:bg-muted prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded-md prose-code:font-mono prose-code:text-primary prose-code:font-medium mb-12">
+                  {content.explanation.map((section, index) => (
+                      <div key={index} className="mb-8">
+                          <h3 className="text-xl font-bold text-primary mb-2">{section.subheading}</h3>
+                          {section.content.map((item, itemIndex) => (
+                            item.type === 'paragraph' ? (
+                              <div key={itemIndex} dangerouslySetInnerHTML={{ __html: item.value }} className="mb-4" />
+                            ) : (
+                              <div key={itemIndex} className="mb-4 rounded-lg overflow-hidden">
+                                <SyntaxHighlighter 
+                                  language={langSlug} 
+                                  style={vscDarkPlus}
+                                  customStyle={{
+                                      margin: 0,
+                                      padding: '1rem',
+                                      fontSize: '0.875rem',
+                                      borderRadius: '0.5rem'
+                                  }}
+                                  codeTagProps={{
+                                      style: {
+                                          fontFamily: 'var(--font-mono)'
+                                      }
+                                  }}
+                                >
+                                  {item.value}
+                                </SyntaxHighlighter>
+                              </div>
+                            )
+                          ))}
+                      </div>
+                  ))}
+              </div>
 
-           <div className="mb-12">
-                <div className="flex flex-row items-center justify-between bg-[#2d2d2d] text-white px-4 py-2 rounded-t-lg">
-                    <div className="flex items-center gap-2">
-                        <Terminal className="w-5 h-5" />
-                        <h3 className="text-base font-semibold">Example Code</h3>
+              <div className="mb-12">
+                    <div className="flex flex-row items-center justify-between bg-[#2d2d2d] text-white px-4 py-2 rounded-t-lg">
+                        <div className="flex items-center gap-2">
+                            <Terminal className="w-5 h-5" />
+                            <h3 className="text-base font-semibold">Example Code</h3>
+                        </div>
+                        <Link href={tryInEditorLink}>
+                            <Button variant="secondary" size="sm" className="bg-primary/10 text-primary-foreground hover:bg-primary/20 h-8">
+                                <Code className="mr-2 h-4 w-4" />
+                                Try in Editor
+                            </Button>
+                        </Link>
                     </div>
-                    <Link href={tryInEditorLink}>
-                        <Button variant="secondary" size="sm" className="bg-primary/10 text-primary-foreground hover:bg-primary/20 h-8">
-                            <Code className="mr-2 h-4 w-4" />
-                            Try in Editor
-                        </Button>
-                    </Link>
+                    <SyntaxHighlighter 
+                        language={langSlug} 
+                        style={vscDarkPlus}
+                        customStyle={{
+                            margin: 0,
+                            borderBottomLeftRadius: '0.5rem',
+                            borderBottomRightRadius: '0.5rem',
+                            padding: '1rem',
+                            fontSize: '0.875rem',
+                        }}
+                        codeTagProps={{
+                            style: {
+                                fontFamily: 'var(--font-mono)'
+                            }
+                        }}
+                    >
+                        {content.example}
+                    </SyntaxHighlighter>
                 </div>
-                 <SyntaxHighlighter 
-                    language={langSlug} 
-                    style={vscDarkPlus}
-                    customStyle={{
-                        margin: 0,
-                        borderBottomLeftRadius: '0.5rem',
-                        borderBottomRightRadius: '0.5rem',
-                        padding: '1rem',
-                        fontSize: '0.875rem',
-                    }}
-                    codeTagProps={{
-                        style: {
-                            fontFamily: 'var(--font-mono)'
-                        }
-                    }}
-                 >
-                    {content.example}
-                 </SyntaxHighlighter>
-            </div>
+              </CardContent>
+          </Card>
 
           <div className="flex justify-between items-center mt-16">
             {prev ? (
