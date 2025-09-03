@@ -87,7 +87,7 @@ export default function TopicPage() {
               {content.explanation.map((section, index) => (
                   <div key={index} className="mb-6">
                       <h3 className="text-xl font-bold text-primary mb-2">{section.subheading}</h3>
-                      <p dangerouslySetInnerHTML={{ __html: section.content }} />
+                      <div dangerouslySetInnerHTML={{ __html: section.content }} />
                   </div>
               ))}
           </div>
