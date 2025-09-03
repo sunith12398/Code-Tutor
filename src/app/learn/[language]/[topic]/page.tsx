@@ -1,13 +1,16 @@
 
+"use client";
+
+import { useEffect } from 'react';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { notFound, useParams } from 'next/navigation';
 import { Header } from '@/components/layout/header';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ArrowLeft, ArrowRight, Code, Terminal } from 'lucide-react';
 import { languageData, topicsData, learningContent } from '@/lib/learning-content';
+import type { LanguageKey } from '@/lib/learning-content';
 
-type LanguageKey = keyof typeof languageData;
 type TopicKey = keyof typeof learningContent[LanguageKey];
 
 function getTopicNeighbors(language: LanguageKey, currentTopic: TopicKey) {
@@ -33,9 +36,27 @@ function getTopicNeighbors(language: LanguageKey, currentTopic: TopicKey) {
   };
 }
 
+export default function TopicPage() {
+  const params = useParams();
+  const langSlug = params.language as string;
+  const topicSlug = params.topic as string;
 
-export default function TopicPage({ params }: { params: { language: string, topic: string } }) {
-  const { language: langSlug, topic: topicSlug } = params;
+  useEffect(() => {
+    if (!langSlug || !topicSlug) return;
+
+    const storedProgress = localStorage.getItem("learningProgress");
+    const progress = storedProgress ? JSON.parse(storedProgress) : {};
+    
+    if (!progress[langSlug]) {
+      progress[langSlug] = [];
+    }
+
+    if (!progress[langSlug].includes(topicSlug)) {
+      progress[langSlug].push(topicSlug);
+      localStorage.setItem("learningProgress", JSON.stringify(progress));
+    }
+  }, [langSlug, topicSlug]);
+
 
   if (!languageData[langSlug as LanguageKey] || !learningContent[langSlug as LanguageKey]?.[topicSlug as TopicKey]) {
     notFound();
