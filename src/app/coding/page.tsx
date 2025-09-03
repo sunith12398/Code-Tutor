@@ -11,7 +11,8 @@ import { MonacoEditor, MonacoEditorRef } from "@/components/monaco-editor";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
-
+import { askTheTutor } from "@/ai/flows/ask-the-tutor";
+import { AskTutorForm } from "@/components/ask-tutor-form";
 
 const languages = [
   { value: "cpp", label: "C++" },
@@ -83,6 +84,10 @@ export default function CodingPage() {
   const [isExecuting, setIsExecuting] = useState(false);
   const [viewMode, setViewMode] = useState<'editor' | 'output'>('editor');
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [aiQuestion, setAiQuestion] = useState("");
+  const [aiResponse, setAiResponse] = useState("");
+  const [aiGeneratedCode, setAiGeneratedCode] = useState<string | null>(null);
+  const [isLoadingAi, setIsLoadingAi] = useState(false);
   const { toast } = useToast();
   const editorRef = useRef<MonacoEditorRef>(null);
   const fullscreenContainerRef = useRef<HTMLDivElement>(null);
@@ -133,6 +138,42 @@ export default function CodingPage() {
     }
   }
 
+  const handleAskAi = async () => {
+    if (!aiQuestion.trim()) return;
+    setIsLoadingAi(true);
+    setAiResponse("");
+    setAiGeneratedCode(null);
+    try {
+        const response = await askTheTutor({ question: aiQuestion, language: selectedLanguage });
+        setAiResponse(response.answer);
+
+        const codeBlockRegex = /```[\s\S]*?```/g;
+        const matches = response.answer.match(codeBlockRegex);
+        if (matches) {
+            const firstCodeBlock = matches[0];
+            const codeInside = firstCodeBlock.replace(/```[a-z]*\n/,'').replace(/\n```/,'');
+            setAiGeneratedCode(codeInside);
+        }
+    } catch (error) {
+        console.error("AI Error:", error);
+        toast({
+            title: "AI Error",
+            description: "Could not get a response from the AI tutor. Please try again.",
+            variant: "destructive",
+        });
+    } finally {
+        setIsLoadingAi(false);
+    }
+  };
+
+  const handleLoadCode = () => {
+    if(aiGeneratedCode) {
+        setCode(aiGeneratedCode);
+        toast({ title: "Code loaded into editor." });
+    }
+  }
+
+
   useEffect(() => {
     const onFullscreenChange = () => {
       setIsFullscreen(!!document.fullscreenElement);
@@ -147,7 +188,7 @@ export default function CodingPage() {
         <Header />
         <div className="flex-1 grid grid-cols-1 md:grid-cols-12 gap-4 p-4 overflow-hidden">
           {/* Coding Environment */}
-          <div className="flex flex-col h-full md:col-span-12" ref={fullscreenContainerRef}>
+          <div className="flex flex-col h-full md:col-span-8" ref={fullscreenContainerRef}>
             <Card className="flex-1 flex flex-col bg-[#1e1e1e] rounded-lg">
               <div className="flex-1 relative flex flex-col" style={{minHeight: 0}}>
                 <div className="bg-[#1e1e1e] p-2 flex justify-between items-center text-white rounded-t-lg">
@@ -243,6 +284,19 @@ export default function CodingPage() {
                 </div>
               </div>
             </Card>
+          </div>
+          
+          {/* AI Tutor */}
+          <div className="flex flex-col h-full md:col-span-4">
+              <AskTutorForm 
+                aiQuestion={aiQuestion}
+                setAiQuestion={setAiQuestion}
+                aiResponse={aiResponse}
+                isLoadingAi={isLoadingAi}
+                handleAskAi={handleAskAi}
+                aiGeneratedCode={aiGeneratedCode}
+                handleLoadCode={handleLoadCode}
+              />
           </div>
         </div>
       </div>
