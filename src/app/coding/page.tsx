@@ -187,8 +187,21 @@ export default function CodingPage() {
       <div className="flex flex-col h-screen bg-background">
         <Header />
         <div className="flex-1 grid grid-cols-1 md:grid-cols-12 gap-4 p-4 overflow-hidden">
+          {/* AI Tutor */}
+          <div className="flex flex-col h-full md:col-span-3">
+              <AskTutorForm 
+                aiQuestion={aiQuestion}
+                setAiQuestion={setAiQuestion}
+                aiResponse={aiResponse}
+                isLoadingAi={isLoadingAi}
+                handleAskAi={handleAskAi}
+                aiGeneratedCode={aiGeneratedCode}
+                handleLoadCode={handleLoadCode}
+              />
+          </div>
+          
           {/* Coding Environment */}
-          <div className="flex flex-col h-full md:col-span-8" ref={fullscreenContainerRef}>
+          <div className="flex flex-col h-full md:col-span-9" ref={fullscreenContainerRef}>
             <Card className="flex-1 flex flex-col bg-[#1e1e1e] rounded-lg">
               <div className="flex-1 relative flex flex-col" style={{minHeight: 0}}>
                 <div className="bg-[#1e1e1e] p-2 flex justify-between items-center text-white rounded-t-lg">
@@ -285,21 +298,10 @@ export default function CodingPage() {
               </div>
             </Card>
           </div>
-          
-          {/* AI Tutor */}
-          <div className="flex flex-col h-full md:col-span-4">
-              <AskTutorForm 
-                aiQuestion={aiQuestion}
-                setAiQuestion={setAiQuestion}
-                aiResponse={aiResponse}
-                isLoadingAi={isLoadingAi}
-                handleAskAi={handleAskAi}
-                aiGeneratedCode={aiGeneratedCode}
-                handleLoadCode={handleLoadCode}
-              />
-          </div>
         </div>
       </div>
     </TooltipProvider>
   );
 }
+
+  
