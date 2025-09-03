@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { Header } from '@/components/layout/header';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Code } from 'lucide-react';
 import { languageData, topicsData, learningContent } from '@/lib/learning-content';
 
 type LanguageKey = keyof typeof languageData;
@@ -44,6 +44,9 @@ export default function TopicPage({ params }: { params: { language: string, topi
   const language = languageData[langSlug as LanguageKey];
   const content = learningContent[langSlug as LanguageKey][topicSlug as TopicKey];
   const { prev, next } = getTopicNeighbors(langSlug as LanguageKey, topicSlug as TopicKey);
+  
+  const encodedCode = encodeURIComponent(content.example);
+  const tryInEditorLink = `/coding?lang=${langSlug}&code=${encodedCode}`;
 
   return (
     <div className="flex flex-col min-h-screen bg-background">
@@ -75,8 +78,14 @@ export default function TopicPage({ params }: { params: { language: string, topi
           </Card>
 
           <Card className="mb-8">
-            <CardHeader>
+            <CardHeader className="flex flex-row items-center justify-between">
               <CardTitle>Example</CardTitle>
+              <Link href={tryInEditorLink}>
+                <Button variant="secondary">
+                    <Code className="mr-2 h-4 w-4" />
+                    Try in Editor
+                </Button>
+              </Link>
             </CardHeader>
             <CardContent>
               <div className="bg-[#1e1e1e] rounded-lg p-4 font-mono text-sm text-white overflow-x-auto">

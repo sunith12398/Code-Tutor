@@ -2,6 +2,7 @@
 "use client";
 
 import { useState, useRef, useEffect, useCallback } from "react";
+import { useSearchParams } from 'next/navigation';
 import { Header } from "@/components/layout/header";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -77,9 +78,13 @@ const defaultOutput = {
 
 type LanguageKey = keyof typeof defaultCode;
 
-export default function CodingPage() {
-  const [selectedLanguage, setSelectedLanguage] = useState<LanguageKey>("cpp");
-  const [code, setCode] = useState(defaultCode.cpp);
+function CodingPageContent() {
+  const searchParams = useSearchParams();
+  const initialLanguage = searchParams.get('lang') as LanguageKey | null;
+  const initialCode = searchParams.get('code');
+
+  const [selectedLanguage, setSelectedLanguage] = useState<LanguageKey>(initialLanguage || "cpp");
+  const [code, setCode] = useState(initialCode ? decodeURIComponent(initialCode) : defaultCode[initialLanguage || "cpp"]);
   const [output, setOutput] = useState("");
   const [isExecuting, setIsExecuting] = useState(false);
   const [viewMode, setViewMode] = useState<'editor' | 'output'>('editor');
@@ -96,6 +101,15 @@ export default function CodingPage() {
   const fullscreenContainerRef = useRef<HTMLDivElement>(null);
   const mainContainerRef = useRef<HTMLDivElement>(null);
 
+  useEffect(() => {
+    const langFromURL = searchParams.get('lang') as LanguageKey;
+    const codeFromURL = searchParams.get('code');
+    if (langFromURL && languages.some(l => l.value === langFromURL)) {
+      setSelectedLanguage(langFromURL);
+      setCode(codeFromURL ? decodeURIComponent(codeFromURL) : defaultCode[langFromURL]);
+    }
+  }, [searchParams]);
+
   const handleLanguageChange = (lang: LanguageKey) => {
     setSelectedLanguage(lang);
     setCode(defaultCode[lang]);
@@ -111,12 +125,20 @@ export default function CodingPage() {
     setTimeout(() => {
         const trimmedCode = code.trim();
         const trimmedDefaultCode = defaultCode[selectedLanguage].trim();
-
-        if (trimmedCode === trimmedDefaultCode) {
-            setOutput(defaultOutput[selectedLanguage]);
-        } else {
-            setOutput(`Code execution is simulated for default examples only.\nRunning custom code is not supported in this environment.`);
+        
+        let isDefault = false;
+        for (const key in defaultCode) {
+            if (defaultCode[key as LanguageKey].trim() === trimmedCode) {
+                isDefault = true;
+                setOutput(defaultOutput[key as LanguageKey]);
+                break;
+            }
         }
+        
+        if (!isDefault) {
+             setOutput(`Code execution is simulated for default examples only.\nRunning custom code is not supported in this environment.`);
+        }
+
         setIsExecuting(false);
     }, 500);
   };
@@ -267,7 +289,7 @@ export default function CodingPage() {
                       </div>
 
                       <div className="flex items-center gap-2">
-                          <Select onValueChange={(value) => handleLanguageChange(value as LanguageKey)} defaultValue={selectedLanguage}>
+                          <Select onValueChange={(value) => handleLanguageChange(value as LanguageKey)} value={selectedLanguage}>
                             <SelectTrigger className="w-32 h-8 bg-[#2d2d2d] border-[#2d2d2d] text-white focus:ring-white/50 text-xs">
                                 <SelectValue placeholder="Language" />
                             </SelectTrigger>
@@ -352,4 +374,15 @@ export default function CodingPage() {
       </div>
     </TooltipProvider>
   );
+}
+
+// Wrap the component in Suspense to handle client-side rendering with searchParams
+import { Suspense } from 'react';
+
+export default function CodingPage() {
+    return (
+        <Suspense fallback={<div>Loading...</div>}>
+            <CodingPageContent />
+        </Suspense>
+    );
 }
