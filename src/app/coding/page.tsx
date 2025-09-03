@@ -4,13 +4,11 @@
 import { useState, useRef, useEffect } from "react";
 import { Header } from "@/components/layout/header";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Textarea } from "@/components/ui/textarea";
 import { Maximize, Send, Code, Play, Bot, CodeXml, Loader2, Minimize, XCircle, Copy } from "lucide-react";
 import { MonacoEditor, MonacoEditorRef } from "@/components/monaco-editor";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
-import { askTheTutor } from "@/ai/flows/ask-the-tutor";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 
@@ -83,10 +81,6 @@ export default function CodingPage() {
   const [code, setCode] = useState(defaultCode.cpp);
   const [output, setOutput] = useState("");
   const [isExecuting, setIsExecuting] = useState(false);
-  const [aiResponse, setAiResponse] = useState("");
-  const [aiQuestion, setAiQuestion] = useState("");
-  const [isLoadingAi, setIsLoadingAi] = useState(false);
-  const [aiGeneratedCode, setAiGeneratedCode] = useState("");
   const [viewMode, setViewMode] = useState<'editor' | 'output'>('editor');
   const [isFullscreen, setIsFullscreen] = useState(false);
   const { toast } = useToast();
@@ -118,44 +112,6 @@ export default function CodingPage() {
         setIsExecuting(false);
     }, 500);
   };
-
-
-  const handleAskAi = async () => {
-    if (!aiQuestion.trim()) return;
-    setIsLoadingAi(true);
-    setAiResponse("");
-    setAiGeneratedCode("");
-
-    try {
-        const selectedLangLabel = languages.find(l => l.value === selectedLanguage)?.label || 'the selected language';
-        const result = await askTheTutor({ question: aiQuestion, language: selectedLangLabel });
-        setAiResponse(result.answer);
-
-        const codeBlockRegex = /```[\w]*\n([\s\S]*?)\n```/g;
-        const matches = [...result.answer.matchAll(codeBlockRegex)];
-        if (matches.length > 0) {
-            const extractedCode = matches.map(match => match[1]).join('\n');
-            setAiGeneratedCode(extractedCode);
-        }
-
-    } catch (error) {
-        console.error(error);
-        toast({
-            variant: "destructive",
-            title: "AI Error",
-            description: "There was an error getting a response from the AI.",
-        });
-    } finally {
-        setIsLoadingAi(false);
-    }
-  }
-
-  const handleLoadFromAI = () => {
-      if (aiGeneratedCode) {
-          setCode(aiGeneratedCode);
-          toast({ title: "Code loaded from AI response." });
-      }
-  }
   
   const handleToggleFullscreen = () => {
     const elem = fullscreenContainerRef.current;
@@ -190,62 +146,8 @@ export default function CodingPage() {
       <div className="flex flex-col h-screen bg-background">
         <Header />
         <div className="flex-1 grid grid-cols-1 md:grid-cols-12 gap-4 p-4 overflow-hidden">
-          {/* Left Column: AI Tutor */}
-          <div className="flex flex-col h-full md:col-span-3">
-            <Card className="flex-1 flex flex-col h-full overflow-hidden">
-              <CardContent className="flex-1 flex flex-col justify-between gap-4 overflow-auto p-4">
-                  <div className="flex-1 space-y-4 pr-2 overflow-y-auto">
-                      {isLoadingAi && !aiResponse && (
-                         <div className="p-3 bg-muted rounded-lg text-sm">
-                           <div className="flex items-center gap-2 mb-2 font-semibold">
-                               <Bot className="h-5 w-5" /> AI is thinking...
-                            </div>
-                            <div className="space-y-2">
-                                <div className="h-3 bg-muted-foreground/20 rounded w-5/6 animate-pulse"></div>
-                                <div className="h-3 bg-muted-foreground/20 rounded w-full animate-pulse"></div>
-                                <div className="h-3 bg-muted-foreground/20 rounded w-3/4 animate-pulse"></div>
-                            </div>
-                         </div>
-                      )}
-                      {aiResponse && (
-                          <div className="p-3 bg-muted rounded-lg text-sm">
-                            <div className="flex items-center gap-2 mb-2 font-semibold">
-                               <Bot className="h-5 w-5" /> AI Response
-                            </div>
-                            <p className="whitespace-pre-wrap">{aiResponse}</p>
-                            {aiGeneratedCode && (
-                                <Button variant="outline" size="sm" className="mt-2" onClick={handleLoadFromAI}>
-                                    <CodeXml className="mr-2 h-4 w-4" />
-                                    Load Code
-                                </Button>
-                            )}
-                          </div>
-                      )}
-                  </div>
-                  <div className="relative mt-auto">
-                  <Textarea
-                      placeholder="Ask the AI a question..."
-                      className="pr-12 h-12"
-                      value={aiQuestion}
-                      onChange={(e) => setAiQuestion(e.target.value)}
-                      onKeyDown={(e) => {
-                          if (e.key === 'Enter' && !e.shiftKey) {
-                              e.preventDefault();
-                              handleAskAi();
-                          }
-                      }}
-                      disabled={isLoadingAi}
-                  />
-                  <Button variant="ghost" size="icon" className="absolute right-2 top-1/2 -translate-y-1/2" onClick={handleAskAi} disabled={isLoadingAi}>
-                      {isLoadingAi ? <Loader2 className="h-5 w-5 animate-spin" /> : <Send className="h-5 w-5" />}
-                  </Button>
-                  </div>
-              </CardContent>
-            </Card>
-          </div>
-
-          {/* Right Column: Coding Environment */}
-          <div className="flex flex-col h-full md:col-span-9" ref={fullscreenContainerRef}>
+          {/* Coding Environment */}
+          <div className="flex flex-col h-full md:col-span-12" ref={fullscreenContainerRef}>
             <Card className="flex-1 flex flex-col bg-[#1e1e1e] rounded-lg">
               <div className="flex-1 relative flex flex-col" style={{minHeight: 0}}>
                 <div className="bg-[#1e1e1e] p-2 flex justify-between items-center text-white rounded-t-lg">
