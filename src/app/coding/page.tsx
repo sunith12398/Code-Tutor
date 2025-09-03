@@ -1,12 +1,12 @@
 
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useCallback } from "react";
 import { Header } from "@/components/layout/header";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Maximize, Send, Code, Play, Bot, CodeXml, Loader2, Minimize, XCircle, Copy } from "lucide-react";
+import { Maximize, Send, Code, Play, Bot, CodeXml, Loader2, Minimize, XCircle, Copy, GripVertical } from "lucide-react";
 import { MonacoEditor, MonacoEditorRef } from "@/components/monaco-editor";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { useToast } from "@/hooks/use-toast";
@@ -88,10 +88,13 @@ export default function CodingPage() {
   const [aiResponse, setAiResponse] = useState("");
   const [aiGeneratedCode, setAiGeneratedCode] = useState<string | null>(null);
   const [isLoadingAi, setIsLoadingAi] = useState(false);
+  const [aiPanelWidth, setAiPanelWidth] = useState(25); // Initial width in percentage
+  const isResizing = useRef(false);
+  
   const { toast } = useToast();
   const editorRef = useRef<MonacoEditorRef>(null);
   const fullscreenContainerRef = useRef<HTMLDivElement>(null);
-
+  const mainContainerRef = useRef<HTMLDivElement>(null);
 
   const handleLanguageChange = (lang: LanguageKey) => {
     setSelectedLanguage(lang);
@@ -185,13 +188,44 @@ export default function CodingPage() {
     return () => document.removeEventListener('fullscreenchange', onFullscreenChange);
   }, []);
 
+  const startResizing = useCallback((e: React.MouseEvent) => {
+    isResizing.current = true;
+    e.preventDefault();
+  }, []);
+
+  const stopResizing = useCallback(() => {
+    isResizing.current = false;
+  }, []);
+
+  const resize = useCallback((e: MouseEvent) => {
+    if (isResizing.current && mainContainerRef.current) {
+      const containerRect = mainContainerRef.current.getBoundingClientRect();
+      const newWidth = ((e.clientX - containerRect.left) / containerRect.width) * 100;
+      const minWidth = 20; // 20%
+      const maxWidth = 50; // 50%
+      if (newWidth > minWidth && newWidth < maxWidth) {
+        setAiPanelWidth(newWidth);
+      }
+    }
+  }, []);
+
+  useEffect(() => {
+    window.addEventListener('mousemove', resize);
+    window.addEventListener('mouseup', stopResizing);
+    return () => {
+      window.removeEventListener('mousemove', resize);
+      window.removeEventListener('mouseup', stopResizing);
+    };
+  }, [resize, stopResizing]);
+
+
   return (
     <TooltipProvider>
       <div className="flex flex-col h-screen bg-background">
         <Header />
-        <div className="flex-1 grid grid-cols-1 md:grid-cols-12 gap-4 p-4 overflow-hidden">
+        <div ref={mainContainerRef} className="flex-1 flex gap-4 p-4 overflow-hidden">
           {/* AI Tutor */}
-          <div className="flex flex-col h-full md:col-span-3">
+          <div style={{ width: `${aiPanelWidth}%` }} className="flex flex-col h-full min-w-[280px]">
               <AskTutorForm 
                 aiQuestion={aiQuestion}
                 setAiQuestion={setAiQuestion}
@@ -203,8 +237,15 @@ export default function CodingPage() {
               />
           </div>
           
+          <div
+            className="w-2 cursor-col-resize flex items-center justify-center group"
+            onMouseDown={startResizing}
+          >
+             <GripVertical className="h-6 w-4 text-muted-foreground group-hover:text-primary transition-colors" />
+          </div>
+
           {/* Coding Environment */}
-          <div className="flex flex-col h-full md:col-span-9" ref={fullscreenContainerRef}>
+          <div className="flex flex-col h-full flex-1" ref={fullscreenContainerRef}>
             <Card className="flex-1 flex flex-col bg-[#1e1e1e] rounded-lg">
               <div className="flex-1 relative flex flex-col" style={{minHeight: 0}}>
                 <div className="bg-[#1e1e1e] p-2 flex justify-between items-center text-white rounded-t-lg">
@@ -306,3 +347,5 @@ export default function CodingPage() {
     </TooltipProvider>
   );
 }
+
+    
