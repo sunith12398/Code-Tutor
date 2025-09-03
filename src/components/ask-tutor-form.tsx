@@ -40,7 +40,7 @@ export function AskTutorForm({
     <Card className="flex-1 flex flex-col h-full">
       <CardHeader className="flex flex-row items-center justify-between">
         <div className="flex items-center gap-2">
-            <Bot className="w-6 h-6 text-primary" />
+            <Bot className="w-6 h-6 text-black" />
             <CardTitle>AI Tutor</CardTitle>
         </div>
         {aiGeneratedCode && (
