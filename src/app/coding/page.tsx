@@ -6,7 +6,7 @@ import { Header } from "@/components/layout/header";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Maximize, Send, Code, Play, Bot, CodeXml, Loader2, Minimize, XCircle, Copy, GripVertical } from "lucide-react";
+import { Maximize, Send, Code, Play, CodeXml, Loader2, Minimize, XCircle, Copy } from "lucide-react";
 import { MonacoEditor, MonacoEditorRef } from "@/components/monaco-editor";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { useToast } from "@/hooks/use-toast";
@@ -88,7 +88,7 @@ export default function CodingPage() {
   const [aiResponse, setAiResponse] = useState("");
   const [aiGeneratedCode, setAiGeneratedCode] = useState<string | null>(null);
   const [isLoadingAi, setIsLoadingAi] = useState(false);
-  const [aiPanelWidth, setAiPanelWidth] = useState(25); // Initial width in percentage
+  const [aiPanelWidth, setAiPanelWidth] = useState(33); // Initial width in percentage
   const isResizing = useRef(false);
   
   const { toast } = useToast();
@@ -179,7 +179,6 @@ export default function CodingPage() {
     }
   }
 
-
   useEffect(() => {
     const onFullscreenChange = () => {
       setIsFullscreen(!!document.fullscreenElement);
@@ -191,10 +190,14 @@ export default function CodingPage() {
   const startResizing = useCallback((e: React.MouseEvent) => {
     isResizing.current = true;
     e.preventDefault();
+    document.body.style.cursor = 'col-resize';
+    document.body.style.userSelect = 'none';
   }, []);
 
   const stopResizing = useCallback(() => {
     isResizing.current = false;
+    document.body.style.cursor = 'default';
+    document.body.style.userSelect = 'auto';
   }, []);
 
   const resize = useCallback((e: MouseEvent) => {
@@ -238,10 +241,13 @@ export default function CodingPage() {
           </div>
           
           <div
-            className="w-2 cursor-col-resize flex items-center justify-center group"
+            className="w-2 cursor-col-resize flex items-center justify-center group relative"
             onMouseDown={startResizing}
           >
-             <GripVertical className="h-6 w-4 text-muted-foreground group-hover:text-primary transition-colors" />
+             <div className={cn(
+               "w-0.5 h-full bg-border group-hover:bg-primary transition-colors",
+               isResizing.current && "bg-primary"
+             )} />
           </div>
 
           {/* Coding Environment */}
@@ -347,5 +353,3 @@ export default function CodingPage() {
     </TooltipProvider>
   );
 }
-
-    
