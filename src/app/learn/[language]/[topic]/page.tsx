@@ -6,7 +6,6 @@ import Link from 'next/link';
 import { notFound, useParams } from 'next/navigation';
 import { Header } from '@/components/layout/header';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ArrowLeft, ArrowRight, Code, Terminal } from 'lucide-react';
 import { languageData, topicsData, learningContent } from '@/lib/learning-content';
 import type { LanguageKey } from '@/lib/learning-content';
@@ -82,26 +81,18 @@ export default function TopicPage() {
             <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-2">
               {content.title}
             </h1>
-            <p className="text-muted-foreground text-lg">
-              A beginner-friendly guide for {language.name}.
-            </p>
           </div>
 
-          <Card className="mb-8 bg-card/50">
-            <CardHeader>
-              <CardTitle>Explanation</CardTitle>
-            </CardHeader>
-            <CardContent className="prose prose-base dark:prose-invert max-w-none text-foreground/90 prose-h3:text-foreground/90 prose-h3:font-semibold prose-code:bg-muted prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded-md prose-code:font-mono prose-code:text-primary prose-code:font-medium">
-                {content.explanation.map((section, index) => (
-                    <div key={index} className="mb-6">
-                        <h3 className="text-xl font-bold text-primary mb-2">{section.subheading}</h3>
-                        <p dangerouslySetInnerHTML={{ __html: section.content }} />
-                    </div>
-                ))}
-            </CardContent>
-          </Card>
+          <div className="prose prose-base dark:prose-invert max-w-none text-foreground/90 prose-h3:text-foreground/90 prose-h3:font-semibold prose-code:bg-muted prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded-md prose-code:font-mono prose-code:text-primary prose-code:font-medium mb-12">
+              {content.explanation.map((section, index) => (
+                  <div key={index} className="mb-6">
+                      <h3 className="text-xl font-bold text-primary mb-2">{section.subheading}</h3>
+                      <p dangerouslySetInnerHTML={{ __html: section.content }} />
+                  </div>
+              ))}
+          </div>
 
-           <div className="mb-8">
+           <div className="mb-12">
                 <div className="flex flex-row items-center justify-between bg-[#2d2d2d] text-white px-4 py-2 rounded-t-lg">
                     <div className="flex items-center gap-2">
                         <Terminal className="w-5 h-5" />
