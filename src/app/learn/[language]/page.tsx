@@ -1,3 +1,4 @@
+
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Header } from '@/components/layout/header';
@@ -14,108 +15,7 @@ import {
   TabsList,
   TabsTrigger,
 } from '@/components/ui/tabs';
-
-const languageData = {
-  c: { name: 'C' },
-  python: { name: 'Python' },
-  cpp: { name: 'C++' },
-  ruby: { name: 'Ruby' },
-  rust: { name: 'Rust' },
-};
-
-const topicsData = {
-  beginner: [
-    {
-      title: 'Hello, World!',
-      description: 'The classic first program.',
-      slug: 'hello-world',
-    },
-    {
-      title: 'Variables & Data Types',
-      description: 'Storing and using data.',
-      slug: 'variables-data-types',
-    },
-    {
-      title: 'Operators',
-      description: 'Performing calculations.',
-      slug: 'operators',
-    },
-    {
-      title: 'Conditional Statements',
-      description: 'Making decisions in code.',
-      slug: 'conditional-statements',
-    },
-  ],
-  intermediate: [
-    {
-      title: 'Loops',
-      description: 'Repeating actions.',
-      slug: 'loops',
-    },
-    {
-      title: 'Functions',
-      description: 'Organizing code into blocks.',
-      slug: 'functions',
-    },
-    {
-      title: 'Arrays & Lists',
-      description: 'Working with collections.',
-      slug: 'arrays-lists',
-    },
-    {
-      title: 'Strings',
-      description: 'Manipulating text.',
-      slug: 'strings',
-    },
-  ],
-  advanced: [
-    {
-      title: 'Pointers & Memory',
-      description: 'Understanding memory.',
-      slug: 'pointers-memory',
-    },
-    {
-      title: 'Object-Oriented Programming',
-      description: 'Modeling real-world objects.',
-      slug: 'object-oriented-programming',
-    },
-    {
-      title: 'File I/O',
-      description: 'Reading from and writing to files.',
-      slug: 'file-io',
-    },
-    {
-      title: 'Data Structures',
-      description: 'Advanced data organization.',
-      slug: 'data-structures',
-    },
-  ],
-  expert: [
-    {
-      title: 'Algorithms',
-      description: 'Solving complex problems.',
-      slug: 'algorithms',
-    },
-    {
-      title: 'Concurrency',
-      description: 'Running tasks in parallel.',
-      slug: 'concurrency',
-    },
-    {
-      title: 'Networking',
-      description: 'Communicating over networks.',
-      slug: 'networking',
-    },
-    {
-      title: 'Advanced Language Features',
-      description: 'Mastering the language.',
-      slug: 'advanced-language-features',
-    },
-  ],
-};
-
-type LanguageKey = keyof typeof languageData;
-type Topic = { title: string; description: string; slug: string };
+import { languageData, topicsData, type LanguageKey, type Topic } from '@/lib/learning-content';
 
 export default function LanguagePage({
   params,
@@ -145,7 +45,7 @@ export default function LanguagePage({
           </div>
 
           <Tabs defaultValue="beginner" className="w-full">
-            <TabsList className="grid w-full grid-cols-4">
+            <TabsList className="grid w-full grid-cols-2 md:grid-cols-4">
               <TabsTrigger value="beginner">Beginner</TabsTrigger>
               <TabsTrigger value="intermediate">Intermediate</TabsTrigger>
               <TabsTrigger value="advanced">Advanced</TabsTrigger>
