@@ -16,24 +16,28 @@ export const topicsData: { [key: string]: Topic[] } = {
     { title: 'Variables & Data Types', description: 'Storing and using data.', slug: 'variables-data-types' },
     { title: 'Operators', description: 'Performing calculations.', slug: 'operators' },
     { title: 'Conditional Statements', description: 'Making decisions in code.', slug: 'conditional-statements' },
+    { title: 'User Input', description: 'Getting input from the user.', slug: 'user-input' },
   ],
   intermediate: [
     { title: 'Loops', description: 'Repeating actions.', slug: 'loops' },
     { title: 'Functions', description: 'Organizing code into blocks.', slug: 'functions' },
     { title: 'Arrays & Lists', description: 'Working with collections.', slug: 'arrays-lists' },
     { title: 'Strings', description: 'Manipulating text.', slug: 'strings' },
+    { title: 'Error Handling', description: 'Managing potential errors gracefully.', slug: 'error-handling' },
   ],
   advanced: [
     { title: 'Pointers & Memory', description: 'Understanding memory.', slug: 'pointers-memory' },
     { title: 'Object-Oriented Programming', description: 'Modeling real-world objects.', slug: 'object-oriented-programming' },
     { title: 'File I/O', description: 'Reading from and writing to files.', slug: 'file-io' },
     { title: 'Data Structures', description: 'Advanced data organization.', slug: 'data-structures' },
+    { title: 'Modules & Libraries', description: 'Using and organizing external code.', slug: 'modules-libraries' },
   ],
   expert: [
     { title: 'Algorithms', description: 'Solving complex problems.', slug: 'algorithms' },
     { title: 'Concurrency', description: 'Running tasks in parallel.', slug: 'concurrency' },
     { title: 'Networking', description: 'Communicating over networks.', slug: 'networking' },
     { title: 'Advanced Language Features', description: 'Mastering the language.', slug: 'advanced-language-features' },
+    { title: 'Metaprogramming', description: 'Writing code that manipulates code.', slug: 'metaprogramming' },
   ],
 };
 
@@ -230,6 +234,38 @@ int main() {
     return 0;
 }`
     },
+    'user-input': {
+      title: 'User Input',
+      explanation: [
+        {
+          subheading: 'Interactive Programs',
+          content: [
+            { type: 'paragraph', value: 'To make your programs interactive, you need a way to get input from the user. In C, the most common function for reading formatted input from the keyboard is <code>scanf</code>.' },
+          ]
+        },
+        {
+          subheading: 'Using `scanf`',
+          content: [
+            { type: 'paragraph', value: 'The <code>scanf</code> function is the counterpart to <code>printf</code>. You provide it with a format specifier (like <code>%d</code> for an integer) to tell it what kind of data to expect. Crucially, you must also provide the memory address of the variable where you want to store the input. You do this using the address-of operator (<code>&</code>).' },
+            { type: 'paragraph', value: 'For example, <code>scanf("%d", &age);</code> tells the program to wait for the user to type an integer, and then store that integer at the memory location of the `age` variable.' }
+          ]
+        }
+      ],
+      example: `#include <stdio.h>
+
+int main() {
+    int age;
+
+    printf("Please enter your age: ");
+    
+    // Wait for user input and store it in the 'age' variable.
+    scanf("%d", &age);
+    
+    printf("You are %d years old.\\n", age);
+
+    return 0;
+}`,
+    },
     'loops': {
         title: 'Loops',
         explanation: [{
@@ -377,6 +413,46 @@ int main() {
     
     return 0;
 }`
+    },
+    'error-handling': {
+      title: 'Error Handling',
+      explanation: [
+        {
+          subheading: 'Checking for Errors',
+          content: [
+            { type: 'paragraph', value: 'In C, error handling is often a manual process. Many standard library functions will return a special value to indicate that an error has occurred. It is the programmer\'s responsibility to check for these values.' },
+          ]
+        },
+        {
+          subheading: 'Common Patterns',
+          content: [
+            { type: 'paragraph', value: 'A common pattern is for functions that return a pointer to return <code>NULL</code> on failure. For example, <code>fopen()</code> will return `NULL` if it cannot open the requested file. Functions that return an integer might return <code>-1</code> or another non-zero value to signal an error.' },
+            { type: 'paragraph', value: 'The global variable <code>errno</code> is often set by system calls and library functions to a specific error code. You can include <code>&lt;errno.h&gt;</code> and use the <code>perror</code> function to print a human-readable error message corresponding to the current value of `errno`.' }
+          ]
+        }
+      ],
+      example: `#include <stdio.h>
+#include <errno.h>
+
+int main() {
+    FILE *pFile;
+
+    // Try to open a file that does not exist in "read" mode.
+    pFile = fopen("nonexistent_file.txt", "r");
+    
+    // It's crucial to check the return value.
+    if (pFile == NULL) {
+        // If fopen() failed, print an error message.
+        perror("Error opening file");
+        return 1; // Exit the program with an error code.
+    }
+    
+    // ... code to work with the file would go here ...
+    
+    fclose(pFile);
+
+    return 0;
+}`,
     },
     'pointers-memory': {
         title: 'Pointers & Memory',
@@ -541,6 +617,51 @@ int main() {
 
     return 0;
 }`
+    },
+    'modules-libraries': {
+      title: 'Modules & Libraries',
+      explanation: [
+        {
+          subheading: 'Header Files',
+          content: [
+            { type: 'paragraph', value: 'In C, code is organized into <code>.c</code> (source) files and <code>.h</code> (header) files. A header file typically contains function declarations, type definitions, and macros that you want to share across multiple source files.' },
+          ]
+        },
+        {
+          subheading: 'Using `#include`',
+          content: [
+            { type: 'paragraph', value: 'You use the <code>#include</code> preprocessor directive to use code from a library. There are two forms: <ul><li><code>#include &lt;stdio.h&gt;</code>: Using angle brackets tells the compiler to look for the file in the standard system directories. This is for standard libraries.</li><li><code>#include "my_math.h"</code>: Using double quotes tells the compiler to look for the file in the current project directory first. This is for your own custom header files.</li></ul>' },
+            { type: 'paragraph', value: 'This system allows you to create reusable libraries of code. For example, you could create a `my_math.c` with function definitions and a `my_math.h` with their declarations, then include the header in any other file that needs those math functions.' }
+          ]
+        }
+      ],
+      example: `// --- In a file named my_functions.h ---
+// This is a "header guard" to prevent the file from being included multiple times.
+#ifndef MY_FUNCTIONS_H
+#define MY_FUNCTIONS_H
+
+// Function declaration (or prototype)
+void say_goodbye(void);
+
+#endif
+
+// --- In a file named my_functions.c ---
+#include <stdio.h>
+#include "my_functions.h" // Include its own header
+
+// Function definition
+void say_goodbye(void) {
+    printf("Goodbye!\\n");
+}
+
+// --- In a file named main.c ---
+#include <stdio.h>
+#include "my_functions.h" // Include our custom header
+
+int main() {
+    say_goodbye(); // We can use the function defined in another file
+    return 0;
+}`,
     },
     'algorithms': {
         title: 'Algorithms (Sorting)',
@@ -733,6 +854,40 @@ int main() {
     return 0;
 }`
     },
+    'metaprogramming': {
+      title: 'Metaprogramming (The Preprocessor)',
+      explanation: [
+        {
+          subheading: 'What is Metaprogramming?',
+          content: [
+            { type: 'paragraph', value: '<code>Metaprogramming</code> is the idea of writing code that writes or manipulates other code. In C, this is done almost exclusively through the <strong>C Preprocessor</strong>.' },
+          ]
+        },
+        {
+          subheading: 'Preprocessor Directives',
+          content: [
+            { type: 'paragraph', value: 'The preprocessor runs before the main compiler. It scans the source code for lines beginning with <code>#</code> and acts on them. You\'ve already seen <code>#include</code> and <code>#define</code>. A more advanced feature is <strong>conditional compilation</strong>.' },
+            { type: 'paragraph', value: 'Using directives like <code>#if</code>, <code>#ifdef</code> (if defined), and <code>#endif</code>, you can tell the preprocessor to include or exclude entire blocks of code from the final program. This is often used to write code that can be compiled differently for different operating systems or for a "debug" version versus a "release" version.' }
+          ]
+        }
+      ],
+      example: `#include <stdio.h>
+
+// Define a macro for debugging. You can comment this out to disable debug messages.
+#define DEBUG_MODE
+
+int main() {
+    printf("This message always prints.\\n");
+
+// The code inside this block will only be included in the final program
+// if the DEBUG_MODE macro is defined.
+#ifdef DEBUG_MODE
+    printf("This is a debug message.\\n");
+#endif
+
+    return 0;
+}`,
+    },
   },
   python: {
     'hello-world': {
@@ -776,7 +931,7 @@ is_student = True
 
 print(name)
 print(age)
-print(f"The price is \${price}") # An f-string lets you embed variables in text
+print(f"The price is \${price}") // An f-string lets you embed variables in text
 print(f"Is a student? {is_student}")`,
     },
      'operators': {
@@ -838,6 +993,32 @@ elif age < 20:
     print("You are a teenager.")
 else:
     print("You are an adult.")`
+    },
+    'user-input': {
+      title: 'User Input',
+      explanation: [
+        {
+          subheading: 'Getting User Input',
+          content: [
+            { type: 'paragraph', value: 'To make a program interactive, you need to get input from the user. Python makes this very easy with the built-in <code>input()</code> function.' },
+          ]
+        },
+        {
+          subheading: 'The `input()` Function',
+          content: [
+            { type: 'paragraph', value: 'When you call <code>input()</code>, the program pauses and waits for the user to type something and press Enter. You can provide a string inside the parentheses, which will be displayed as a prompt to the user.' },
+            { type: 'paragraph', value: '<strong>Important:</strong> The <code>input()</code> function always returns the user\'s input as a <code>string</code>. If you need to treat the input as a number, you must convert it using a function like <code>int()</code>.' }
+          ]
+        }
+      ],
+      example: `name = input("What is your name? ")
+print(f"Hello, {name}!")
+
+age_str = input("How old are you? ")
+# Convert the string input to an integer
+age_num = int(age_str)
+
+print(f"You will be {age_num + 1} on your next birthday.")`,
     },
     'loops': {
         title: 'Loops',
@@ -951,6 +1132,33 @@ print(f"Replaced: {new_string}")
 # "Slicing" to get a part of the string (from index 7 up to, but not including, 13)
 print(f"Slice: {my_string[7:13]}")`
     },
+    'error-handling': {
+      title: 'Error Handling',
+      explanation: [
+        {
+          subheading: 'Handling Exceptions',
+          content: [
+            { type: 'paragraph', value: 'When an error occurs during the execution of a Python program, it\'s called an <code>exception</code>. If an exception is not handled, the program will crash. Python provides a clean way to handle these potential errors using a <code>try...except</code> block.' },
+          ]
+        },
+        {
+          subheading: '`try...except` Block',
+          content: [
+            { type: 'paragraph', value: 'You place the code that might cause an error inside the <code>try</code> block. If an error occurs, the rest of the `try` block is skipped, and the code inside the corresponding <code>except</code> block is executed. This allows your program to recover gracefully instead of crashing.' },
+            { type: 'paragraph', value: 'You can specify the type of error to catch, like <code>ValueError</code>, which happens if you try to convert a non-numeric string to an integer. This is a fundamental concept for writing robust and reliable programs.' }
+          ]
+        }
+      ],
+      example: `try:
+    age_str = input("Enter your age: ")
+    age_num = int(age_str)
+    print(f"You are {age_num} years old.")
+# This block only runs if a ValueError occurs
+except ValueError:
+    print("Invalid input. Please enter a number.")
+    
+print("Program continues after the try...except block.")`,
+    },
     'pointers-memory': {
         title: 'Pointers & Memory (Variables as References)',
         explanation: [{
@@ -976,9 +1184,9 @@ list_b = list_a  # Both variables refer to the SAME list object
 # Modify the object through the second reference
 list_b.append(4)
 
-print(f"List A: {list_a}") # The change is visible here too!
+print(f"List A: {list_a}") // The change is visible here too!
 print(f"List B: {list_b}")
-print(f"ID of A: {id(list_a)}, ID of B: {id(list_b)}") # They have the same ID
+print(f"ID of A: {id(list_a)}, ID of B: {id(list_b)}") // They have the same ID
 
 # Immutable object (integer)
 num_a = 10
@@ -987,9 +1195,9 @@ num_b = num_a # Both refer to the object '10'
 # This does NOT change the original '10'. It makes 'num_b' refer to a new object '20'.
 num_b = 20
 
-print(f"Num A: {num_a}") # Unchanged
+print(f"Num A: {num_a}") // Unchanged
 print(f"Num B: {num_b}")
-print(f"ID of A: {id(num_a)}, ID of B: {id(num_b)}") # They now have different IDs`
+print(f"ID of A: {id(num_a)}, ID of B: {id(num_b)}") // They now have different IDs`
     },
     'object-oriented-programming': {
         title: 'Object-Oriented Programming (Classes)',
@@ -1088,6 +1296,35 @@ student["major"] = "Computer Science"
 # Printing the whole dictionary
 print(student)`
     },
+    'modules-libraries': {
+      title: 'Modules & Libraries',
+      explanation: [
+        {
+          subheading: 'What are Modules?',
+          content: [
+            { type: 'paragraph', value: 'A <code>module</code> is simply a file containing Python code. As your programs grow, it becomes useful to split your code into multiple files for better organization. You can then use the <code>import</code> statement to access the functions and classes defined in one module from another.' },
+          ]
+        },
+        {
+          subheading: 'Using the Standard Library',
+          content: [
+            { type: 'paragraph', value: 'Python comes with a huge "standard library" full of modules that provide tools for common tasks. For example, the <code>math</code> module gives you access to advanced mathematical functions, and the <code>random</code> module lets you generate random numbers.' },
+            { type: 'paragraph', value: 'Importing modules is a fundamental part of writing any non-trivial Python program, allowing you to build on the work of others without reinventing the wheel.' }
+          ]
+        }
+      ],
+      example: `# Import the 'random' module from the standard library
+import random
+
+# Use a function from the 'random' module
+random_number = random.randint(1, 10)
+print(f"A random number between 1 and 10 is: {random_number}")
+
+# You can also import just a specific function from a module
+from math import sqrt
+
+print(f"The square root of 16 is: {sqrt(16)}")`,
+    },
     'algorithms': {
         title: 'Algorithms (Searching)',
         explanation: [{
@@ -1107,7 +1344,7 @@ print(student)`
     for i, value in enumerate(data_list):
         if value == target:
             return i  # Found it! Return the index.
-    return None # Looped through the whole list and didn't find it.
+    return None // Looped through the whole list and didn't find it.
 
 my_list = [10, 20, 80, 30, 60, 50]
 target_value = 30
@@ -1142,7 +1379,7 @@ import time
 
 def task(name, delay):
     print(f"Thread {name}: starting its task.")
-    time.sleep(delay) # Simulate a task that takes time, like a download
+    time.sleep(delay) // Simulate a task that takes time, like a download
     print(f"Thread {name}: finishing.")
 
 # Create two thread objects, telling each which function to run
@@ -1227,6 +1464,41 @@ print(f"Using a comprehension: {squares_comp}")
 # You can also add a condition to only include squares of even numbers
 even_squares = [x**2 for x in range(10) if x % 2 == 0]
 print(f"Even squares only: {even_squares}")`
+    },
+    'metaprogramming': {
+      title: 'Metaprogramming (Decorators)',
+      explanation: [
+        {
+          subheading: 'What is Metaprogramming?',
+          content: [
+            { type: 'paragraph', value: '<code>Metaprogramming</code> is writing code that modifies or creates other code. In Python, one of the most common and elegant metaprogramming tools is the <strong>decorator</strong>.' },
+          ]
+        },
+        {
+          subheading: 'Decorators',
+          content: [
+            { type: 'paragraph', value: 'A decorator is a function that takes another function as an argument, adds some kind of functionality to it, and then returns another function, all without altering the source code of the original function.' },
+            { type: 'paragraph', value: 'You use the <code>@</code> syntax to apply a decorator to a function. This is a powerful way to add reusable behavior, like logging, timing, or access control, to multiple functions in a clean, declarative way.' }
+          ]
+        }
+      ],
+      example: `# This is a decorator function. It takes a function as an argument.
+def my_decorator(func):
+    # It defines a new "wrapper" function inside.
+    def wrapper():
+        print("Something is happening before the function is called.")
+        func() # It calls the original function.
+        print("Something is happening after the function is called.")
+    # It returns the new wrapper function.
+    return wrapper
+
+# Apply the decorator to our function using the '@' syntax.
+@my_decorator
+def say_hello():
+    print("Hello!")
+
+# Now when we call say_hello, it's actually the decorated version that runs.
+say_hello()`,
     },
   },
   cpp: {
@@ -1351,6 +1623,42 @@ int main() {
 
     return 0;
 }`
+    },
+    'user-input': {
+      title: 'User Input',
+      explanation: [
+        {
+          subheading: 'Input Streams',
+          content: [
+            { type: 'paragraph', value: 'Just as C++ uses <code>std::cout</code> for output, it uses <code>std::cin</code> (character input stream) for getting input from the user. This is part of the <code>&lt;iostream&gt;</code> library.' },
+          ]
+        },
+        {
+          subheading: 'Stream Extraction Operator `>>`',
+          content: [
+            { type: 'paragraph', value: 'You use the stream extraction operator (<code>&gt;&gt;</code>) to get data *from* the input stream and put it into a variable. For example, <code>std::cin &gt;&gt; age;</code> will wait for the user to type something, attempt to interpret it as the same data type as the `age` variable, and store it there.' },
+            { type: 'paragraph', value: 'This approach is type-safe and generally easier to use than C\'s `scanf`.' }
+          ]
+        }
+      ],
+      example: `#include <iostream>
+#include <string>
+
+int main() {
+    int age;
+    std::string name;
+
+    std::cout << "Please enter your name: ";
+    // std::cin stops reading at whitespace, so this is good for a single word.
+    std::cin >> name;
+    
+    std::cout << "Please enter your age: ";
+    std::cin >> age;
+    
+    std::cout << "Hello, " << name << "! You are " << age << " years old." << std::endl;
+
+    return 0;
+}`,
     },
     'loops': {
         title: 'Loops',
@@ -1485,6 +1793,44 @@ int main() {
     
     return 0;
 }`
+    },
+    'error-handling': {
+      title: 'Error Handling',
+      explanation: [
+        {
+          subheading: 'Exceptions',
+          content: [
+            { type: 'paragraph', value: 'Modern C++ uses a system called <code>exceptions</code> for error handling. When an error occurs in a function, it can "throw" an exception object. This immediately interrupts the normal flow of the program.' },
+          ]
+        },
+        {
+          subheading: '`try...catch` Block',
+          content: [
+            { type: 'paragraph', value: 'To handle exceptions, you place the code that might cause an error in a <code>try</code> block. You follow it with one or more <code>catch</code> blocks. If an exception is thrown inside the `try` block, the program looks for a `catch` block that matches the type of exception thrown. If found, the code inside that `catch` block is executed.' },
+            { type: 'paragraph', value: 'This system allows for a clean separation of normal code from error-handling code. Many standard library components, like `std::vector::at()`, will throw exceptions on errors (like accessing an index that is out of bounds).' }
+          ]
+        }
+      ],
+      example: `#include <iostream>
+#include <vector>
+#include <stdexcept> // For standard exception types like std::out_of_range
+
+int main() {
+    std::vector<int> my_vector = {10, 20, 30};
+
+    try {
+        // .at() provides bounds checking and throws an exception if the index is invalid.
+        int value = my_vector.at(5); 
+        std::cout << "The value is: " << value << std::endl;
+    }
+    // This block catches exceptions of type std::out_of_range
+    catch (const std::out_of_range& e) {
+        std::cerr << "Error: " << e.what() << std::endl;
+        std::cerr << "You tried to access an element outside the vector's bounds." << std::endl;
+    }
+
+    return 0;
+}`,
     },
     'pointers-memory': {
         title: 'Pointers & Memory',
@@ -1653,6 +1999,49 @@ int main() {
     return 0;
 }`
     },
+    'modules-libraries': {
+      title: 'Modules & Libraries',
+      explanation: [
+        {
+          subheading: 'Headers and Source Files',
+          content: [
+            { type: 'paragraph', value: 'Like C, C++ code is organized into <code>.cpp</code> (source) and <code>.h</code> (header) files. Header files declare the "what" (class definitions, function signatures), while source files define the "how" (the implementation of methods and functions).' },
+          ]
+        },
+        {
+          subheading: 'Namespaces',
+          content: [
+            { type: 'paragraph', value: 'C++ introduced <code>namespaces</code> to prevent naming conflicts. When you use <code>std::cout</code>, you are accessing the `cout` object from the `std` (standard) namespace. You can create your own namespaces to organize your code and avoid situations where your `Vector` class clashes with a `Vector` class from a library you\'re using.' },
+            { type: 'paragraph', value: 'The <code>using namespace std;</code> directive can be used to avoid typing `std::` repeatedly, but it is considered bad practice to use it in header files as it can cause name conflicts in any file that includes it.' }
+          ]
+        }
+      ],
+      example: `// --- In a file named my_math.h ---
+namespace MyMath {
+    // Function declaration inside a namespace
+    int add(int a, int b);
+}
+
+// --- In a file named my_math.cpp ---
+#include "my_math.h"
+namespace MyMath {
+    // Function definition inside the namespace
+    int add(int a, int b) {
+        return a + b;
+    }
+}
+
+// --- In a file named main.cpp ---
+#include <iostream>
+#include "my_math.h"
+
+int main() {
+    // Call the function using its fully qualified name
+    int result = MyMath::add(5, 3);
+    std::cout << "Result: " << result << std::endl;
+    return 0;
+}`,
+    },
      'algorithms': {
         title: 'Algorithms (STL)',
         explanation: [{
@@ -1820,6 +2209,48 @@ int main() {
     return 0;
 }`
     },
+    'metaprogramming': {
+      title: 'Metaprogramming (Templates)',
+      explanation: [
+        {
+          subheading: 'What is Metaprogramming?',
+          content: [
+            { type: 'paragraph', value: '<code>Metaprogramming</code> is the act of writing programs that have other programs as their data. In C++, the primary tool for this is <strong>template metaprogramming (TMP)</strong>.' },
+          ]
+        },
+        {
+          subheading: 'Compile-Time Computation',
+          content: [
+            { type: 'paragraph', value: 'Template metaprogramming is a technique where you use C++ templates to perform computations at <strong>compile time</strong> rather than at runtime. The compiler itself becomes an interpreter for a purely functional language.' },
+            { type: 'paragraph', value: 'This is an advanced technique used in high-performance computing and library development to generate highly optimized code. For example, you can write a template that calculates the factorial of a number at compile time, meaning the result is baked directly into your program as a constant, with zero runtime cost.' }
+          ]
+        }
+      ],
+      example: `#include <iostream>
+
+// A template to compute the factorial of a number N at compile time.
+// This is the general case, which uses recursion.
+template<int N>
+struct Factorial {
+    // The result is calculated by multiplying N with the factorial of N-1.
+    static const int value = N * Factorial<N - 1>::value;
+};
+
+// This is a "template specialization" for the base case of the recursion.
+// It stops the recursion when N is 0.
+template<>
+struct Factorial<0> {
+    static const int value = 1;
+};
+
+int main() {
+    // The compiler calculates Factorial<5>::value when compiling the code.
+    // The program itself just sees the final result, 120.
+    const int result = Factorial<5>::value;
+    std::cout << "Factorial of 5 is: " << result << std::endl;
+    return 0;
+}`,
+    },
   },
   ruby: {
     'hello-world': {
@@ -1927,6 +2358,33 @@ end
 # 'unless' is the opposite of 'if'
 is_raining = false
 puts "Go for a walk!" unless is_raining`
+    },
+    'user-input': {
+      title: 'User Input',
+      explanation: [
+        {
+          subheading: 'Getting User Input',
+          content: [
+            { type: 'paragraph', value: 'For interactive programs, you need to get input from the user. Ruby\'s standard way to do this is with the <code>gets</code> method.' },
+          ]
+        },
+        {
+          subheading: '`gets.chomp`',
+          content: [
+            { type: 'paragraph', value: 'The <code>gets</code> method reads a line of text from the user, including the newline character that is created when the user presses Enter.' },
+            { type: 'paragraph', value: 'Because you usually don\'t want that newline character, it is very common to immediately call the <code>.chomp</code> method on the result. <code>gets.chomp</code> gives you just the user\'s text without the extra newline. Like Python, <code>gets</code> always returns a string, so you may need to convert it with methods like <code>.to_i</code> (to integer).' }
+          ]
+        }
+      ],
+      example: `print "What is your name? " # print doesn't add a newline
+name = gets.chomp
+puts "Hello, #{name}!"
+
+print "How old are you? "
+age_str = gets.chomp
+age_num = age_str.to_i
+
+puts "You will be #{age_num + 1} on your next birthday."`,
     },
     'loops': {
         title: 'Loops',
@@ -2046,6 +2504,39 @@ puts "Uppercase: #{greeting.upcase}"
 puts "Reversed: #{greeting.reverse}"
 puts "Does it include 'Ruby'? #{greeting.include?("Ruby")}"`
     },
+    'error-handling': {
+      title: 'Error Handling',
+      explanation: [
+        {
+          subheading: 'Rescuing Exceptions',
+          content: [
+            { type: 'paragraph', value: 'Like Python, Ruby uses exceptions to handle errors. When an error occurs, an exception is "raised". To handle these, you use a <code>begin...rescue</code> block, which is similar to `try...catch` in other languages.' },
+          ]
+        },
+        {
+          subheading: '`begin...rescue` Block',
+          content: [
+            { type: 'paragraph', value: 'You place the code that might fail inside the <code>begin</code> block. If an exception is raised, the program immediately jumps to the <code>rescue</code> block. This prevents the program from crashing and allows you to handle the error, perhaps by logging it or showing a message to the user.' },
+            { type: 'paragraph', value: 'You can rescue specific types of errors, which is good practice. If you don\'t specify an error type, it will rescue any `StandardError`, which covers most common issues.' }
+          ]
+        }
+      ],
+      example: `begin
+  print "Enter a number: "
+  num1 = Integer(gets.chomp)
+  
+  print "Enter another number: "
+  num2 = Integer(gets.chomp)
+
+  result = num1 / num2
+  puts "Result: #{result}"
+# This block will run if the user enters non-numeric text OR if num2 is zero.
+rescue ArgumentError
+  puts "Invalid input. Please enter a valid number."
+rescue ZeroDivisionError
+  puts "Error: Cannot divide by zero."
+end`,
+    },
     'pointers-memory': {
         title: 'Pointers & Memory (Object References)',
         explanation: [{
@@ -2073,7 +2564,7 @@ str_b = str_a
 # that it modifies the object itself (a "destructive" method).
 str_b.upcase!
 
-puts "String A: #{str_a}" # The change is visible here too!
+puts "String A: #{str_a}" // The change is visible here too!
 puts "String B: #{str_b}"
 puts "Object ID of A: #{str_a.object_id}"
 puts "Object ID of B: #{str_b.object_id}" # The IDs are identical`
@@ -2184,6 +2675,39 @@ person[:job] = "Developer"
 person.each do |key, value|
   puts "#{key.to_s.capitalize}: #{value}"
 end`
+    },
+    'modules-libraries': {
+      title: 'Modules & Libraries',
+      explanation: [
+        {
+          subheading: '`require` and `load`',
+          content: [
+            { type: 'paragraph', value: 'In Ruby, you use the <code>require</code> keyword to load another file. This is how you use both standard library modules and third-party libraries (called "gems"). Ruby keeps track of which files have been required, so it will only load a file once.' },
+          ]
+        },
+        {
+          subheading: 'Modules as Namespaces',
+          content: [
+            { type: 'paragraph', value: 'Ruby also has a <code>module</code> keyword. A module is a collection of methods and constants. One of its primary uses is as a <strong>namespace</strong>, allowing you to group related methods under a single name to prevent name collisions. The <code>Math</code> module in the standard library is a perfect example.' },
+            { type: 'paragraph', value: 'Another use for modules is as "mixins". You can <code>include</code> a module in a class, and that class will gain all the methods of the module. This is a powerful way to share behavior between different classes.' }
+          ]
+        }
+      ],
+      example: `# Use 'require' to load a standard library module
+require 'json'
+
+# Use a method from the JSON module to parse a string into a Hash
+my_hash = JSON.parse('{"name": "Alice", "age": 30}')
+puts my_hash["name"]
+
+# Define a module to act as a namespace
+module MyGreeter
+  def self.say_hello(name)
+    "Hello, #{name}!"
+  end
+end
+
+puts MyGreeter.say_hello("World")`,
     },
     'algorithms': {
         title: 'Algorithms (Enumerable)',
@@ -2316,6 +2840,46 @@ my_proc = Proc.new { |name| puts "Hello, #{name}!" }
 # Calling the Proc object later
 my_proc.call("Proc")`
     },
+    'metaprogramming': {
+      title: 'Metaprogramming',
+      explanation: [
+        {
+          subheading: 'What is Metaprogramming?',
+          content: [
+            { type: 'paragraph', value: 'Ruby is famous for its powerful <code>metaprogramming</code> capabilities, which allow you to write code that dynamically defines or modifies other code at runtime.' },
+          ]
+        },
+        {
+          subheading: '`define_method`',
+          content: [
+            { type: 'paragraph', value: 'A classic example is using <code>define_method</code>. This is a method that allows you to create other methods dynamically. Instead of writing out each method definition by hand, you can loop through a list of names and create them on the fly.' },
+            { type: 'paragraph', value: 'This is a core technique used in many Ruby frameworks, like Ruby on Rails, to create expressive and concise APIs. It\'s a very advanced topic but showcases the extreme flexibility of the language.' }
+          ]
+        }
+      ],
+      example: `class DynamicGreeter
+  def initialize
+    @greetings = {
+      english: "Hello",
+      spanish: "Hola",
+      french: "Bonjour"
+    }
+  end
+
+  # Use metaprogramming to create methods dynamically
+  @greetings.each do |language, greeting_text|
+    define_method("greet_in_#{language}") do |name|
+      "#{greeting_text}, #{name}!"
+    end
+  end
+end
+
+greeter = DynamicGreeter.new
+
+# These methods were created at runtime!
+puts greeter.greet_in_english("Alice")
+puts greeter.greet_in_spanish("Bob")`,
+    },
   },
   rust: {
     'hello-world': {
@@ -2426,6 +2990,40 @@ my_proc.call("Proc")`
     let value = if condition { 5 } else { 0 }; // The value of the expression is 5
     println!("The value is: {}", value);
 }`
+    },
+    'user-input': {
+      title: 'User Input',
+      explanation: [
+        {
+          subheading: 'Reading from Standard Input',
+          content: [
+            { type: 'paragraph', value: 'Getting user input in Rust is handled by the <code>std::io</code> module. It\'s a bit more involved than in some other languages because Rust forces you to handle potential errors explicitly.' },
+          ]
+        },
+        {
+          subheading: 'The Process',
+          content: [
+            { type: 'paragraph', value: 'First, you create a mutable <code>String</code> to store the user\'s input. Then, you use <code>io::stdin()</code> to get a handle to the standard input stream and call the <code>.read_line()</code> method. This method reads a line of text and appends it to your string.' },
+            { type: 'paragraph', value: 'The <code>.read_line()</code> method returns a <code>Result</code> type, which might contain an error. The <code>.expect()</code> method is a simple way to handle this: if the result is an error, the program will panic and display the message you provided. For real applications, you would use more robust error handling like <code>match</code>.' }
+          ]
+        }
+      ],
+      example: `use std::io;
+
+fn main() {
+    println!("Please type something:");
+
+    // Create a new, empty, mutable String to hold the input.
+    let mut input = String::new();
+
+    // Read a line from the standard input.
+    io::stdin()
+        .read_line(&mut input)
+        .expect("Failed to read line"); // Handle potential I/O errors
+
+    // The input includes the newline character, so we can trim it.
+    println!("You typed: {}", input.trim());
+}`,
     },
     'loops': {
         title: 'Loops',
@@ -2544,6 +3142,41 @@ fn add_five(x: i32) -> i32 {
     println!("s1: {}", s1);
     println!("s2: {}", s2);
 }`
+    },
+    'error-handling': {
+      title: 'Error Handling',
+      explanation: [
+        {
+          subheading: 'Recoverable vs Unrecoverable Errors',
+          content: [
+            { type: 'paragraph', value: 'Rust distinguishes between two types of errors: <strong>recoverable</strong> and <strong>unrecoverable</strong>. For unrecoverable errors where there\'s no way to proceed, Rust has the <code>panic!</code> macro, which stops the program immediately.' },
+          ]
+        },
+        {
+          subheading: 'The `Result` Enum',
+          content: [
+            { type: 'paragraph', value: 'For recoverable errors, like a file not being found, Rust uses the <code>Result&lt;T, E&gt;</code> enum. A function that might fail will return a `Result`. This `Result` will be one of two variants: <ul><li><code>Ok(T)</code>: The operation was successful, and the `Ok` variant contains the resulting value.</li><li><code>Err(E)</code>: The operation failed, and the `Err` variant contains information about the error.</li></ul>' },
+            { type: 'paragraph', value: 'The compiler forces you to handle the `Result` type, typically with a <code>match</code> statement or methods like <code>.unwrap()</code> (which will panic on an `Err`) or <code>.expect()</code>. This ensures that you can\'t accidentally ignore a potential error.' }
+          ]
+        }
+      ],
+      example: `use std::fs::File;
+
+fn main() {
+    let file_result = File::open("hello.txt");
+
+    // We use a 'match' expression to handle both possible outcomes of the 'Result'.
+    let _file = match file_result {
+        Ok(file) => {
+            println!("File opened successfully.");
+            file // The opened file is the value of the match expression.
+        },
+        Err(error) => {
+            // If the file doesn't exist, this block runs.
+            panic!("Problem opening the file: {:?}", error);
+        }
+    };
+}`,
     },
     'pointers-memory': {
         title: 'Pointers & Memory (Ownership and Borrowing)',
@@ -2704,6 +3337,40 @@ fn main() {
     process_message(Message::Move { x: 10, y: 20 });
 }`
     },
+    'modules-libraries': {
+      title: 'Modules & Libraries',
+      explanation: [
+        {
+          subheading: 'Packages, Crates, and Modules',
+          content: [
+            { type: 'paragraph', value: 'Rust has a sophisticated module system to manage code. <ul><li>A <strong>Package</strong> is one or more crates that provide a set of functionality. A package contains a `Cargo.toml` file that describes how to build those crates.</li><li>A <strong>Crate</strong> is the smallest unit of compilation. It can be a binary (an executable program) or a library (code meant to be used by other programs).</li><li><strong>Modules</strong> let you control the organization, scope, and privacy of paths within a crate.</li></ul>' },
+          ]
+        },
+        {
+          subheading: 'Using `use`',
+          content: [
+            { type: 'paragraph', value: 'You use the <code>use</code> keyword to bring paths (like functions, structs, or enums from another module) into scope, so you can refer to them with a shorter name. This is how you use both the standard library and external crates from `crates.io`, the Rust community\'s crate registry.' },
+            { type: 'paragraph', value: 'The module system and the build tool, Cargo, work together to make dependency management and code organization robust and straightforward.' }
+          ]
+        }
+      ],
+      example: `// Bring the \`HashMap\` data structure from the standard library's \`collections\` module into scope.
+use std::collections::HashMap;
+
+mod my_module {
+    pub fn my_function() {
+        println!("Called my_function() from inside my_module!");
+    }
+}
+
+fn main() {
+    let mut map = HashMap::new();
+    map.insert(1, 2);
+
+    // Call a function from a module defined in the same file.
+    my_module::my_function();
+}`,
+    },
      'algorithms': {
         title: 'Algorithms (Iterators)',
         explanation: [{
@@ -2842,6 +3509,52 @@ fn main() {
     } // 'string2' goes out of scope here.
     // println!("The result is {}", result); // This would be a compile-time error!
 }`
+    },
+    'metaprogramming': {
+      title: 'Metaprogramming (Macros)',
+      explanation: [
+        {
+          subheading: 'What is Metaprogramming?',
+          content: [
+            { type: 'paragraph', value: '<code>Metaprogramming</code> is the concept of writing code that writes code. In Rust, this is achieved through a powerful system called <strong>macros</strong>.' },
+          ]
+        },
+        {
+          subheading: 'Declarative Macros',
+          content: [
+            { type: 'paragraph', value: 'The most common type of macro is a "declarative macro," defined with <code>macro_rules!</code>. These work by matching against patterns in your code and replacing them with other code. They are more powerful than simple text replacement (like in C) because they operate on the structure of the Rust code itself.' },
+            { type: 'paragraph', value: 'You\'ve already been using them! <code>println!</code> is a macro. It needs to be a macro because it can take a variable number of arguments, which a normal function cannot do. Macros enable you to write powerful, concise, and type-safe abstractions.' }
+          ]
+        }
+      ],
+      example: `// A simple macro named 'say_hello' that takes no arguments.
+macro_rules! say_hello {
+    // The '()' indicates this macro is called with no arguments, like say_hello!()
+    () => {
+        // This is the code that will be generated.
+        println!("Hello from a macro!");
+    };
+}
+
+// A more complex macro that creates a new function.
+macro_rules! create_function {
+    // '$func_name:ident' matches an identifier (like a function name).
+    ($func_name:ident) => {
+        fn $func_name() {
+            println!("This is the function named {:?}()", stringify!($func_name));
+        }
+    };
+}
+
+// Create a function named 'foo' using our macro.
+create_function!(foo);
+
+fn main() {
+    // Call the macro.
+    say_hello!();
+    // Call the function that was generated by the macro.
+    foo();
+}`,
     },
   },
 };
