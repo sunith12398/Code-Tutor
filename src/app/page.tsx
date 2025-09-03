@@ -38,6 +38,7 @@ export default function Home() {
   const userName = "Alex";
 
   useEffect(() => {
+    // This runs only on the client, after the initial render, preventing hydration errors.
     setQuote(motivationalQuotes[Math.floor(Math.random() * motivationalQuotes.length)]);
     
     let lastSelected = localStorage.getItem('selectedLanguage');
