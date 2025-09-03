@@ -1,10 +1,9 @@
 
 "use client";
 
-import { useState, useEffect } from "react";
 import { Header } from "@/components/layout/header";
 import { LanguageCard } from "@/components/language-card";
-import { languageData, topicsData, LanguageKey } from "@/lib/learning-content";
+import { languageData, LanguageKey } from "@/lib/learning-content";
 
 const languages = Object.keys(languageData).map(slug => ({
   name: languageData[slug as LanguageKey].name,
@@ -18,28 +17,7 @@ const languages = Object.keys(languageData).map(slug => ({
   }[slug] || "A programming language",
 }));
 
-const totalTopicsPerLanguage = [
-  ...topicsData.beginner,
-  ...topicsData.intermediate,
-  ...topicsData.advanced,
-  ...topicsData.expert,
-].length;
-
 export default function LearnPage() {
-  const [progress, setProgress] = useState<{ [key: string]: number }>({});
-
-  useEffect(() => {
-    const storedProgress = localStorage.getItem("learningProgress");
-    if (storedProgress) {
-      const parsedProgress = JSON.parse(storedProgress);
-      const progressCounts: { [key: string]: number } = {};
-      for (const lang in parsedProgress) {
-        progressCounts[lang] = parsedProgress[lang].length;
-      }
-      setProgress(progressCounts);
-    }
-  }, []);
-
   return (
     <div className="flex flex-col min-h-screen bg-background">
       <Header />
@@ -60,8 +38,6 @@ export default function LearnPage() {
             <LanguageCard
               key={lang.slug}
               lang={lang}
-              progress={progress[lang.slug] || 0}
-              total={totalTopicsPerLanguage}
             />
           ))}
         </div>

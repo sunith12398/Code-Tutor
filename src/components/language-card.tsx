@@ -3,7 +3,6 @@
 
 import Link from "next/link";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { Progress } from "@/components/ui/progress";
 
 interface LanguageCardProps {
   lang: {
@@ -11,17 +10,13 @@ interface LanguageCardProps {
     slug: string;
     description: string;
   };
-  progress: number;
-  total: number;
 }
 
-export function LanguageCard({ lang, progress, total }: LanguageCardProps) {
+export function LanguageCard({ lang }: LanguageCardProps) {
 
   const handleSelectLanguage = (langName: string) => {
     localStorage.setItem('selectedLanguage', langName);
   };
-
-  const progressPercentage = total > 0 ? (progress / total) * 100 : 0;
 
   return (
     <Link
@@ -40,17 +35,7 @@ export function LanguageCard({ lang, progress, total }: LanguageCardProps) {
           <CardDescription className="text-base">{lang.description}</CardDescription>
         </CardContent>
         <CardFooter>
-          <div className="w-full">
-            <div className="flex justify-between items-center mb-2">
-                <p className="text-sm text-muted-foreground font-medium">
-                    Progress
-                </p>
-                <p className="text-sm font-semibold text-foreground">
-                    {progress} / {total}
-                </p>
-            </div>
-            <Progress value={progressPercentage} className="h-2"/>
-          </div>
+          {/* Progress bar removed */}
         </CardFooter>
       </Card>
     </Link>

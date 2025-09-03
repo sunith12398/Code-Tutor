@@ -1,7 +1,6 @@
 
 "use client";
 
-import { useEffect } from 'react';
 import Link from 'next/link';
 import { notFound, useParams } from 'next/navigation';
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
@@ -42,23 +41,6 @@ export default function TopicPage() {
   const params = useParams();
   const langSlug = params.language as string;
   const topicSlug = params.topic as string;
-
-  useEffect(() => {
-    if (!langSlug || !topicSlug) return;
-
-    const storedProgress = localStorage.getItem("learningProgress");
-    const progress = storedProgress ? JSON.parse(storedProgress) : {};
-    
-    if (!progress[langSlug]) {
-      progress[langSlug] = [];
-    }
-
-    if (!progress[langSlug].includes(topicSlug)) {
-      progress[langSlug].push(topicSlug);
-      localStorage.setItem("learningProgress", JSON.stringify(progress));
-    }
-  }, [langSlug, topicSlug]);
-
 
   if (!languageData[langSlug as LanguageKey] || !learningContent[langSlug as LanguageKey]?.[topicSlug as TopicKey]) {
     notFound();
