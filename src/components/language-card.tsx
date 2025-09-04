@@ -3,6 +3,7 @@
 
 import Link from "next/link";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Progress } from "@/components/ui/progress";
 
 interface LanguageCardProps {
   lang: {
@@ -34,8 +35,11 @@ export function LanguageCard({ lang }: LanguageCardProps) {
         <CardContent className="flex-grow">
           <CardDescription className="text-base">{lang.description}</CardDescription>
         </CardContent>
-        <CardFooter>
-          {/* Progress bar removed */}
+        <CardFooter className="flex flex-col items-start gap-2">
+            <div className="w-full">
+                <p className="text-sm text-muted-foreground mb-2">Progress</p>
+                <Progress value={5} className="w-full h-2" />
+            </div>
         </CardFooter>
       </Card>
     </Link>
