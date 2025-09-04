@@ -74,7 +74,7 @@ export const learningContent: LearningContent = {
         {
           subheading: 'The Code Explained',
           content: [
-            { type: 'paragraph', value: 'In C, we need to tell our program to use a pre-existing "library" of code for input and output. We do this with <code>#include &lt;stdio.h&gt;</code>. This line gives us access to tools like the <code>printf</code> function.' },
+            { type: 'paragraph', value: 'In C, we need to tell our program to use a pre-existing "library" of code for input and output. We do this with <code>#include <stdio.h></code>. This line gives us access to tools like the <code>printf</code> function.' },
             { type: 'paragraph', value: 'Every executable C program starts running in a function called <code>main</code>. The <code>printf</code> function then "prints" the text inside the quotes to the console. The <code>\\n</code> is a special character that means "new line," which moves the cursor down for any subsequent output.' }
           ]
         }
