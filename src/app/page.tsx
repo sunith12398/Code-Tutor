@@ -26,7 +26,7 @@ const languageSlugs: { [key: string]: string } = {
   "C": "c",
   "Python": "python",
   "C++": "cpp",
-  "Ruby": "ruby",
+  "Java": "java",
   "Rust": "rust",
 };
 

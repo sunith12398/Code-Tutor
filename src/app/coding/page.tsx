@@ -19,7 +19,7 @@ const languages = [
   { value: "cpp", label: "C++" },
   { value: "c", label: "C" },
   { value: "python", label: "Python" },
-  { value: "ruby", label: "Ruby" },
+  { value: "java", label: "Java" },
   { value: "rust", label: "Rust" },
 ];
 
@@ -52,11 +52,15 @@ int main() {
 # Your code here
 print("Hello, World!")
 `,
-    ruby: `# Welcome to the Ruby Hello World challenge!
-# Print "Hello, World!" to the console.
+    java: `// Welcome to the Java Hello World challenge!
+// Print "Hello, World!" to the console.
 
-# Your code here
-puts "Hello, World!"
+class Main {
+    public static void main(String[] args) {
+        // Your code here
+        System.out.println("Hello, World!");
+    }
+}
 `,
     rust: `// Welcome to the Rust Hello World challenge!
 // Print "Hello, World!" to the console.
@@ -72,7 +76,7 @@ const defaultOutput = {
     cpp: "42",
     c: "Hello, World!",
     python: "Hello, World!",
-    ruby: "Hello, World!",
+    java: "Hello, World!",
     rust: "Hello, World!",
 }
 

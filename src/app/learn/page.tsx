@@ -12,7 +12,7 @@ const languages = Object.keys(languageData).map(slug => ({
     c: "Low-Level Programming Language",
     python: "High-level, versatile language",
     cpp: "Object-oriented C extension",
-    ruby: "Dynamic, elegant language",
+    java: "Platform-independent, OOP language",
     rust: "Systems programming language",
   }[slug] || "A programming language",
 }));

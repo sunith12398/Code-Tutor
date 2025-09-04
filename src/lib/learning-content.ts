@@ -3,7 +3,7 @@ export const languageData = {
   c: { name: 'C' },
   python: { name: 'Python' },
   cpp: { name: 'C++' },
-  ruby: { name: 'Ruby' },
+  java: { name: 'Java' },
   rust: { name: 'Rust' },
 };
 
@@ -931,7 +931,7 @@ is_student = True
 
 print(name)
 print(age)
-print(f"The price is \${price}") // An f-string lets you embed variables in text
+print(f"The price is \\${price}") // An f-string lets you embed variables in text
 print(f"Is a student? {is_student}")`,
     },
      'operators': {
@@ -2252,633 +2252,684 @@ int main() {
 }`,
     },
   },
-  ruby: {
+  java: {
     'hello-world': {
         title: 'Hello, World!',
         explanation: [{
             subheading: 'Hello, World!',
             content: [
-              { type: 'paragraph', value: 'Ruby is famous for its clean and readable syntax, and its "Hello, World!" is a perfect example. You simply use the <code>puts</code> method.' }
+              { type: 'paragraph', value: 'Java is a class-based, object-oriented programming language. Every Java application must have at least one class, and the entry point for execution is a special method named <code>main</code>.' }
             ]
         },{
-            subheading: '`puts` Method',
+            subheading: 'The `main` Method',
             content: [
-              { type: 'paragraph', value: '<code>puts</code> is short for "put string". It\'s a built-in method in Ruby that prints whatever you give it to the console. A nice feature is that <code>puts</code> automatically adds a new line at the end, so your next piece of output will start on a fresh line. This makes it very convenient for displaying information.' }
+              { type: 'paragraph', value: 'The <code>main</code> method has a specific signature: <code>public static void main(String[] args)</code>. <ul><li><code>public</code> means it can be accessed from anywhere.</li><li><code>static</code> means the method belongs to the class itself, not a specific object.</li><li><code>void</code> means it doesn\'t return any value.</li></ul> To print to the console, you use <code>System.out.println()</code>, where <code>System.out</code> is the standard output stream.' }
             ]
         }],
-        example: `# In Ruby, comments start with a '#'
-puts "Hello, World!"`
+        example: `// Every Java program is inside a class
+public class HelloWorld {
+    // This is the main method, the entry point of the program
+    public static void main(String[] args) {
+        System.out.println("Hello, World!");
+    }
+}`
     },
     'variables-data-types': {
         title: 'Variables & Data Types',
         explanation: [{
-            subheading: 'Variables',
+            subheading: 'Statically-Typed',
             content: [
-              { type: 'paragraph', value: 'In Ruby, <code>everything is an object</code>, even numbers and text. A <code>variable</code> is simply a name that refers to one of these objects. You create a variable by choosing a name and using the equals sign (<code>=</code>) to assign it to an object. By convention, variable names in Ruby use \'snake_case\' (all lowercase, with words separated by underscores).' }
+              { type: 'paragraph', value: 'Java is a <code>statically-typed</code> language. This means you must explicitly declare the data type of a variable before you can use it. This allows the Java compiler to catch type errors before the program even runs.' }
             ]
         },{
-            subheading: 'Dynamic Typing',
+            subheading: 'Primitive Types',
             content: [
-              { type: 'paragraph', value: 'Like Python, Ruby is <code>dynamically typed</code>, so you don\'t have to declare a variable\'s type. Ruby understands the type of the object automatically.' }
+              { type: 'paragraph', value: 'Java has eight <strong>primitive</strong> data types, which are the most basic building blocks. The most common are: <ul><li><code>int</code>: For 32-bit whole numbers.</li><li><code>double</code>: For 64-bit decimal numbers.</li><li><code>boolean</code>: For <code>true</code> or <code>false</code> values.</li><li><code>char</code>: For single 16-bit Unicode characters.</li></ul>' }
             ]
         },{
-            subheading: 'Common Types',
+            subheading: 'Object Types',
             content: [
-              { type: 'paragraph', value: 'Common types (which are actually classes in Ruby) are: <ul><li><code>String</code>: For text, like "Jane".</li><li><code>Integer</code>: For whole numbers.</li><li><code>Float</code>: For decimal numbers.</li><li><code>true</code> and <code>false</code>: Special objects representing boolean values.</li></ul>' }
+              { type: 'paragraph', value: 'Beyond primitives, everything else in Java is an <code>Object</code>. The most common object type for text is the <code>String</code> class. Note that <code>String</code> is capitalized because it is a class, not a primitive.' }
             ]
         }],
-        example: `first_name = "Jane"
-user_age = 28
-account_balance = 150.75
-is_active = true
+        example: `public class Variables {
+    public static void main(String[] args) {
+        // Primitive types
+        int age = 30;
+        double price = 19.99;
+        boolean isActive = true;
 
-puts first_name
-puts user_age
-# String interpolation is a clean way to embed variables inside a string
-puts "Balance: #{account_balance}"
-puts "Active? #{is_active}"`
+        // Object type
+        String name = "Alice";
+
+        System.out.println("Name: " + name);
+        System.out.println("Age: " + age);
+        System.out.println("Price: " + price);
+    }
+}`
     },
     'operators': {
         title: 'Operators',
         explanation: [{
-            subheading: 'Operators as Methods',
-            content: [
-              { type: 'paragraph', value: 'A unique aspect of Ruby is that most <code>operators are actually methods in disguise</code>. When you write <code>5 + 3</code>, you are really calling the <code>+</code> method on the Integer object \'5\' and passing \'3\' as the argument. This means classes can define their own behavior for these operators.' }
-            ]
-        },{
             subheading: 'Standard Operators',
             content: [
-              { type: 'paragraph', value: 'Ruby supports the standard operators you\'d expect: <ul><li><strong>Arithmetic:</strong> <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>**</code> (exponent), and <code>%</code> (modulus).</li><li><strong>Comparison:</strong> <code>==</code>, <code>!=</code>, <code>&gt;</code>, <code>&lt;</code>, returning <code>true</code> or <code>false</code>.</li><li><strong>Logical:</strong> <code>&&</code> (and), <code>||</code> (or), and <code>!</code> (not) for combining boolean expressions.</li></ul>' }
+              { type: 'paragraph', value: 'Java uses a standard set of operators that will be familiar if you\'ve used other C-like languages.' }
+            ]
+        },{
+            subheading: 'Arithmetic and Relational',
+            content: [
+              { type: 'paragraph', value: '<strong>Arithmetic operators</strong> include <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, and the remainder operator <code>%</code>. <strong>Relational operators</strong> like <code>==</code> (equal to), <code>!=</code> (not equal to), <code>&gt;</code>, and <code>&lt;</code> are used to compare values and result in a <code>boolean</code> (true or false) value.' }
+            ]
+        },{
+            subheading: 'Logical Operators',
+            content: [
+              { type: 'paragraph', value: '<strong>Logical operators</strong> are used to combine boolean expressions. The most common are <code>&&</code> (logical AND) and <code>||</code> (logical OR).' }
             ]
         }],
-        example: `num1 = 15
-num2 = 4
+        example: `public class Operators {
+    public static void main(String[] args) {
+        int a = 10;
+        int b = 4;
 
-# Arithmetic
-# In Ruby, dividing two integers results in an integer
-puts "num1 / num2 = #{num1 / num2}" # Result is 3
-puts "num1 % num2 = #{num1 % num2}" # Remainder is 3
+        // Arithmetic
+        System.out.println("a / b = " + (a / b)); // Integer division, result is 2
+        System.out.println("a % b = " + (a % b)); // Remainder, result is 2
 
-# Comparison
-puts "Is num1 < num2? #{num1 < num2}"
+        // Relational
+        System.out.println("Is a > b? " + (a > b)); // Prints true
 
-# Logical
-has_permission = true
-is_logged_in = true
-puts "Can access content? #{has_permission && is_logged_in}"`
+        // Logical
+        boolean hasLicense = true;
+        boolean isSober = true;
+        System.out.println("Can drive? " + (hasLicense && isSober)); // Prints true
+    }
+}`
     },
     'conditional-statements': {
         title: 'Conditional Statements',
         explanation: [{
-            subheading: 'Conditional Statements',
+            subheading: 'Making Decisions',
             content: [
-              { type: 'paragraph', value: 'Conditional statements let your program make decisions. In Ruby, the main structure is <code>if</code>, <code>elsif</code>, and <code>else</code>, which must be closed with an <code>end</code> keyword.' }
+              { type: 'paragraph', value: 'Conditional statements allow a program to execute different blocks of code based on certain conditions. Java uses the standard <code>if</code>, <code>else if</code>, and <code>else</code> keywords for this.' }
             ]
         },{
-            subheading: 'Modifier `if`',
+            subheading: 'If-Else Logic',
             content: [
-              { type: 'paragraph', value: 'Ruby also provides some elegant shortcuts for simple conditions. You can write a statement on a single line using a <code>modifier \'if\'</code>. For example: <code>puts "Welcome!" if user.is_admin?</code>.' }
-            ]
-        },{
-            subheading: '`unless` Keyword',
-            content: [
-              { type: 'paragraph', value: 'Another useful and readable conditional is <code>unless</code>, which is the opposite of \'if\'. The code block for \'unless\' runs only if the condition is <code>false</code>. This can make your code read more like natural English.' }
+              { type: 'paragraph', value: 'The program evaluates the boolean condition inside the <code>if</code> parentheses. If it is <code>true</code>, the code block that follows is executed. If it is <code>false</code>, the program checks the next <code>else if</code> condition, and so on. The final <code>else</code> block is a default that runs if none of the preceding conditions were true.' }
             ]
         }],
-        example: `temperature = 25
+        example: `public class Conditionals {
+    public static void main(String[] args) {
+        int score = 85;
 
-if temperature > 30
-  puts "It's hot outside."
-elsif temperature > 20
-  puts "It's a pleasant day."
-else
-  puts "It's a bit chilly."
-end
-
-# 'unless' is the opposite of 'if'
-is_raining = false
-puts "Go for a walk!" unless is_raining`
+        if (score >= 90) {
+            System.out.println("Grade: A");
+        } else if (score >= 80) {
+            System.out.println("Grade: B");
+        } else if (score >= 70) {
+            System.out.println("Grade: C");
+        } else {
+            System.out.println("Grade: F");
+        }
+    }
+}`
     },
     'user-input': {
       title: 'User Input',
       explanation: [
         {
-          subheading: 'Getting User Input',
+          subheading: 'Interactive Programs',
           content: [
-            { type: 'paragraph', value: 'For interactive programs, you need to get input from the user. Ruby\'s standard way to do this is with the <code>gets</code> method.' },
+            { type: 'paragraph', value: 'To get input from a user in a console application, Java provides the <code>Scanner</code> class, which is part of the <code>java.util</code> package.' },
           ]
         },
         {
-          subheading: '`gets.chomp`',
+          subheading: 'Using the `Scanner` Class',
           content: [
-            { type: 'paragraph', value: 'The <code>gets</code> method reads a line of text from the user, including the newline character that is created when the user presses Enter.' },
-            { type: 'paragraph', value: 'Because you usually don\'t want that newline character, it is very common to immediately call the <code>.chomp</code> method on the result. <code>gets.chomp</code> gives you just the user\'s text without the extra newline. Like Python, <code>gets</code> always returns a string, so you may need to convert it with methods like <code>.to_i</code> (to integer).' }
+            { type: 'paragraph', value: 'First, you must import the class with <code>import java.util.Scanner;</code>. Then, you create a <code>Scanner</code> object that reads from the standard input stream, <code>System.in</code>.' },
+            { type: 'paragraph', value: 'The `Scanner` class has many useful methods for reading different types of data, such as <code>nextLine()</code> to read a full line of text as a String, and <code>nextInt()</code> to read an integer. It\'s good practice to close the scanner object when you\'re finished with it to release system resources.' }
           ]
         }
       ],
-      example: `print "What is your name? " # print doesn't add a newline
-name = gets.chomp
-puts "Hello, #{name}!"
+      example: `import java.util.Scanner; // Import the Scanner class
 
-print "How old are you? "
-age_str = gets.chomp
-age_num = age_str.to_i
+public class UserInput {
+    public static void main(String[] args) {
+        // Create a Scanner object
+        Scanner scanner = new Scanner(System.in);
 
-puts "You will be #{age_num + 1} on your next birthday."`,
+        System.out.println("Enter your name:");
+        String name = scanner.nextLine(); // Read a full line of text
+
+        System.out.println("Enter your age:");
+        int age = scanner.nextInt(); // Read an integer
+
+        System.out.println("Hello, " + name + "! You are " + age + " years old.");
+
+        scanner.close(); // Close the scanner
+    }
+}`,
     },
     'loops': {
         title: 'Loops',
         explanation: [{
-            subheading: 'Iterators',
+            subheading: 'Repeating Code',
             content: [
-              { type: 'paragraph', value: 'While Ruby has traditional loops like \'while\', the more common and idiomatic way to repeat code is by using <code>iterators</code>. Iterators are methods that you call on objects (like an Array or a Range of numbers) to perform an action for each item.' }
+              { type: 'paragraph', value: 'Loops are used to execute a block of code repeatedly. Java has three main types of loops: the <code>for</code> loop, the <code>while</code> loop, and the enhanced <code>for-each</code> loop.' }
             ]
         },{
-            subheading: 'Blocks',
+            subheading: 'For and While Loops',
             content: [
-              { type: 'paragraph', value: 'You pass a <code>block</code> of code to these iterator methods. A block is a chunk of code enclosed in either <code>do...end</code> or curly braces <code>{}</code> that you can pass to a method.' }
+              { type: 'paragraph', value: 'The traditional <code>for</code> loop is great when you know how many times you want to iterate. The <code>while</code> loop is used to loop as long as a condition is true.' }
             ]
         },{
-            subheading: 'Common Iterators',
+            subheading: 'For-Each Loop',
             content: [
-              { type: 'paragraph', value: 'Common iterators include: <ul><li><code>.times</code>: Runs a block a specific number of times.</li><li><code>.each</code>: Runs a block for every element in a collection, like an array.</li></ul>This approach is often preferred because it\'s more expressive and less prone to errors than managing a loop counter manually.' }
+              { type: 'paragraph', value: 'The <code>for-each</code> loop is a cleaner, more readable way to iterate over every element in a collection, like an array or an ArrayList, without having to worry about an index variable.' }
             ]
         }],
-        example: `# The .times iterator
-3.times do |i|
-  # The |i| is the block variable, which holds the current loop number (0, 1, 2)
-  puts "This is loop number #{i + 1}"
-end
+        example: `public class Loops {
+    public static void main(String[] args) {
+        // Traditional for loop
+        for (int i = 0; i < 3; i++) {
+            System.out.println("i is " + i);
+        }
 
-puts "---"
+        System.out.println("---");
 
-# The .each iterator on an array
-fruits = ["apple", "banana", "cherry"]
-fruits.each do |fruit|
-  # The 'fruit' variable holds the current element from the array
-  puts "I love to eat #{fruit}s."
-end`
+        // For-each loop
+        String[] fruits = {"Apple", "Banana", "Cherry"};
+        for (String fruit : fruits) {
+            System.out.println("I like " + fruit);
+        }
+    }
+}`
     },
     'functions': {
         title: 'Functions (Methods)',
         explanation: [{
             subheading: 'Methods',
             content: [
-              { type: 'paragraph', value: 'In Ruby, functions are usually called <code>methods</code>. You define a method with the <code>def</code> keyword, followed by the method name and its parameters. The method definition is closed with the <code>end</code> keyword.' }
+              { type: 'paragraph', value: 'In Java, functions are called <code>methods</code>. Since Java is object-oriented, every method must belong to a class. Methods are used to break down code into smaller, reusable units.' }
             ]
         },{
-            subheading: 'Implicit Return',
+            subheading: 'Method Signature',
             content: [
-              { type: 'paragraph', value: 'A key feature of Ruby is <code>implicit return</code>. This means the result of the very last line of code evaluated in a method is automatically returned. You can use the \'return\' keyword to return early, but it\'s often not necessary for the final value.' }
-            ]
-        },{
-            subheading: 'Optional Parentheses',
-            content: [
-              { type: 'paragraph', value: 'Another common convention is that parentheses are often optional when calling a method, which can lead to very clean, readable code.' }
+              { type: 'paragraph', value: 'A method definition, or <code>signature</code>, includes: <ul><li>An access modifier (like <code>public</code>).</li><li>A return type (like <code>int</code>, or <code>void</code> if it returns nothing).</li><li>The method name.</li><li>A list of parameters with their types in parentheses.</li></ul>' }
             ]
         }],
-        example: `def say_hello(name)
-  # This is the last expression, so its value will be returned automatically
-  "Hello, #{name}!"
-end
+        example: `public class Methods {
+    // This is a method named 'add' that takes two int parameters
+    // and returns an int. It is static so we can call it without creating an object.
+    public static int add(int a, int b) {
+        return a + b;
+    }
 
-# Call the method and store its return value
-greeting = say_hello("Ruby Developer")
-puts greeting
-
-# You can also call it without parentheses
-puts say_hello "World"`
+    public static void main(String[] args) {
+        int result = add(5, 7); // Call the method
+        System.out.println("The result is: " + result);
+    }
+}`
     },
     'arrays-lists': {
-        title: 'Arrays',
+        title: 'Arrays & ArrayLists',
         explanation: [{
             subheading: 'Arrays',
             content: [
-              { type: 'paragraph', value: 'An <code>Array</code> in Ruby is an ordered collection of objects. They are very flexible: they can hold objects of different types (numbers, strings, etc.) and they are <code>dynamic</code>, meaning you can add and remove items, and the array will grow or shrink automatically. Arrays are created using square brackets <code>[]</code>.' }
+              { type: 'paragraph', value: 'An <code>array</code> in Java is a fixed-size container that holds a number of values of a single type. The length of an array is established when the array is created, and it cannot be changed afterwards.' }
             ]
         },{
-            subheading: 'Indexing and Methods',
+            subheading: 'ArrayLists',
             content: [
-              { type: 'paragraph', value: 'Items in an array are accessed by their <code>index</code>, which starts at 0. Ruby\'s Array class is incredibly rich with helpful methods. You can add an item to the end with <code>&lt;&lt;</code> (the shovel operator) or <code>.push()</code>, remove the last item with <code>.pop()</code>, sort the array with <code>.sort()</code>, and much more.' }
+              { type: 'paragraph', value: 'For a more flexible, dynamic collection, Java provides the <code>ArrayList</code> class from the Collections Framework. An <code>ArrayList</code> can grow and shrink in size as you add and remove elements, making it much more convenient for many situations. You must import it from <code>java.util.ArrayList</code>.' }
             ]
         }],
-        example: `my_array = [10, "hello", 3.14, true]
+        example: `import java.util.ArrayList;
 
-# Access an element by its index
-puts "The second element is: #{my_array[1]}"
+public class Collections {
+    public static void main(String[] args) {
+        // A fixed-size array
+        String[] carBrands = new String[3];
+        carBrands[0] = "Ford";
+        carBrands[1] = "Toyota";
+        carBrands[2] = "Honda";
 
-# Add an element to the end of the array
-my_array << "new item"
+        // A dynamic ArrayList
+        ArrayList<String> cities = new ArrayList<>();
+        cities.add("New York");
+        cities.add("London");
+        cities.add("Tokyo");
 
-# Iterate over the array and print each item
-my_array.each do |item|
-  puts "Item: #{item}"
-end`
+        System.out.println("First car brand: " + carBrands[0]);
+        System.out.println("Second city: " + cities.get(1));
+    }
+}`
     },
     'strings': {
         title: 'Strings',
         explanation: [{
-            subheading: 'Strings',
+            subheading: 'The `String` Class',
             content: [
-              { type: 'paragraph', value: '<code>Strings</code> are objects that represent a sequence of characters. A key feature in Ruby is that strings are <code>mutable</code>, meaning you can modify them after they\'ve been created.' }
-            ]
-        },{
-            subheading: 'Quotes and Interpolation',
-            content: [
-              { type: 'paragraph', value: 'You can create strings with single quotes (<code>\'\'</code>) or double quotes (<code>""</code>). Double quotes are more powerful because they allow for <code>string interpolation</code> (embedding expressions with <code>#{}</code>) and they interpret escape sequences like <code>\\n</code> for a new line.' }
+              { type: 'paragraph', value: 'In Java, text is handled by the built-in <code>String</code> class. Strings are objects, and they are <code>immutable</code>. This means that once a String object is created, its value cannot be changed. Any method that appears to modify a string, like <code>toUpperCase()</code>, actually returns a new String object with the modified content.' }
             ]
         },{
             subheading: 'String Methods',
             content: [
-              { type: 'paragraph', value: 'Ruby\'s \'String\' class provides a vast number of useful methods for manipulation, such as <code>.upcase</code>, <code>.reverse</code>, and <code>.include?</code>.' }
+              { type: 'paragraph', value: 'The <code>String</code> class is packed with useful methods for manipulation, such as <code>.length()</code> to get the number of characters, <code>.charAt()</code> to get the character at a specific index, and <code>.equals()</code> to safely compare the content of two strings.' }
             ]
         }],
-        example: `name = "Ruby"
+        example: `public class StringManipulation {
+    public static void main(String[] args) {
+        String greeting = "Hello, Java!";
 
-# String interpolation only works in double-quoted strings
-greeting = "Hello, #{name}!"
-puts greeting
-
-# Some useful string methods
-puts "Uppercase: #{greeting.upcase}"
-puts "Reversed: #{greeting.reverse}"
-puts "Does it include 'Ruby'? #{greeting.include?("Ruby")}"`
+        System.out.println("Length: " + greeting.length());
+        System.out.println("Uppercase: " + greeting.toUpperCase());
+        System.out.println("Does it start with 'Hello'? " + greeting.startsWith("Hello"));
+    }
+}`
     },
     'error-handling': {
-      title: 'Error Handling',
+      title: 'Error Handling (Exceptions)',
       explanation: [
         {
-          subheading: 'Rescuing Exceptions',
+          subheading: 'Exceptions',
           content: [
-            { type: 'paragraph', value: 'Like Python, Ruby uses exceptions to handle errors. When an error occurs, an exception is "raised". To handle these, you use a <code>begin...rescue</code> block, which is similar to `try...catch` in other languages.' },
+            { type: 'paragraph', value: 'Java has a robust error handling mechanism based on <code>exceptions</code>. An exception is an event that disrupts the normal flow of the program. To handle these, you use a <code>try-catch</code> block.' },
           ]
         },
         {
-          subheading: '`begin...rescue` Block',
+          subheading: '`try-catch-finally`',
           content: [
-            { type: 'paragraph', value: 'You place the code that might fail inside the <code>begin</code> block. If an exception is raised, the program immediately jumps to the <code>rescue</code> block. This prevents the program from crashing and allows you to handle the error, perhaps by logging it or showing a message to the user.' },
-            { type: 'paragraph', value: 'You can rescue specific types of errors, which is good practice. If you don\'t specify an error type, it will rescue any `StandardError`, which covers most common issues.' }
+            { type: 'paragraph', value: 'You place code that might throw an exception inside the <code>try</code> block. If an exception occurs, the Java runtime looks for a corresponding <code>catch</code> block that can handle that specific type of exception. This allows your program to recover gracefully instead of crashing.' },
+            { type: 'paragraph', value: 'An optional <code>finally</code> block can be added, which contains code that will always be executed, whether an exception was thrown or not. This is often used for cleanup tasks, like closing files.' }
           ]
         }
       ],
-      example: `begin
-  print "Enter a number: "
-  num1 = Integer(gets.chomp)
-  
-  print "Enter another number: "
-  num2 = Integer(gets.chomp)
-
-  result = num1 / num2
-  puts "Result: #{result}"
-# This block will run if the user enters non-numeric text OR if num2 is zero.
-rescue ArgumentError
-  puts "Invalid input. Please enter a valid number."
-rescue ZeroDivisionError
-  puts "Error: Cannot divide by zero."
-end`,
+      example: `public class ErrorHandling {
+    public static void main(String[] args) {
+        try {
+            int[] numbers = {1, 2, 3};
+            // This will cause an ArrayIndexOutOfBoundsException
+            System.out.println(numbers[5]);
+        } catch (ArrayIndexOutOfBoundsException e) {
+            // This block will execute because the exception occurred
+            System.out.println("Error: Tried to access an invalid array index.");
+            System.out.println("Exception message: " + e.getMessage());
+        } finally {
+            System.out.println("The 'try-catch' is finished.");
+        }
+    }
+}`,
     },
     'pointers-memory': {
-        title: 'Pointers & Memory (Object References)',
+        title: 'Pointers & Memory (References)',
         explanation: [{
+            subheading: 'Automatic Memory Management',
+            content: [
+              { type: 'paragraph', value: 'Java does not have explicit pointers like C or C++. Instead, it manages memory automatically using a process called <strong>garbage collection</strong>. You don\'t need to manually allocate and deallocate memory, which eliminates many common programming errors like memory leaks.' }
+            ]
+        },{
             subheading: 'Object References',
             content: [
-              { type: 'paragraph', value: 'Ruby handles memory management for you, so it does not have pointers in the way C does. Instead, every variable is a <code>reference</code> to an object.' }
-            ]
-        },{
-            subheading: 'References',
-            content: [
-              { type: 'paragraph', value: 'This means when you write <code>a = "hello"</code>, the variable \'a\' doesn\'t contain the string itself, but rather a reference (or pointer) to a String object in memory. If you then assign <code>b = a</code>, both \'a\' and \'b\' now refer to the <em>exact same</em> String object.' }
-            ]
-        },{
-            subheading: 'Mutable Objects',
-            content: [
-              { type: 'paragraph', value: 'Since many objects in Ruby (like Strings and Arrays) are <code>mutable</code>, modifying the object through one variable will be reflected in the other. You can see the unique ID of an object with the <code>.object_id</code> method to confirm if two variables are pointing to the same object.' }
+              { type: 'paragraph', value: 'When you create an object, the variable you use to store it is actually an <strong>object reference</strong>. This reference is like a pointer that points to the location of the object in memory (on the heap). When you assign one object variable to another, you are just copying the reference, not the object itself. Both variables will then point to the same object.' }
             ]
         }],
-        example: `# A mutable String object
-str_a = "hello"
-# str_b now points to the same object as str_a
-str_b = str_a
+        example: `public class References {
+    public static void main(String[] args) {
+        // 'sb1' is a reference to a new StringBuilder object
+        StringBuilder sb1 = new StringBuilder("Hello");
 
-# The '!' at the end of a method name is a convention indicating
-# that it modifies the object itself (a "destructive" method).
-str_b.upcase!
+        // 'sb2' is another reference that points to the *same* object as sb1
+        StringBuilder sb2 = sb1;
 
-puts "String A: #{str_a}" // The change is visible here too!
-puts "String B: #{str_b}"
-puts "Object ID of A: #{str_a.object_id}"
-puts "Object ID of B: #{str_b.object_id}" # The IDs are identical`
+        // Modify the object through the second reference
+        sb2.append(", World!");
+
+        // The change is visible through the first reference because they point to the same object
+        System.out.println(sb1); // Prints "Hello, World!"
+    }
+}`
     },
     'object-oriented-programming': {
         title: 'Object-Oriented Programming (Classes)',
         explanation: [{
             subheading: 'Object-Oriented Programming',
             content: [
-              { type: 'paragraph', value: 'Ruby is a purely <code>object-oriented</code> language. Every value is an object, and objects are created from a blueprint called a <code>class</code>. A class defines the data and behaviors of its objects.' }
+              { type: 'paragraph', value: 'Java is a cornerstone of <code>Object-Oriented Programming</code> (OOP). The core idea is to bundle data and the methods that operate on that data into a single unit called an <strong>object</strong>. The blueprint for creating objects is a <code>class</code>.' }
             ]
         },{
-            subheading: 'Classes',
+            subheading: 'Pillars of OOP',
             content: [
-              { type: 'paragraph', value: '<strong>Attributes:</strong> The data of an object is stored in <code>instance variables</code>, which always start with an <code>@</code> sign (e.g., <code>@name</code>).<br><strong>Behaviors:</strong> The behaviors are defined as <code>methods</code> inside the class.<br><strong>Constructor:</strong> The <code>initialize</code> method is a special method that acts as the constructor. It\'s called automatically when you create a new object with the <code>.new</code> method.' }
-            ]
-        },{
-            subheading: '`attr_accessor`',
-            content: [
-              { type: 'paragraph', value: 'Ruby provides helpful shortcuts like <code>attr_accessor</code> to automatically create methods for reading and writing instance variables, which keeps your class definitions clean.' }
+              { type: 'paragraph', value: 'Key principles of OOP in Java include: <ul><li><strong>Encapsulation:</strong> Hiding the internal state of an object and requiring all interaction to be performed through an object\'s methods. This is done with access modifiers like <code>private</code>.</li><li><strong>Inheritance:</strong> Allowing a new class to inherit properties and methods from an existing class.</li><li><strong>Polymorphism:</strong> Allowing an object to take on many forms, for example, by overriding methods from a parent class.</li></ul>' }
             ]
         }],
-        example: `class Greeter
-  # This is a shortcut that automatically creates a 'name' getter
-  # and a 'name=' setter method for the @name instance variable.
-  attr_accessor :name
+        example: `// This is the blueprint for a Dog object
+class Dog {
+    // private attribute (encapsulation)
+    private String name;
 
-  # The constructor
-  def initialize(name = "World")
-    @name = name
-  end
+    // This is the constructor
+    public Dog(String name) {
+        this.name = name;
+    }
 
-  # An instance method
-  def say_hi
-    puts "Hi, #{@name}!"
-  end
-end
+    // This is a public method
+    public void bark() {
+        System.out.println(this.name + " says: Woof!");
+    }
+}
 
-# Create a new Greeter object
-g = Greeter.new("Alice")
-g.say_hi
-
-# Use the 'name=' setter method created by attr_accessor
-g.name = "Bob"
-g.say_hi`
+public class Main {
+    public static void main(String[] args) {
+        // Create a new Dog object (an instance of the Dog class)
+        Dog myDog = new Dog("Buddy");
+        myDog.bark(); // Call a method on the object
+    }
+}`
     },
     'file-io': {
         title: 'File I/O',
         explanation: [{
             subheading: 'File I/O',
             content: [
-              { type: 'paragraph', value: 'Ruby provides a simple and safe way to work with files using the <code>File</code> class. The best practice is to use the <code>block form</code> of <code>File.open</code>.' }
+              { type: 'paragraph', value: 'Java\'s I/O (Input/Output) capabilities are located in the <code>java.io</code> package. A modern and convenient way to read and write files is by using the <code>Files</code> and <code>Paths</code> classes, introduced in Java 7.' }
             ]
         },{
-            subheading: 'Block Form',
+            subheading: '`try-with-resources`',
             content: [
-              { type: 'paragraph', value: 'When you pass a block of code (using <code>do...end</code> or <code>{}</code>) to <code>File.open</code>, Ruby guarantees that the file will be <strong>automatically closed</strong> for you when the block is finished. This is very safe and prevents common errors.' }
-            ]
-        },{
-            subheading: 'File Modes',
-            content: [
-              { type: 'paragraph', value: 'You provide <code>File.open</code> with a filename and a mode: <ul><li><code>\'r\'</code> to read from the file.</li><li><code>\'w\'</code> to write to the file (this will overwrite the existing file).</li><li><code>\'a\'</code> to append to the end of the file.</li></ul>' }
+              { type: 'paragraph', value: 'The best practice for working with resources like files is the <code>try-with-resources</code> statement. This automatically ensures that the file is closed correctly when you are done, even if errors occur, which prevents resource leaks. Any object that implements the <code>AutoCloseable</code> interface can be used in this statement.' }
             ]
         }],
-        example: `# Write to a file using a block
-File.open("example.txt", "w") do |file|
-  file.puts "Hello from Ruby!"
-  file.puts "This is a new line."
-end
-puts "Wrote to file."
+        example: `import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.List;
 
-# Read from the file, also using a block
-File.open("example.txt", "r") do |file|
-  puts "Read from file:"
-  # .each_line is a convenient way to read a file line by line
-  file.each_line do |line|
-    print line
-  end
-end`
+public class FileIO {
+    public static void main(String[] args) {
+        Path path = Paths.get("example.txt");
+
+        try {
+            // Write to a file
+            String content = "Hello from Java!\\nThis is a new line.";
+            Files.write(path, content.getBytes());
+            System.out.println("Successfully wrote to the file.");
+
+            // Read from a file
+            List<String> lines = Files.readAllLines(path);
+            System.out.println("Content read from file:");
+            for (String line : lines) {
+                System.out.println(line);
+            }
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+}`
     },
     'data-structures': {
-        title: 'Data Structures (Hashes)',
+        title: 'Data Structures (Collections)',
         explanation: [{
-            subheading: 'Hashes',
+            subheading: 'Java Collections Framework',
             content: [
-              { type: 'paragraph', value: 'Besides Arrays, the most important data structure in Ruby is the <code>Hash</code>. A Hash is a collection of <code>key-value pairs</code>, much like a dictionary in the real world. You use a unique key to look up its associated value.' }
+              { type: 'paragraph', value: 'Java has a rich and powerful <code>Collections Framework</code>, found in the <code>java.util</code> package, which provides numerous data structures for storing and manipulating groups of objects.' }
             ]
         },{
-            subheading: 'Symbols as Keys',
+            subheading: 'Key Interfaces',
             content: [
-              { type: 'paragraph', value: 'Hashes are created with curly braces <code>{}</code>. In modern Ruby, it\'s common to use <code>Symbols</code> as keys (e.g., <code>:name</code>). A Symbol is a lightweight, immutable identifier that is very efficient for use as a hash key. You access a value by providing its key in square brackets. Hashes are extremely versatile and are used everywhere in Ruby.' }
+              { type: 'paragraph', value: 'The most important interfaces are: <ul><li><code>List</code>: An ordered collection that allows duplicate elements. The most common implementation is <code>ArrayList</code>.</li><li><code>Set</code>: A collection that cannot contain duplicate elements. A common implementation is <code>HashSet</code>.</li><li><code>Map</code>: An object that maps keys to values. It cannot contain duplicate keys. A common implementation is <code>HashMap</code>.</li></ul>' }
             ]
         }],
-        example: `# Creating a hash with symbol keys (the modern syntax)
-person = {
-  name: "Alice",
-  age: 30,
-  city: "New York"
-}
+        example: `import java.util.HashMap;
+import java.util.Map;
 
-# Accessing a value using its symbol key
-puts "Name: #{person[:name]}"
+public class DataStructures {
+    public static void main(String[] args) {
+        // A HashMap stores key-value pairs
+        Map<String, Integer> studentScores = new HashMap<>();
 
-# Adding a new key-value pair
-person[:job] = "Developer"
+        // Add elements to the map
+        studentScores.put("Alice", 95);
+        studentScores.put("Bob", 82);
+        studentScores.put("Charlie", 95);
 
-# Iterating over a hash
-person.each do |key, value|
-  puts "#{key.to_s.capitalize}: #{value}"
-end`
+        // Access a value by its key
+        System.out.println("Alice's score: " + studentScores.get("Alice"));
+
+        // Iterate over the map
+        for (Map.Entry<String, Integer> entry : studentScores.entrySet()) {
+            System.out.println(entry.getKey() + ": " + entry.getValue());
+        }
+    }
+}`
     },
     'modules-libraries': {
-      title: 'Modules & Libraries',
+      title: 'Modules & Libraries (JARs & Maven)',
       explanation: [
         {
-          subheading: '`require` and `load`',
+          subheading: 'Packages',
           content: [
-            { type: 'paragraph', value: 'In Ruby, you use the <code>require</code> keyword to load another file. This is how you use both standard library modules and third-party libraries (called "gems"). Ruby keeps track of which files have been required, so it will only load a file once.' },
+            { type: 'paragraph', value: 'In Java, related classes and interfaces are grouped into <code>packages</code>. The <code>package</code> keyword at the top of a file specifies which package the class belongs to. To use a class from another package, you must <code>import</code> it.' },
           ]
         },
         {
-          subheading: 'Modules as Namespaces',
+          subheading: 'JAR Files',
           content: [
-            { type: 'paragraph', value: 'Ruby also has a <code>module</code> keyword. A module is a collection of methods and constants. One of its primary uses is as a <strong>namespace</strong>, allowing you to group related methods under a single name to prevent name collisions. The <code>Math</code> module in the standard library is a perfect example.' },
-            { type: 'paragraph', value: 'Another use for modules is as "mixins". You can <code>include</code> a module in a class, and that class will gain all the methods of the module. This is a powerful way to share behavior between different classes.' }
+            { type: 'paragraph', value: 'Libraries are typically distributed as <code>JAR</code> (Java Archive) files. A JAR file is a zip file containing the compiled <code>.class</code> files, metadata, and other resources. To use a library, you add its JAR file to your project\'s "classpath".' },
+          ]
+        },
+        {
+          subheading: 'Build Tools',
+          content: [
+            { type: 'paragraph', value: 'Modern Java projects almost always use a build automation and dependency management tool like <strong>Maven</strong> or <strong>Gradle</strong>. Instead of manually downloading JAR files, you declare your project\'s dependencies in a configuration file (like `pom.xml` for Maven), and the tool automatically downloads and manages the required libraries for you.' }
           ]
         }
       ],
-      example: `# Use 'require' to load a standard library module
-require 'json'
+      example: `// In a file named com/example/utils/StringUtils.java
+package com.example.utils;
 
-# Use a method from the JSON module to parse a string into a Hash
-my_hash = JSON.parse('{"name": "Alice", "age": 30}')
-puts my_hash["name"]
+public class StringUtils {
+    public static boolean isBlank(String str) {
+        return str == null || str.trim().isEmpty();
+    }
+}
 
-# Define a module to act as a namespace
-module MyGreeter
-  def self.say_hello(name)
-    "Hello, #{name}!"
-  end
-end
+// In a file named com/example/Main.java
+package com.example;
 
-puts MyGreeter.say_hello("World")`,
+// Import the class from the other package
+import com.example.utils.StringUtils;
+
+public class Main {
+    public static void main(String[] args) {
+        System.out.println(StringUtils.isBlank("  ")); // true
+    }
+}`,
     },
-    'algorithms': {
-        title: 'Algorithms (Enumerable)',
+     'algorithms': {
+        title: 'Algorithms (Collections)',
         explanation: [{
-            subheading: 'Enumerable Module',
+            subheading: 'Collections Framework',
             content: [
-              { type: 'paragraph', value: 'Ruby has a powerful module called <code>Enumerable</code> that is included in collection classes like Array and Hash. This module provides dozens of built-in methods for iteration, searching, sorting, and transforming data.' }
+              { type: 'paragraph', value: 'The Java <code>Collections Framework</code> includes a utility class named <code>Collections</code> (with an \'s\') that provides a number of static methods for performing common algorithms on collections, such as sorting and searching.' }
             ]
         },{
-            subheading: 'Enumerable Methods',
+            subheading: 'Sorting',
             content: [
-              { type: 'paragraph', value: 'The "Ruby way" to solve many algorithmic problems is to leverage these Enumerable methods rather than writing manual loops. For example, instead of writing a \'for\' loop to find an item, you can just use the <code>.find</code> method and give it a block of code that defines what you\'re looking for. This leads to code that is more declarative (you say <em>what</em> you want, not <em>how</em> to get it), more concise, and easier to read.' }
+              { type: 'paragraph', value: 'The <code>Collections.sort()</code> method provides an efficient, tuned implementation of a sorting algorithm (a variation of Merge Sort) that can be used to sort any <code>List</code>. Using these pre-built, optimized algorithms from the standard library is almost always better than implementing them yourself.' }
             ]
         }],
-        example: `numbers = [4, 8, 15, 16, 23, 42]
+        example: `import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
-# Find the first number that is greater than 20
-found = numbers.find { |n| n > 20 }
-puts "First number > 20: #{found}" #=> 23
+public class Algorithms {
+    public static void main(String[] args) {
+        List<Integer> numbers = new ArrayList<>();
+        numbers.add(64);
+        numbers.add(34);
+        numbers.add(25);
+        numbers.add(12);
 
-# Select all numbers that are even
-evens = numbers.select { |n| n.even? }
-puts "Even numbers: #{evens.inspect}" #=> [4, 8, 16, 42]
+        System.out.println("Unsorted list: " + numbers);
 
-# Check if *any* number is less than 5
-any_small = numbers.any? { |n| n < 5 }
-puts "Any numbers < 5? #{any_small}" #=> true`
+        // Use the sort algorithm from the Collections class
+        Collections.sort(numbers);
+
+        System.out.println("Sorted list: " + numbers);
+    }
+}`
     },
     'concurrency': {
         title: 'Concurrency (Threads)',
         explanation: [{
             subheading: 'Concurrency',
             content: [
-              { type: 'paragraph', value: '<code>Concurrency</code> is about having different parts of your program make progress at the same time. Ruby provides a <code>Thread</code> class for this purpose. A <code>thread</code> is a separate path of execution that can run a block of code concurrently with the rest of your program.' }
+              { type: 'paragraph', value: 'Java has had strong support for <code>concurrency</code> since its earliest versions. Concurrency allows multiple threads of execution to run seemingly at the same time, which is essential for building responsive and high-performance applications.' }
             ]
         },{
             subheading: 'Threads',
             content: [
-              { type: 'paragraph', value: 'This is very useful for tasks that involve waiting, like making a request over the internet. While one thread is waiting for the network response, another thread can continue doing other work.' }
+              { type: 'paragraph', value: 'A <code>Thread</code> is the basic unit of concurrency. You can create a new thread of execution by creating an instance of the <code>Thread</code> class and passing it a <code>Runnable</code> object. The <code>Runnable</code> contains the code that will be executed in the new thread.' }
             ]
         },{
-            subheading: 'Global VM Lock',
+            subheading: 'Synchronization',
             content: [
-              { type: 'paragraph', value: 'Like Python, standard Ruby has a Global VM Lock (GVL), which means only one thread can be executing Ruby code at any single moment. This makes threading ideal for I/O-bound tasks (where the program spends time waiting), but not for CPU-bound tasks (heavy calculations) that you want to run in parallel on a multi-core processor.' }
+              { type: 'paragraph', value: 'When multiple threads access shared data, you must carefully manage access to prevent errors. Java provides the <code>synchronized</code> keyword and other concurrency utilities in the <code>java.util.concurrent</code> package to help manage this complexity safely.' }
             ]
         }],
-        example: `puts "Main program started."
+        example: `public class Concurrency {
+    public static void main(String[] args) {
+        // Create a Runnable task
+        Runnable task = () -> {
+            String threadName = Thread.currentThread().getName();
+            System.out.println("Hello from " + threadName);
+        };
 
-# Create and run a new thread. The code inside the block will run concurrently.
-t1 = Thread.new do
-  puts "Thread 1: Starting task..."
-  sleep(1) # Simulate a task that involves waiting (like a network request)
-  puts "Thread 1: Finished."
-end
+        // Create a new thread with the task
+        Thread thread = new Thread(task);
+        thread.start(); // Start the new thread
 
-puts "Main program continues while the thread is running."
-
-# The .join method makes the main program wait here until the thread is complete.
-t1.join
-
-puts "Main program finished."`
+        System.out.println("Hello from the main thread!");
+    }
+}`
     },
     'networking': {
-        title: 'Networking (Net::HTTP)',
+        title: 'Networking (HTTP Client)',
         explanation: [{
-            subheading: 'Net::HTTP',
+            subheading: 'Networking',
             content: [
-              { type: 'paragraph', value: 'Ruby\'s standard library comes with built-in tools for networking. The primary library for making HTTP requests (the language of the web) is <code>Net::HTTP</code>.' }
+              { type: 'paragraph', value: 'Modern Java (since Java 11) includes a powerful, built-in <code>HttpClient</code> for making network requests. This is part of the <code>java.net.http</code> package and supports modern protocols like HTTP/2 and WebSockets.' }
             ]
         },{
-            subheading: 'HTTP Requests',
+            subheading: 'Asynchronous Requests',
             content: [
-              { type: 'paragraph', value: '<code>Net::HTTP</code> allows you to create client requests to communicate with web servers. You can use it to fetch web pages, interact with APIs, and more. While it\'s very powerful and always available, its API can be a bit detailed for simple requests. Because of this, many Ruby developers use third-party libraries (gems) like \'HTTParty\' or \'Faraday\' that provide a simpler interface for common networking tasks.' }
+              { type: 'paragraph', value: 'The new HTTP client is designed to be easy to use and supports both synchronous (blocking) and asynchronous (non-blocking) programming models. This makes it suitable for a wide range of applications, from simple command-line tools to high-performance microservices.' }
             ]
         }],
-        example: `require 'net/http'
-require 'json'
-require 'uri'
+        example: `import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
 
-# Create a URI object from the URL string
-uri = URI.parse('https://api.publicapis.org/random')
+public class Networking {
+    public static void main(String[] args) {
+        // Create an HttpClient
+        HttpClient client = HttpClient.newHttpClient();
 
-begin
-  # Make the HTTP GET request and get the response
-  response = Net::HTTP.get_response(uri)
+        // Create an HttpRequest
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create("https://api.publicapis.org/random"))
+                .build();
 
-  # Check if the request was successful
-  if response.is_a?(Net::HTTPSuccess)
-    # Parse the JSON response body into a Ruby Hash
-    data = JSON.parse(response.body)
-    api_name = data['entries'][0]['API']
-    puts "Successfully fetched data. Random API found: #{api_name}"
-  else
-    puts "Request failed with status: #{response.code}"
-  end
-rescue => e
-  puts "An error occurred: #{e.message}"
-end`
+        try {
+            // Send the request and get the response
+            HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+            System.out.println("Status Code: " + response.statusCode());
+            System.out.println("Response Body: " + response.body());
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}`
     },
     'advanced-language-features': {
-        title: 'Advanced Features (Blocks, Procs, Lambdas)',
+        title: 'Advanced Features (Streams & Lambdas)',
         explanation: [{
-            subheading: 'Blocks',
+            subheading: 'Streams API',
             content: [
-              { type: 'paragraph', value: 'One of Ruby\'s most powerful and distinctive features is its use of <code>blocks</code>. A block is a piece of code that can be passed to a method. The method can then "yield" control to the block, executing it at a specific point. This is the mechanism that powers all of Ruby\'s iterators like <code>.each</code> and <code>.times</code>.' }
+              { type: 'paragraph', value: 'Java 8 introduced the <code>Streams API</code>, which provides a powerful, functional-style way to process collections of data. A stream is a sequence of elements that you can operate on.' }
             ]
         },{
-            subheading: 'Procs and Lambdas',
+            subheading: 'Lambdas',
             content: [
-              { type: 'paragraph', value: 'Blocks are not objects themselves, but they can be converted into objects called <code>Procs</code> or <code>lambdas</code>. These are a type of <code>closure</code>, which means they are functions that can be stored in variables and passed around, all while remembering the environment in which they were created. This enables a powerful functional programming style and is a key part of what makes Ruby so flexible.' }
+              { type: 'paragraph', value: 'Streams are often used with <code>lambda expressions</code>, which are anonymous functions that you can use to implement an interface with a single method. Together, streams and lambdas allow you to write very concise and expressive code for filtering, mapping, and reducing data, similar to features in functional programming languages.' }
             ]
         }],
-        example: `# A method that accepts a block
-def my_method
-  puts "Entering the method"
-  yield # This keyword executes the block that was passed in
-  puts "Exiting the method"
-end
+        example: `import java.util.Arrays;
+import java.util.List;
+import java.util.stream.Collectors;
 
-# Calling the method and passing it a block using 'do...end'
-my_method do
-  puts "This is the code inside the block!"
-end
+public class Streams {
+    public static void main(String[] args) {
+        List<String> words = Arrays.asList("apple", "banana", "cherry", "apricot");
 
-puts "---"
+        // Use a stream to process the list
+        List<String> longWordsInUppercase = words.stream() // 1. Create a stream
+            .filter(s -> s.length() > 5) // 2. Filter for words longer than 5 chars
+            .map(String::toUpperCase) // 3. Transform each word to uppercase
+            .collect(Collectors.toList()); // 4. Collect the results into a new list
 
-# Storing a block in a variable as a Proc object
-my_proc = Proc.new { |name| puts "Hello, #{name}!" }
-
-# Calling the Proc object later
-my_proc.call("Proc")`
+        System.out.println(longWordsInUppercase); // [BANANA, APRICOT]
+    }
+}`
     },
     'metaprogramming': {
-      title: 'Metaprogramming',
+      title: 'Metaprogramming (Reflection)',
       explanation: [
         {
           subheading: 'What is Metaprogramming?',
           content: [
-            { type: 'paragraph', value: 'Ruby is famous for its powerful <code>metaprogramming</code> capabilities, which allow you to write code that dynamically defines or modifies other code at runtime.' },
+            { type: 'paragraph', value: '<code>Metaprogramming</code> is the ability of a program to inspect and modify its own structure and behavior at runtime. In Java, this is primarily achieved through the <strong>Reflection API</strong>.' },
           ]
         },
         {
-          subheading: '`define_method`',
+          subheading: 'Reflection API',
           content: [
-            { type: 'paragraph', value: 'A classic example is using <code>define_method</code>. This is a method that allows you to create other methods dynamically. Instead of writing out each method definition by hand, you can loop through a list of names and create them on the fly.' },
-            { type: 'paragraph', value: 'This is a core technique used in many Ruby frameworks, like Ruby on Rails, to create expressive and concise APIs. It\'s a very advanced topic but showcases the extreme flexibility of the language.' }
+            { type: 'paragraph', value: 'Reflection allows you to inspect classes, interfaces, fields, and methods at runtime, without knowing their names at compile time. You can instantiate new objects, invoke methods, and get or set field values dynamically.' },
+            { type: 'paragraph', value: 'It is a very powerful feature but should be used with caution, as it can be slower than direct code and can break encapsulation. It is commonly used in frameworks for tasks like dependency injection, serialization, and creating testing tools.' }
           ]
         }
       ],
-      example: `class DynamicGreeter
-  def initialize
-    @greetings = {
-      english: "Hello",
-      spanish: "Hola",
-      french: "Bonjour"
+      example: `import java.lang.reflect.Method;
+
+class Greeter {
+    public void sayHello() {
+        System.out.println("Hello, Reflection!");
     }
-  end
+}
 
-  # Use metaprogramming to create methods dynamically
-  @greetings.each do |language, greeting_text|
-    define_method("greet_in_#{language}") do |name|
-      "#{greeting_text}, #{name}!"
-    end
-  end
-end
+public class Metaprogramming {
+    public static void main(String[] args) {
+        try {
+            // Get the Class object for Greeter
+            Class<?> greeterClass = Greeter.class;
+            // Create a new instance of the Greeter class
+            Object greeterInstance = greeterClass.getDeclaredConstructor().newInstance();
 
-greeter = DynamicGreeter.new
+            // Get the method named "sayHello"
+            Method sayHelloMethod = greeterClass.getMethod("sayHello");
 
-# These methods were created at runtime!
-puts greeter.greet_in_english("Alice")
-puts greeter.greet_in_spanish("Bob")`,
+            // Invoke the method on the instance we created
+            sayHelloMethod.invoke(greeterInstance);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}`,
     },
   },
   rust: {
