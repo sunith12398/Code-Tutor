@@ -1507,7 +1507,7 @@ say_hello()`,
       explanation: [{
           subheading: 'Hello, World!',
           content: [
-            { type: 'paragraph', value: 'C++ is a powerful language that builds upon C. Its "Hello, World!" program uses the C++ standard library\'s stream-based input/output, which you access by including <code>&lt;iostream&gt;</code>.' }
+            { type: 'paragraph', value: 'C++ is a powerful language that builds upon C. Its "Hello, World!" program uses the C++ standard library\'s stream-based input/output, which you access by including <code><iostream></code>.' }
           ]
       },{
           subheading: 'Standard Output Stream',
