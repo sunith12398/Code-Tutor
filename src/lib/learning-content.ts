@@ -775,10 +775,10 @@ int main() {
         example: `// NOTE: This is a simplified client example and requires a server to connect to.
 // It may not compile without specific socket libraries depending on the OS.
 #include <stdio.h>
+#include <string.h>
+#include <unistd.h>
 #include <sys/socket.h>
 #include <arpa/inet.h>
-#include <unistd.h>
-#include <string.h>
 #define PORT 8080
 
 int main() {
@@ -2833,6 +2833,7 @@ public class Algorithms {
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.io.IOException;
 
 public class Networking {
     public static void main(String[] args) {
@@ -2849,7 +2850,7 @@ public class Networking {
             HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
             System.out.println("Status Code: " + response.statusCode());
             System.out.println("Response Body: " + response.body());
-        } catch (Exception e) {
+        } catch (IOException | InterruptedException e) {
             e.printStackTrace();
         }
     }
