@@ -37,8 +37,11 @@ export function LanguageCard({ lang }: LanguageCardProps) {
         </CardContent>
         <CardFooter className="flex flex-col items-start gap-2">
             <div className="w-full">
-                <p className="text-sm text-muted-foreground mb-2">Progress</p>
-                <Progress value={5} className="w-full h-2" />
+                <div className="flex justify-between items-center mb-2">
+                    <p className="text-sm text-muted-foreground">Progress</p>
+                    <p className="text-sm font-medium text-foreground">0%</p>
+                </div>
+                <Progress value={0} className="w-full h-2" />
             </div>
         </CardFooter>
       </Card>
