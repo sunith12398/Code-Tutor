@@ -1507,7 +1507,7 @@ say_hello()`,
       explanation: [{
           subheading: 'Hello, World!',
           content: [
-            { type: 'paragraph', value: 'C++ is a powerful language that builds upon C. Its "Hello, World!" program uses the C++ standard library\'s stream-based input/output, which you access by including <code><iostream></code>.' }
+            { type: 'paragraph', value: 'C++ is a powerful language that builds upon C. Its "Hello, World!" program uses the C++ standard library\'s stream-based input/output, which you access by including <code>&lt;iostream&gt;</code>.' }
           ]
       },{
           subheading: 'Standard Output Stream',
@@ -2829,11 +2829,11 @@ public class Algorithms {
               { type: 'paragraph', value: 'The new HTTP client is designed to be easy to use and supports both synchronous (blocking) and asynchronous (non-blocking) programming models. This makes it suitable for a wide range of applications, from simple command-line tools to high-performance microservices.' }
             ]
         }],
-        example: `import java.net.URI;
+        example: `import java.io.IOException;
+import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
-import java.io.IOException;
 
 public class Networking {
     public static void main(String[] args) {
