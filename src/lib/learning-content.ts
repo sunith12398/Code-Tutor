@@ -931,7 +931,7 @@ is_student = True
 
 print(name)
 print(age)
-print(f"The price is \\${price}") // An f-string lets you embed variables in text
+print(f"The price is \\${price}") # An f-string lets you embed variables in text
 print(f"Is a student? {is_student}")`,
     },
      'operators': {
@@ -1184,9 +1184,9 @@ list_b = list_a  # Both variables refer to the SAME list object
 # Modify the object through the second reference
 list_b.append(4)
 
-print(f"List A: {list_a}") // The change is visible here too!
+print(f"List A: {list_a}") # The change is visible here too!
 print(f"List B: {list_b}")
-print(f"ID of A: {id(list_a)}, ID of B: {id(list_b)}") // They have the same ID
+print(f"ID of A: {id(list_a)}, ID of B: {id(list_b)}") # They have the same ID
 
 # Immutable object (integer)
 num_a = 10
@@ -1195,9 +1195,9 @@ num_b = num_a # Both refer to the object '10'
 # This does NOT change the original '10'. It makes 'num_b' refer to a new object '20'.
 num_b = 20
 
-print(f"Num A: {num_a}") // Unchanged
+print(f"Num A: {num_a}") # Unchanged
 print(f"Num B: {num_b}")
-print(f"ID of A: {id(num_a)}, ID of B: {id(num_b)}") // They now have different IDs`
+print(f"ID of A: {id(num_a)}, ID of B: {id(num_b)}") # They now have different IDs`
     },
     'object-oriented-programming': {
         title: 'Object-Oriented Programming (Classes)',
@@ -1344,7 +1344,7 @@ print(f"The square root of 16 is: {sqrt(16)}")`,
     for i, value in enumerate(data_list):
         if value == target:
             return i  # Found it! Return the index.
-    return None // Looped through the whole list and didn't find it.
+    return None # Looped through the whole list and didn't find it.
 
 my_list = [10, 20, 80, 30, 60, 50]
 target_value = 30
@@ -1379,7 +1379,7 @@ import time
 
 def task(name, delay):
     print(f"Thread {name}: starting its task.")
-    time.sleep(delay) // Simulate a task that takes time, like a download
+    time.sleep(delay) # Simulate a task that takes time, like a download
     print(f"Thread {name}: finishing.")
 
 # Create two thread objects, telling each which function to run
@@ -3405,7 +3405,7 @@ fn main() {
           ]
         }
       ],
-      example: `// Bring the \`HashMap\` data structure from the standard library's \`collections\` module into scope.
+      example: `// Bring the HashMap data structure from the standard library's collections module into scope.
 use std::collections::HashMap;
 
 mod my_module {
