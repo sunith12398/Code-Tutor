@@ -7,7 +7,7 @@ import { Header } from "@/components/layout/header";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Maximize, Play, Loader2, Minimize, XCircle, Copy } from "lucide-react";
+import { Maximize, Play, Loader2, Minimize, XCircle, Copy, Code, Terminal } from "lucide-react";
 import { MonacoEditor, MonacoEditorRef } from "@/components/monaco-editor";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { useToast } from "@/hooks/use-toast";
@@ -98,15 +98,13 @@ export default function CodingPageContent() {
   const [aiGeneratedCode, setAiGeneratedCode] = useState<string | null>(null);
   const [isLoadingAi, setIsLoadingAi] = useState(false);
   const [aiPanelWidth, setAiPanelWidth] = useState(33); // Initial width in percentage
-  const [editorPanelHeight, setEditorPanelHeight] = useState(70); // Initial height in percentage
+  const [activeTab, setActiveTab] = useState<'editor' | 'output'>('editor');
   const isResizingHorizontally = useRef(false);
-  const isResizingVertically = useRef(false);
   
   const { toast } = useToast();
   const editorRef = useRef<MonacoEditorRef>(null);
   const fullscreenContainerRef = useRef<HTMLDivElement>(null);
   const mainContainerRef = useRef<HTMLDivElement>(null);
-  const codePanelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const langFromURL = searchParams.get('lang') as LanguageKey;
@@ -121,11 +119,13 @@ export default function CodingPageContent() {
     setSelectedLanguage(lang);
     setCode(defaultCode[lang]);
     setOutput("");
+    setActiveTab("editor");
   };
 
   const handleRunCode = async () => {
     setIsExecuting(true);
     setOutput('');
+    setActiveTab('output');
 
     // Simulate execution
     setTimeout(() => {
@@ -203,6 +203,7 @@ export default function CodingPageContent() {
   const handleLoadCode = () => {
     if(aiGeneratedCode) {
         setCode(aiGeneratedCode);
+        setActiveTab('editor');
         toast({ title: "Code loaded into editor." });
     }
   }
@@ -222,16 +223,8 @@ export default function CodingPageContent() {
     document.body.style.userSelect = 'none';
   }, []);
 
-  const startResizingVertical = useCallback((e: React.MouseEvent) => {
-    isResizingVertically.current = true;
-    e.preventDefault();
-    document.body.style.cursor = 'row-resize';
-    document.body.style.userSelect = 'none';
-  }, []);
-
   const stopResizing = useCallback(() => {
     isResizingHorizontally.current = false;
-    isResizingVertically.current = false;
     document.body.style.cursor = 'default';
     document.body.style.userSelect = 'auto';
   }, []);
@@ -244,15 +237,6 @@ export default function CodingPageContent() {
       const maxWidth = 60; // %
       if (newWidth > minWidth && newWidth < maxWidth) {
         setAiPanelWidth(newWidth);
-      }
-    }
-    if (isResizingVertically.current && codePanelRef.current) {
-      const containerRect = codePanelRef.current.getBoundingClientRect();
-      const newHeight = ((e.clientY - containerRect.top) / containerRect.height) * 100;
-      const minHeight = 20; // %
-      const maxHeight = 80; // %
-      if (newHeight > minHeight && newHeight < maxHeight) {
-        setEditorPanelHeight(newHeight);
       }
     }
   }, []);
@@ -296,7 +280,32 @@ export default function CodingPageContent() {
           <div className="flex flex-col h-full flex-1" ref={fullscreenContainerRef}>
             <Card className="flex-1 flex flex-col bg-[#1e1e1e] rounded-lg">
                 <div className="bg-[#1e1e1e] p-2 flex justify-between items-center text-white rounded-t-lg border-b border-gray-700">
-                    <h3 className="text-sm font-semibold px-2">Code Editor</h3>
+                    <div className="flex items-center gap-1">
+                        <Button 
+                            variant={activeTab === 'editor' ? 'secondary' : 'ghost'} 
+                            size="sm"
+                            className={cn(
+                                "h-8 text-xs px-3",
+                                activeTab === 'editor' ? "bg-white/10 text-white" : "text-gray-400 hover:bg-white/5 hover:text-white"
+                            )}
+                            onClick={() => setActiveTab('editor')}
+                        >
+                            <Code className="mr-2 h-4 w-4" />
+                            Editor
+                        </Button>
+                        <Button 
+                            variant={activeTab === 'output' ? 'secondary' : 'ghost'} 
+                            size="sm"
+                            className={cn(
+                                "h-8 text-xs px-3",
+                                activeTab === 'output' ? "bg-white/10 text-white" : "text-gray-400 hover:bg-white/5 hover:text-white"
+                            )}
+                            onClick={() => setActiveTab('output')}
+                        >
+                            <Terminal className="mr-2 h-4 w-4" />
+                            Output
+                        </Button>
+                    </div>
                     <div className="flex items-center gap-2">
                         <Select onValueChange={(value) => handleLanguageChange(value as LanguageKey)} value={selectedLanguage}>
                           <SelectTrigger className="w-32 h-8 bg-[#2d2d2d] border-[#2d2d2d] text-white focus:ring-white/50 text-xs">
@@ -343,8 +352,8 @@ export default function CodingPageContent() {
                         </Tooltip>
                     </div>
                 </div>
-              <div ref={codePanelRef} className="flex-1 relative flex flex-col" style={{minHeight: 0}}>
-                <div style={{ height: `${editorPanelHeight}%` }} className="relative">
+              <div className="flex-1 relative" style={{minHeight: 0}}>
+                <div className={cn("h-full", activeTab !== 'editor' && "hidden")}>
                   <MonacoEditor 
                       ref={editorRef}
                       language={selectedLanguage}
@@ -356,16 +365,7 @@ export default function CodingPageContent() {
                       }}
                   />
                 </div>
-                <div
-                  className="h-2 cursor-row-resize flex items-center justify-center group relative bg-[#1e1e1e]"
-                  onMouseDown={startResizingVertical}
-                >
-                  <div className={cn(
-                    "h-0.5 w-full bg-gray-700 group-hover:bg-primary transition-colors",
-                    isResizingVertically.current && "bg-primary"
-                  )} />
-                </div>
-                <div className="flex-1 flex flex-col bg-[#1e1e1e] text-white rounded-b-lg">
+                <div className={cn("h-full flex flex-col text-white", activeTab !== 'output' && "hidden")}>
                     <div className="p-2 border-b border-gray-700 flex justify-between items-center">
                         <h3 className="text-sm font-semibold">Output</h3>
                          <Button variant="ghost" size="sm" onClick={() => setOutput("")} className="text-white hover:bg-white/10 h-7">
@@ -389,3 +389,4 @@ export default function CodingPageContent() {
     </TooltipProvider>
   );
 }
+ 
