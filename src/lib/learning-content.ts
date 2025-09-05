@@ -106,7 +106,7 @@ int main() {
         {
             subheading: 'Assigning a Value',
             content: [
-              { type: 'paragraph', value: 'After declaring a variable, you can give it a value using the assignment operator, which is the equals sign (<code>=</code>). For example: <code>age = 30;</code>. It\'s very common to declare and assign a value in a single step, which is called initialization:'},
+              { type: 'paragraph', value: 'After declaring a variable, you can give it a value using the assignment operator, which is the equals sign (<code>=</code>). For example: code>age = 30;</code>. It\'s very common to declare and assign a value in a single step, which is called initialization:'},
               { type: 'code', value: 'int age = 30;'}
             ]
         },
@@ -1806,7 +1806,7 @@ int main() {
         {
           subheading: '`try...catch` Block',
           content: [
-            { type: 'paragraph', value: 'To handle exceptions, you place the code that might cause an error in a <code>try</code> block. You follow it with one or more <code>catch</code> blocks. If an exception is thrown inside the `try` block, the program looks for a `catch` block that matches the type of exception thrown. If found, the code inside that `catch` block is executed.' },
+            { type: 'paragraph', value: 'To handle exceptions, you place the code that might cause an error in a <code>try</code> block. You follow it with one or more <code>catch</code> blocks. If an exception is thrown inside the `try` block, the program looks for a <code>catch</code> block that matches the type of exception thrown. If found, the code inside that `catch` block is executed.' },
             { type: 'paragraph', value: 'This system allows for a clean separation of normal code from error-handling code. Many standard library components, like `std::vector::at()`, will throw exceptions on errors (like accessing an index that is out of bounds).' }
           ]
         }
@@ -3406,7 +3406,7 @@ fn main() {
           ]
         }
       ],
-      example: `// Bring the HashMap data structure from the standard library's collections module into scope.
+      example: `// Bring the 'HashMap' data structure from the standard library's 'collections' module into scope.
 use std::collections::HashMap;
 
 mod my_module {
