@@ -7,7 +7,7 @@ import { Header } from "@/components/layout/header";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Maximize, Send, Code, Play, CodeXml, Loader2, Minimize, XCircle, Copy } from "lucide-react";
+import { Maximize, Play, Loader2, Minimize, XCircle, Copy } from "lucide-react";
 import { MonacoEditor, MonacoEditorRef } from "@/components/monaco-editor";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { useToast } from "@/hooks/use-toast";
@@ -91,7 +91,6 @@ export default function CodingPageContent() {
   const [code, setCode] = useState(initialCode ? decodeURIComponent(initialCode) : defaultCode[initialLanguage || "cpp"]);
   const [output, setOutput] = useState("");
   const [isExecuting, setIsExecuting] = useState(false);
-  const [viewMode, setViewMode] = useState<'editor' | 'output'>('editor');
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
     { role: 'model', content: "Ask me a question about your code or a general programming concept." }
@@ -99,12 +98,15 @@ export default function CodingPageContent() {
   const [aiGeneratedCode, setAiGeneratedCode] = useState<string | null>(null);
   const [isLoadingAi, setIsLoadingAi] = useState(false);
   const [aiPanelWidth, setAiPanelWidth] = useState(33); // Initial width in percentage
-  const isResizing = useRef(false);
+  const [editorPanelHeight, setEditorPanelHeight] = useState(70); // Initial height in percentage
+  const isResizingHorizontally = useRef(false);
+  const isResizingVertically = useRef(false);
   
   const { toast } = useToast();
   const editorRef = useRef<MonacoEditorRef>(null);
   const fullscreenContainerRef = useRef<HTMLDivElement>(null);
   const mainContainerRef = useRef<HTMLDivElement>(null);
+  const codePanelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const langFromURL = searchParams.get('lang') as LanguageKey;
@@ -124,7 +126,6 @@ export default function CodingPageContent() {
   const handleRunCode = async () => {
     setIsExecuting(true);
     setOutput('');
-    setViewMode('output');
 
     // Simulate execution
     setTimeout(() => {
@@ -214,27 +215,44 @@ export default function CodingPageContent() {
     return () => document.removeEventListener('fullscreenchange', onFullscreenChange);
   }, []);
 
-  const startResizing = useCallback((e: React.MouseEvent) => {
-    isResizing.current = true;
+  const startResizingHorizontal = useCallback((e: React.MouseEvent) => {
+    isResizingHorizontally.current = true;
     e.preventDefault();
     document.body.style.cursor = 'col-resize';
     document.body.style.userSelect = 'none';
   }, []);
 
+  const startResizingVertical = useCallback((e: React.MouseEvent) => {
+    isResizingVertically.current = true;
+    e.preventDefault();
+    document.body.style.cursor = 'row-resize';
+    document.body.style.userSelect = 'none';
+  }, []);
+
   const stopResizing = useCallback(() => {
-    isResizing.current = false;
+    isResizingHorizontally.current = false;
+    isResizingVertically.current = false;
     document.body.style.cursor = 'default';
     document.body.style.userSelect = 'auto';
   }, []);
 
   const resize = useCallback((e: MouseEvent) => {
-    if (isResizing.current && mainContainerRef.current) {
+    if (isResizingHorizontally.current && mainContainerRef.current) {
       const containerRect = mainContainerRef.current.getBoundingClientRect();
       const newWidth = ((e.clientX - containerRect.left) / containerRect.width) * 100;
       const minWidth = 25; // %
       const maxWidth = 60; // %
       if (newWidth > minWidth && newWidth < maxWidth) {
         setAiPanelWidth(newWidth);
+      }
+    }
+    if (isResizingVertically.current && codePanelRef.current) {
+      const containerRect = codePanelRef.current.getBoundingClientRect();
+      const newHeight = ((e.clientY - containerRect.top) / containerRect.height) * 100;
+      const minHeight = 20; // %
+      const maxHeight = 80; // %
+      if (newHeight > minHeight && newHeight < maxHeight) {
+        setEditorPanelHeight(newHeight);
       }
     }
   }, []);
@@ -247,7 +265,6 @@ export default function CodingPageContent() {
       window.removeEventListener('mouseup', stopResizing);
     };
   }, [resize, stopResizing]);
-
 
   return (
     <TooltipProvider>
@@ -267,108 +284,102 @@ export default function CodingPageContent() {
           
           <div
             className="w-2 cursor-col-resize flex items-center justify-center group relative -ml-2 -mr-2"
-            onMouseDown={startResizing}
+            onMouseDown={startResizingHorizontal}
           >
              <div className={cn(
                "w-0.5 h-full bg-border group-hover:bg-primary transition-colors",
-               isResizing.current && "bg-primary"
+               isResizingHorizontally.current && "bg-primary"
              )} />
           </div>
 
           {/* Coding Environment */}
           <div className="flex flex-col h-full flex-1" ref={fullscreenContainerRef}>
             <Card className="flex-1 flex flex-col bg-[#1e1e1e] rounded-lg">
-              <div className="flex-1 relative flex flex-col" style={{minHeight: 0}}>
-                <div className="bg-[#1e1e1e] p-2 flex justify-between items-center text-white rounded-t-lg">
-                      <div className="flex items-center gap-2">
-                         <div className="flex items-center gap-2 p-1 bg-[#2d2d2d] rounded-md">
-                            <Button variant={viewMode === 'editor' ? 'secondary' : 'ghost'} size="sm" onClick={() => setViewMode('editor')} className={cn("text-white h-7 px-3 text-xs", viewMode === 'editor' ? 'bg-white/10' : 'hover:bg-white/10')}>
-                                <Code className="mr-2 h-4 w-4"/> Editor
-                            </Button>
-                            <Button variant={viewMode === 'output' ? 'secondary' : 'ghost'} size="sm" onClick={() => setViewMode('output')} className={cn("text-white h-7 px-3 text-xs", viewMode === 'output' ? 'bg-white/10' : 'hover:bg-white/10')}>
-                                <Play className="mr-2 h-4 w-4"/> Output
-                            </Button>
-                          </div>
-                      </div>
-
-                      <div className="flex items-center gap-2">
-                          <Select onValueChange={(value) => handleLanguageChange(value as LanguageKey)} value={selectedLanguage}>
-                            <SelectTrigger className="w-32 h-8 bg-[#2d2d2d] border-[#2d2d2d] text-white focus:ring-white/50 text-xs">
-                                <SelectValue placeholder="Language" />
-                            </SelectTrigger>
-                            <SelectContent className="bg-[#1e1e1e] text-white border-gray-700">
-                                {languages.map((lang) => (
-                                <SelectItem key={lang.value} value={lang.value} className="focus:bg-white/10 focus:text-white">
-                                    {lang.label}
-                                </SelectItem>
-                                ))}
-                            </SelectContent>
-                          </Select>
-                          <Tooltip>
-                              <TooltipTrigger asChild>
-                                  <Button variant="ghost" size="icon" className="text-white hover:bg-white/10 h-8 w-8" onClick={handleCopyCode}>
-                                    <Copy className="h-4 w-4" />
-                                  </Button>
-                              </TooltipTrigger>
-                              <TooltipContent>
-                                  <p>Copy Code</p>
-                              </TooltipContent>
-                          </Tooltip>
-                           <Tooltip>
-                              <TooltipTrigger asChild>
-                                  <Button variant="secondary" size="sm" className="bg-green-500 text-white hover:bg-green-600 h-8 px-3" onClick={handleRunCode} disabled={isExecuting}>
-                                    {isExecuting ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Play className="mr-2 h-4 w-4" />}
-                                    Run
-                                  </Button>
-                              </TooltipTrigger>
-                              <TooltipContent>
-                                  <p>Run Code</p>
-                              </TooltipContent>
-                          </Tooltip>
-                          <Tooltip>
-                              <TooltipTrigger asChild>
-                                  <Button variant="ghost" size="icon" className="text-white hover:bg-white/10" onClick={handleToggleFullscreen}>
-                                    {isFullscreen ? <Minimize className="h-4 w-4" /> : <Maximize className="h-4 w-4" />}
-                                  </Button>
-                              </TooltipTrigger>
-                              <TooltipContent>
-                                  <p>{isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'}</p>
-                              </TooltipContent>
-                          </Tooltip>
-                      </div>
-                </div>
-                <div className="flex-1 relative flex flex-col h-full rounded-b-lg overflow-hidden">
-                  {viewMode === 'editor' ? (
-                      <div className="flex-grow relative h-full">
-                          <MonacoEditor 
-                              ref={editorRef}
-                              language={selectedLanguage}
-                              value={code}
-                              onChange={(value) => setCode(value || "")}
-                              options={{ 
-                                theme: 'vs-dark', 
-                                minimap: { enabled: false } 
-                              }}
-                          />
-                      </div>
-                  ) : (
-                    <div className="h-full flex flex-col bg-[#1e1e1e] text-white">
-                        <div className="p-2 border-b border-gray-700 flex justify-between items-center">
-                            <h3 className="text-sm font-semibold">Output</h3>
-                             <Button variant="ghost" size="sm" onClick={() => setOutput("")} className="text-white hover:bg-white/10">
-                                <XCircle className="mr-2 h-4 w-4" /> Clear
-                             </Button>
-                        </div>
-                        <div className="flex-1 p-4 font-mono text-sm overflow-auto">
-                          {isExecuting ? (
-                             <div className="flex items-center gap-2">
-                               <Loader2 className="h-4 w-4 animate-spin" />
-                               <span>Executing...</span>
-                             </div>
-                          ) : output ? <pre>{output}</pre> : <span className="text-gray-500">Click "Run" to see the output.</span>}
-                        </div>
+                <div className="bg-[#1e1e1e] p-2 flex justify-between items-center text-white rounded-t-lg border-b border-gray-700">
+                    <h3 className="text-sm font-semibold px-2">Code Editor</h3>
+                    <div className="flex items-center gap-2">
+                        <Select onValueChange={(value) => handleLanguageChange(value as LanguageKey)} value={selectedLanguage}>
+                          <SelectTrigger className="w-32 h-8 bg-[#2d2d2d] border-[#2d2d2d] text-white focus:ring-white/50 text-xs">
+                              <SelectValue placeholder="Language" />
+                          </SelectTrigger>
+                          <SelectContent className="bg-[#1e1e1e] text-white border-gray-700">
+                              {languages.map((lang) => (
+                              <SelectItem key={lang.value} value={lang.value} className="focus:bg-white/10 focus:text-white">
+                                  {lang.label}
+                              </SelectItem>
+                              ))}
+                          </SelectContent>
+                        </Select>
+                        <Tooltip>
+                            <TooltipTrigger asChild>
+                                <Button variant="ghost" size="icon" className="text-white hover:bg-white/10 h-8 w-8" onClick={handleCopyCode}>
+                                  <Copy className="h-4 w-4" />
+                                </Button>
+                            </TooltipTrigger>
+                            <TooltipContent>
+                                <p>Copy Code</p>
+                            </TooltipContent>
+                        </Tooltip>
+                         <Tooltip>
+                            <TooltipTrigger asChild>
+                                <Button variant="secondary" size="sm" className="bg-green-500 text-white hover:bg-green-600 h-8 px-3" onClick={handleRunCode} disabled={isExecuting}>
+                                  {isExecuting ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Play className="mr-2 h-4 w-4" />}
+                                  Run
+                                </Button>
+                            </TooltipTrigger>
+                            <TooltipContent>
+                                <p>Run Code</p>
+                            </TooltipContent>
+                        </Tooltip>
+                        <Tooltip>
+                            <TooltipTrigger asChild>
+                                <Button variant="ghost" size="icon" className="text-white hover:bg-white/10" onClick={handleToggleFullscreen}>
+                                  {isFullscreen ? <Minimize className="h-4 w-4" /> : <Maximize className="h-4 w-4" />}
+                                </Button>
+                            </TooltipTrigger>
+                            <TooltipContent>
+                                <p>{isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'}</p>
+                            </TooltipContent>
+                        </Tooltip>
                     </div>
-                  )}
+                </div>
+              <div ref={codePanelRef} className="flex-1 relative flex flex-col" style={{minHeight: 0}}>
+                <div style={{ height: `${editorPanelHeight}%` }} className="relative">
+                  <MonacoEditor 
+                      ref={editorRef}
+                      language={selectedLanguage}
+                      value={code}
+                      onChange={(value) => setCode(value || "")}
+                      options={{ 
+                        theme: 'vs-dark', 
+                        minimap: { enabled: false } 
+                      }}
+                  />
+                </div>
+                <div
+                  className="h-2 cursor-row-resize flex items-center justify-center group relative bg-[#1e1e1e]"
+                  onMouseDown={startResizingVertical}
+                >
+                  <div className={cn(
+                    "h-0.5 w-full bg-gray-700 group-hover:bg-primary transition-colors",
+                    isResizingVertically.current && "bg-primary"
+                  )} />
+                </div>
+                <div className="flex-1 flex flex-col bg-[#1e1e1e] text-white rounded-b-lg">
+                    <div className="p-2 border-b border-gray-700 flex justify-between items-center">
+                        <h3 className="text-sm font-semibold">Output</h3>
+                         <Button variant="ghost" size="sm" onClick={() => setOutput("")} className="text-white hover:bg-white/10 h-7">
+                            <XCircle className="mr-2 h-4 w-4" /> Clear
+                         </Button>
+                    </div>
+                    <div className="flex-1 p-4 font-mono text-sm overflow-auto">
+                      {isExecuting ? (
+                         <div className="flex items-center gap-2">
+                           <Loader2 className="h-4 w-4 animate-spin" />
+                           <span>Executing...</span>
+                         </div>
+                      ) : output ? <pre>{output}</pre> : <span className="text-gray-500">Click "Run" to see the output.</span>}
+                    </div>
                 </div>
               </div>
             </Card>
@@ -378,5 +389,3 @@ export default function CodingPageContent() {
     </TooltipProvider>
   );
 }
-
-    
