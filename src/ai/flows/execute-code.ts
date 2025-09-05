@@ -39,17 +39,23 @@ export async function executeCode(
       output: `Error: Language "${input.language}" is not supported.`,
     };
   }
+  
+  const apiKey = process.env.RAPIDAPI_KEY;
+  if (!apiKey) {
+    return {
+        output: 'Error: API key for the code execution service is not configured.\nPlease add RAPIDAPI_KEY to your .env.local file.'
+    }
+  }
 
-  // NOTE: This assumes Judge0 is running on the same machine (localhost).
-  // For a production deployment, you would change "localhost" to the
-  // internal network address of your Judge0 service.
-  const judge0Endpoint = 'http://localhost:2358/submissions?base64_encoded=false&wait=true';
+  const judge0Endpoint = 'https://judge0-ce.p.rapidapi.com/submissions?base64_encoded=false&wait=true';
 
   try {
     const response = await fetch(judge0Endpoint, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
+        'X-RapidAPI-Key': apiKey,
+        'X-RapidAPI-Host': 'judge0-ce.p.rapidapi.com',
       },
       body: JSON.stringify({
         source_code: input.code,
@@ -89,7 +95,7 @@ export async function executeCode(
   } catch (error) {
     console.error('Failed to connect to Judge0 service:', error);
     return {
-      output: 'Error: Could not connect to the code execution service. Is it running?',
+      output: 'Error: Could not connect to the code execution service. Check your internet connection.',
     };
   }
 }
