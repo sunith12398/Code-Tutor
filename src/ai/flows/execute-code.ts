@@ -40,13 +40,22 @@ export async function executeCode(
     };
   }
 
-  const judge0Endpoint = 'http://localhost:2358/submissions?base64_encoded=false&wait=true';
+  const apiKey = process.env.JUDGE0_API_KEY;
+  if (!apiKey) {
+    return {
+      output: 'Error: Judge0 API key is not configured. Please add JUDGE0_API_KEY to your .env file.',
+    };
+  }
+
+  const judge0Endpoint = 'https://judge0-ce.p.rapidapi.com/submissions?base64_encoded=false&wait=true';
 
   try {
     const response = await fetch(judge0Endpoint, {
       method: 'POST',
       headers: {
-        'Content-Type': 'application/json',
+        'x-rapidapi-host': 'judge0-ce.p.rapidapi.com',
+        'x-rapidapi-key': apiKey,
+        'content-type': 'application/json',
       },
       body: JSON.stringify({
         source_code: input.code,
@@ -84,9 +93,9 @@ export async function executeCode(
     return { output: output.trim() };
 
   } catch (error) {
-    console.error('Failed to connect to Judge0 service:', error);
+    console.error('Failed to connect to Judge0 RapidAPI service:', error);
     return {
-      output: 'Error: Could not connect to the code execution service. Make sure your local Judge0 Docker container is running.',
+      output: 'Error: Could not connect to the remote code execution service.',
     };
   }
 }
