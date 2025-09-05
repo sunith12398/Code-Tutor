@@ -29,12 +29,13 @@ export async function askTheTutor(
   input: AskTheTutorInput
 ): Promise<AskTheTutorOutput> {
   const llmResponse = await askTheTutorFlow(input);
-  return { answer: llmResponse };
+  return llmResponse;
 }
 
-const prompt = ai.definePrompt({
+const askTheTutorPrompt = ai.definePrompt({
     name: 'askTheTutorPrompt',
     input: { schema: AskTheTutorInputSchema },
+    output: { schema: AskTheTutorOutputSchema },
     prompt: `You are an expert programming tutor for the {{language}} language.
     A user has a question. Provide a clear, concise, and helpful answer.
     If the user's question includes code, analyze it and provide feedback or corrections.
@@ -43,26 +44,17 @@ const prompt = ai.definePrompt({
     
     User's question:
     "{{question}}"`,
+    model: 'googleai/gemini-1.5-flash-latest',
 });
 
 const askTheTutorFlow = ai.defineFlow(
   {
     name: 'askTheTutorFlow',
     inputSchema: AskTheTutorInputSchema,
-    outputSchema: z.string(),
+    outputSchema: AskTheTutorOutputSchema,
   },
   async (input) => {
-    const { text } = await ai.generate({
-      model: 'googleai/gemini-1.5-flash-latest',
-      prompt: `You are an expert programming tutor for the ${input.language} language.
-      A user has a question. Provide a clear, concise, and helpful answer.
-      If the user's question includes code, analyze it and provide feedback or corrections.
-      If the question is conceptual, explain the concept clearly with a simple code example if possible.
-      Format your response in Markdown.
-      
-      User's question:
-      "${input.question}"`,
-    });
-    return text;
+    const { output } = await askTheTutorPrompt(input);
+    return output!;
   }
 );
