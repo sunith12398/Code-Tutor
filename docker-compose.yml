@@ -4,8 +4,6 @@ services:
   judge0:
     image: judge0/judge0:1.13.0
     container_name: judge0
-    volumes:
-      - ./judge0.conf:/judge0/judge0.conf:ro
     ports:
       - "2358:2358"
     privileged: true
@@ -16,6 +14,8 @@ services:
     environment:
       - JUDGE0_SERVER_CPU_COUNT=4
       - JUDGE0_SERVER_RAM=2048
+      - DATABASE_URL=postgresql://judge0:secret@db:5432/judge0_development
+      - REDIS_URL=redis://redis:6379/0
 
   db:
     image: postgres:13.0
