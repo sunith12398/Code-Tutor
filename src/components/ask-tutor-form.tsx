@@ -134,7 +134,7 @@ export function AskTutorForm({
               <Button 
                 size="icon"
                 variant="default"
-                className="absolute bottom-4 right-4 h-8 w-8 cursor-default" 
+                className="absolute bottom-4 right-4 h-8 w-8 bg-white hover:bg-gray-100 text-black" 
                 onClick={submitQuestion}
                 disabled={isLoadingAi || !question.trim()}
               >
