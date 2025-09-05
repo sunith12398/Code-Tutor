@@ -3,7 +3,7 @@
 
 import { Header } from "@/components/layout/header";
 import { LanguageCard } from "@/components/language-card";
-import { languageData, LanguageKey } from "@/lib/learning-content";
+import { languageData, type LanguageKey } from "@/lib/learning-content";
 
 const languages = Object.keys(languageData).map(slug => ({
   name: languageData[slug as LanguageKey].name,
