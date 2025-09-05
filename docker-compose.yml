@@ -9,8 +9,6 @@ services:
         condition: service_healthy
       redis:
         condition: service_started
-    volumes:
-      - ./judge0.conf:/judge0/judge0.conf:ro
     ports:
       - "2358:2358"
     privileged: true
