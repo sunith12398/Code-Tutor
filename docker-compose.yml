@@ -4,6 +4,7 @@ services:
   judge0:
     image: judge0/judge0:1.13.0
     container_name: judge0
+    command: ["./scripts/production-start.sh"]
     depends_on:
       db:
         condition: service_healthy
