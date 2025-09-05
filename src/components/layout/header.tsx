@@ -4,7 +4,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { usePathname } from "next/navigation";
-import { Menu, Book, Code, GraduationCap, Puzzle, X } from "lucide-react";
+import { Menu, Book, Code, GraduationCap, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import {
@@ -20,7 +20,6 @@ import { cn } from "@/lib/utils";
 
 const navLinks = [
   { href: "/learn", label: "Learn", icon: Book },
-  { href: "/quiz", label: "Quiz", icon: Puzzle },
   { href: "/coding", label: "Coding", icon: Code },
   { href: "/resources", label: "Resources", icon: GraduationCap },
 ];
