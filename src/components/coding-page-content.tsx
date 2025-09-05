@@ -13,7 +13,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 import { askTheTutor } from "@/ai/flows/ask-the-tutor";
-import { AskTutorForm } from "@/components/ask-tutor-form";
+import { AskTutorForm, type Message } from "@/components/ask-tutor-form";
 
 const languages = [
   { value: "cpp", label: "C++" },
@@ -93,8 +93,9 @@ export default function CodingPageContent() {
   const [isExecuting, setIsExecuting] = useState(false);
   const [viewMode, setViewMode] = useState<'editor' | 'output'>('editor');
   const [isFullscreen, setIsFullscreen] = useState(false);
-  const [aiQuestion, setAiQuestion] = useState("");
-  const [aiResponse, setAiResponse] = useState("");
+  const [messages, setMessages] = useState<Message[]>([
+    { role: 'model', content: "Ask me a question about your code or a general programming concept." }
+  ]);
   const [aiGeneratedCode, setAiGeneratedCode] = useState<string | null>(null);
   const [isLoadingAi, setIsLoadingAi] = useState(false);
   const [aiPanelWidth, setAiPanelWidth] = useState(33); // Initial width in percentage
@@ -128,7 +129,6 @@ export default function CodingPageContent() {
     // Simulate execution
     setTimeout(() => {
         const trimmedCode = code.trim();
-        const trimmedDefaultCode = defaultCode[selectedLanguage].trim();
         
         let isDefault = false;
         for (const key in defaultCode) {
@@ -167,17 +167,17 @@ export default function CodingPageContent() {
     }
   }
 
-  const handleAskAi = async () => {
-    if (!aiQuestion.trim()) return;
+  const handleAskAi = async (question: string) => {
+    if (!question.trim()) return;
     setIsLoadingAi(true);
-    setAiResponse("");
     setAiGeneratedCode(null);
-    try {
-        const questionToAsk = aiQuestion;
-        setAiQuestion(""); // Clear the input immediately
 
-        const response = await askTheTutor({ question: questionToAsk, language: selectedLanguage });
-        setAiResponse(response.answer);
+    const newMessages: Message[] = [...messages, { role: 'user', content: question }];
+    setMessages(newMessages);
+
+    try {
+        const response = await askTheTutor({ question, language: selectedLanguage });
+        setMessages([...newMessages, { role: 'model', content: response.answer }]);
 
         const codeBlockRegex = /```[\s\S]*?```/g;
         const matches = response.answer.match(codeBlockRegex);
@@ -188,6 +188,7 @@ export default function CodingPageContent() {
         }
     } catch (error) {
         console.error("AI Error:", error);
+        setMessages([...newMessages, { role: 'model', content: "Sorry, I encountered an error. Please try again." }]);
         toast({
             title: "AI Error",
             description: "Could not get a response from the AI tutor. Please try again.",
@@ -230,8 +231,8 @@ export default function CodingPageContent() {
     if (isResizing.current && mainContainerRef.current) {
       const containerRect = mainContainerRef.current.getBoundingClientRect();
       const newWidth = ((e.clientX - containerRect.left) / containerRect.width) * 100;
-      const minWidth = 20; // 20%
-      const maxWidth = 50; // 50%
+      const minWidth = 25; // %
+      const maxWidth = 60; // %
       if (newWidth > minWidth && newWidth < maxWidth) {
         setAiPanelWidth(newWidth);
       }
@@ -254,11 +255,9 @@ export default function CodingPageContent() {
         <Header />
         <div ref={mainContainerRef} className="flex-1 flex gap-4 p-4 overflow-hidden">
           {/* AI Tutor */}
-          <div style={{ width: `${aiPanelWidth}%` }} className="flex flex-col h-full min-w-[280px]">
+          <div style={{ width: `${aiPanelWidth}%` }} className="flex flex-col h-full min-w-[320px]">
               <AskTutorForm 
-                aiQuestion={aiQuestion}
-                setAiQuestion={setAiQuestion}
-                aiResponse={aiResponse}
+                messages={messages}
                 isLoadingAi={isLoadingAi}
                 handleAskAi={handleAskAi}
                 aiGeneratedCode={aiGeneratedCode}
@@ -267,7 +266,7 @@ export default function CodingPageContent() {
           </div>
           
           <div
-            className="w-2 cursor-col-resize flex items-center justify-center group relative"
+            className="w-2 cursor-col-resize flex items-center justify-center group relative -ml-2 -mr-2"
             onMouseDown={startResizing}
           >
              <div className={cn(
@@ -379,3 +378,5 @@ export default function CodingPageContent() {
     </TooltipProvider>
   );
 }
+
+    
