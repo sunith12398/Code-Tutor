@@ -106,7 +106,7 @@ int main() {
         {
             subheading: 'Assigning a Value',
             content: [
-              { type: 'paragraph', value: 'After declaring a variable, you can give it a value using the assignment operator, which is the equals sign (<code>=</code>). For example: code>age = 30;</code>. It\'s very common to declare and assign a value in a single step, which is called initialization:'},
+              { type: 'paragraph', value: 'After declaring a variable, you can give it a value using the assignment operator, which is the equals sign (<code>=</code>). For example: <code>age = 30;</code>. It\'s very common to declare and assign a value in a single step, which is called initialization:'},
               { type: 'code', value: 'int age = 30;'}
             ]
         },
@@ -810,6 +810,7 @@ int main() {
     // 4. Send a message
     send(sock , hello , strlen(hello) , 0 );
     printf("Hello message sent\\n");
+    close(sock);
     return 0;
 }`
     },
@@ -3530,7 +3531,7 @@ fn main() -> Result<(), reqwest::Error> {
         },{
             subheading: 'Lifetime Elision',
             content: [
-              { type: 'paragraph', value: 'In most cases, the compiler is smart enough to figure out lifetimes for you through a process called "lifetime elision." However, in some complex situations, like a function that takes multiple references and returns one, you need to help the compiler by adding explicit lifetime annotations (like <code>&\'a></code>).' }
+              { type: 'paragraph', value: 'In most cases, the compiler is smart enough to figure out lifetimes for you through a process called "lifetime elision." However, in some complex situations, like a function that takes multiple references and returns one, you need to help the compiler by adding explicit lifetime annotations (like <code>&\'a str</code>).' }
             ]
         },{
             subheading: 'Borrow Checker',
