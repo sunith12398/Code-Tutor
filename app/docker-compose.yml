@@ -1,0 +1,9 @@
+version: '3.8'
+
+services:
+  code-runner:
+    image: pranabdas/code-runner:latest
+    container_name: code-runner
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
