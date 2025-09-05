@@ -35,7 +35,7 @@ const languages = Object.keys(languageSlugs);
 export default function Home() {
   const [quote, setQuote] = useState("");
   const [learningLanguage, setLearningLanguage] = useState<string | null>(null);
-  const userName = "Alex";
+  const userName = "username";
 
   useEffect(() => {
     // This runs only on the client, after the initial render, preventing hydration errors.
