@@ -12,9 +12,13 @@ services:
       - db
       - redis
     environment:
-      - JUDGE0_SERVER_CPU_COUNT=4
-      - JUDGE0_SERVER_RAM=2048
-      - DATABASE_URL=postgresql://judge0:secret@db:5432/judge0_development
+      - RAILS_ENV=production
+      - DB_ADAPTER=postgresql
+      - DB_HOST=db
+      - DB_PORT=5432
+      - DB_USERNAME=judge0
+      - DB_PASSWORD=secret
+      - DB_DATABASE=judge0_production
       - REDIS_URL=redis://redis:6379/0
 
   db:
@@ -24,7 +28,7 @@ services:
     environment:
       - POSTGRES_USER=judge0
       - POSTGRES_PASSWORD=secret
-      - POSTGRES_DB=judge0_development
+      - POSTGRES_DB=judge0_production
     volumes:
       - postgres_data:/var/lib/postgresql/data
 
