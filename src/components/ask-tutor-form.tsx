@@ -96,10 +96,10 @@ export function AskTutorForm({
                     </Avatar>
                   )}
                   <div className={cn(
-                    "p-3 rounded-lg max-w-[85%] prose prose-sm dark:prose-invert",
+                    "p-3 rounded-lg max-w-[85%] prose prose-sm dark:prose-invert whitespace-pre-wrap",
                     message.role === 'user' ? "bg-primary text-primary-foreground" : "bg-background"
                   )}>
-                    <pre className="whitespace-pre-wrap font-sans">{message.content}</pre>
+                    {message.content}
                   </div>
                   {message.role === 'user' && (
                     <Avatar className="w-8 h-8">
@@ -134,7 +134,7 @@ export function AskTutorForm({
               <Button 
                 size="icon"
                 variant="default"
-                className="absolute bottom-4 right-4 h-8 w-8 bg-white hover:bg-gray-100 text-black" 
+                className="absolute bottom-4 right-4 h-8 w-8 bg-white hover:bg-gray-100 text-black cursor-default" 
                 onClick={submitQuestion}
                 disabled={isLoadingAi || !question.trim()}
               >

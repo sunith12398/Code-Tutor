@@ -13,6 +13,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 import { askTheTutor } from "@/ai/flows/ask-the-tutor";
+import { executeCode } from "@/ai/flows/execute-code";
 import { AskTutorForm, type Message } from "@/components/ask-tutor-form";
 
 const languages = [
@@ -72,14 +73,6 @@ fn main() {
 `,
 }
 
-const defaultOutput = {
-    cpp: "42",
-    c: "Hello, World!",
-    python: "Hello, World!",
-    java: "Hello, World!",
-    rust: "Hello, World!",
-}
-
 type LanguageKey = keyof typeof defaultCode;
 
 export default function CodingPageContent() {
@@ -127,25 +120,21 @@ export default function CodingPageContent() {
     setOutput('');
     setActiveTab('output');
 
-    // Simulate execution
-    setTimeout(() => {
-        const trimmedCode = code.trim();
-        
-        let isDefault = false;
-        for (const key in defaultCode) {
-            if (defaultCode[key as LanguageKey].trim() === trimmedCode) {
-                isDefault = true;
-                setOutput(defaultOutput[key as LanguageKey]);
-                break;
-            }
-        }
-        
-        if (!isDefault) {
-             setOutput(`Code execution is simulated for default examples only.\nRunning custom code is not supported in this environment.`);
-        }
-
+    try {
+        const result = await executeCode({ code, language: selectedLanguage });
+        setOutput(result.output);
+    } catch (error) {
+        console.error("Execution Error:", error);
+        const errorMessage = error instanceof Error ? error.message : "An unknown error occurred.";
+        setOutput(`Error executing code: ${errorMessage}`);
+        toast({
+            title: "Execution Error",
+            description: "Could not execute the code. Please try again.",
+            variant: "destructive",
+        });
+    } finally {
         setIsExecuting(false);
-    }, 500);
+    }
   };
   
   const handleToggleFullscreen = () => {

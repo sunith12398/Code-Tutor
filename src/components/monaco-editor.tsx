@@ -12,7 +12,7 @@ interface MonacoEditorProps {
 }
 
 export interface MonacoEditorRef {
-  trigger: (action: 'cut' | 'copy' | 'paste') => Promise<string | void>;
+  trigger: (action: 'cut' | 'copy' | 'paste') => void;
 }
 
 export const MonacoEditor = forwardRef<MonacoEditorRef, MonacoEditorProps>(
@@ -22,46 +22,22 @@ export const MonacoEditor = forwardRef<MonacoEditorRef, MonacoEditorProps>(
     const [isMounted, setIsMounted] = useState(false);
 
     useImperativeHandle(ref, () => ({
-      trigger: async (action) => {
+      trigger: (action) => {
         const editor = monacoEditorRef.current;
         if (!editor) return;
 
         editor.focus();
 
-        const selection = editor.getSelection();
         const model = editor.getModel();
-
-        // If no text is selected, select all text for copy/cut operations.
+        const selection = editor.getSelection();
         const noSelection = selection?.isEmpty();
 
         if ((action === 'copy' || action === 'cut') && noSelection && model) {
             editor.setSelection(model.getFullModelRange());
         }
 
-        if (action === 'copy') {
-            editor.trigger('source', 'editor.action.clipboardCopyAction', null);
-        } else if (action === 'cut') {
-            editor.trigger('source', 'editor.action.clipboardCutAction', null);
-        } else if (action === 'paste') {
-            try {
-                const clipboardText = await navigator.clipboard.readText();
-                if (clipboardText) {
-                    const currentSelection = editor.getSelection(); // Re-get selection in case it was changed
-                    if (currentSelection) {
-                        editor.executeEdits('clipboard', [{
-                            range: currentSelection,
-                            text: clipboardText,
-                            forceMoveMarkers: true
-                        }]);
-                        // onChange?.(editor.getValue()); // This is handled by the event listener
-                    }
-                }
-            } catch (err) {
-                console.error('Failed to read clipboard contents: ', err);
-            }
-        }
+        editor.trigger('source', `editor.action.clipboard${action.charAt(0).toUpperCase() + action.slice(1)}Action`, null);
         
-        // If we selected all for copy/cut, reset selection to original position
         if ((action === 'copy' || action === 'cut') && noSelection && selection) {
             setTimeout(() => editor.setSelection(selection), 100);
         }
