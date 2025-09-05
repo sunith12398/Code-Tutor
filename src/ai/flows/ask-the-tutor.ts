@@ -28,19 +28,41 @@ export type AskTheTutorOutput = z.infer<typeof AskTheTutorOutputSchema>;
 export async function askTheTutor(
   input: AskTheTutorInput
 ): Promise<AskTheTutorOutput> {
-  // TODO: Replace this with a call to your open-source AI model.
-  // This is a placeholder implementation that does not call any AI.
-  console.log('AI Tutor called with language:', input.language, 'and question:', input.question);
-  
-  // Simulate a delay to mimic a real network request.
-  await new Promise(resolve => setTimeout(resolve, 500));
-
-  return {
-    answer: "This is a placeholder response. Replace this flow with your custom open-source AI integration. You received the question: '" + input.question + "'"
-  };
+  const llmResponse = await askTheTutorFlow(input);
+  return { answer: llmResponse };
 }
 
-// The original Genkit flow and prompt have been removed.
-// You can re-introduce Genkit flows if you find a suitable plugin
-// for your open-source model, or you can directly implement the logic
-// in the askTheTutor function above.
+const prompt = ai.definePrompt({
+    name: 'askTheTutorPrompt',
+    input: { schema: AskTheTutorInputSchema },
+    prompt: `You are an expert programming tutor for the {{language}} language.
+    A user has a question. Provide a clear, concise, and helpful answer.
+    If the user's question includes code, analyze it and provide feedback or corrections.
+    If the question is conceptual, explain the concept clearly with a simple code example if possible.
+    Format your response in Markdown.
+    
+    User's question:
+    "{{question}}"`,
+});
+
+const askTheTutorFlow = ai.defineFlow(
+  {
+    name: 'askTheTutorFlow',
+    inputSchema: AskTheTutorInputSchema,
+    outputSchema: z.string(),
+  },
+  async (input) => {
+    const { text } = await ai.generate({
+      model: 'googleai/gemini-1.5-flash-latest',
+      prompt: `You are an expert programming tutor for the ${input.language} language.
+      A user has a question. Provide a clear, concise, and helpful answer.
+      If the user's question includes code, analyze it and provide feedback or corrections.
+      If the question is conceptual, explain the concept clearly with a simple code example if possible.
+      Format your response in Markdown.
+      
+      User's question:
+      "${input.question}"`,
+    });
+    return text;
+  }
+);
