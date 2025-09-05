@@ -927,12 +927,10 @@ print("Hello, World!")`,
       }],
       example: `name = "Alice"
 age = 30
-price = 19.99
 is_student = True
 
-print(name)
-print(age)
-print(f"The price is \\${price}")
+print(f"Name: {name}")
+print(f"Age: {age}")
 print(f"Is a student? {is_student}")`,
     },
      'operators': {
