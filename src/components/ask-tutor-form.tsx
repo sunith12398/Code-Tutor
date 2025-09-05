@@ -92,7 +92,7 @@ export function AskTutorForm({
                 )}>
                   {message.role === 'model' && (
                     <Avatar className="w-8 h-8">
-                      <AvatarFallback className='bg-primary text-primary-foreground'><Bot className="w-5 h-5"/></AvatarFallback>
+                      <AvatarFallback className='bg-black text-white'><Bot className="w-5 h-5"/></AvatarFallback>
                     </Avatar>
                   )}
                   <div className={cn(
@@ -111,7 +111,7 @@ export function AskTutorForm({
               {isLoadingAi && (
                 <div className="flex items-start gap-3">
                   <Avatar className="w-8 h-8">
-                      <AvatarFallback className='bg-primary text-primary-foreground'><Bot className="w-5 h-5"/></AvatarFallback>
+                      <AvatarFallback className='bg-black text-white'><Bot className="w-5 h-5"/></AvatarFallback>
                   </Avatar>
                   <div className="p-3 rounded-lg bg-background flex items-center gap-2">
                     <Loader2 className="h-4 w-4 animate-spin" />
