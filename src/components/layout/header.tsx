@@ -4,7 +4,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { usePathname } from "next/navigation";
-import { Menu, Book, Code, GraduationCap, X } from "lucide-react";
+import { Menu, Book, Code, GraduationCap, X, LogIn } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import {
@@ -27,6 +27,7 @@ const navLinks = [
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const pathname = usePathname();
+  const [isLoggedIn, setIsLoggedIn] = useState(false); // Simulate login state
   const userName = "Alex";
 
   return (
@@ -58,7 +59,14 @@ export function Header() {
 
         <div className="flex items-center gap-4">
           <div className="hidden md:block">
-            <UserMenu userName={userName} />
+            {isLoggedIn ? (
+              <UserMenu userName={userName} />
+            ) : (
+              <Button variant="secondary">
+                <LogIn className="mr-2 h-4 w-4" />
+                Login
+              </Button>
+            )}
           </div>
 
           <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
@@ -96,7 +104,14 @@ export function Header() {
                 ))}
               </nav>
                <div className="p-4 border-t absolute bottom-0 w-full">
-                  <UserMenu userName={userName} />
+                  {isLoggedIn ? (
+                    <UserMenu userName={userName} />
+                  ) : (
+                     <Button variant="secondary" className="w-full">
+                        <LogIn className="mr-2 h-4 w-4" />
+                        Login
+                     </Button>
+                  )}
                </div>
             </SheetContent>
           </Sheet>
