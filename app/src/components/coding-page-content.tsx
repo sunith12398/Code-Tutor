@@ -1,8 +1,8 @@
-
 'use client';
 
-import { useState, useRef, useEffect, useCallback } from "react";
+import { useState, useRef, useEffect, useCallback, Suspense } from "react";
 import { useSearchParams } from 'next/navigation';
+import dynamic from 'next/dynamic';
 import { Header } from "@/components/layout/header";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -15,7 +15,11 @@ import { askTheTutor } from "@/ai/flows/ask-the-tutor";
 import { executeCode } from "@/ai/flows/execute-code";
 import { AskTutorForm, type Message } from "@/components/ask-tutor-form";
 import type { editor } from 'monaco-editor';
-import Editor from '@monaco-editor/react';
+
+const Editor = dynamic(() => import('@monaco-editor/react'), {
+  ssr: false,
+  loading: () => <div className="flex h-full w-full items-center justify-center bg-[#1e1e1e] text-white">Loading Editor...</div>
+});
 
 const languages = [
   { value: "cpp", label: "C++" },
@@ -76,7 +80,7 @@ fn main() {
 
 type LanguageKey = keyof typeof defaultCode;
 
-export default function CodingPageContent() {
+function CodingPageContent() {
   const searchParams = useSearchParams();
   const initialLanguage = searchParams.get('lang') as LanguageKey | null;
   const initialCode = searchParams.get('code');
@@ -382,4 +386,12 @@ export default function CodingPageContent() {
       </div>
     </TooltipProvider>
   );
+}
+
+export default function CodingPage() {
+    return (
+        <Suspense fallback={<div className="flex h-screen w-full items-center justify-center bg-background text-foreground">Loading Page...</div>}>
+            <CodingPageContent />
+        </Suspense>
+    );
 }
