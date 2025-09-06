@@ -1,5 +1,5 @@
 
-"use client";
+'use client';
 
 import { useState, useRef, useEffect, useCallback, Suspense } from "react";
 import { useSearchParams } from 'next/navigation';
@@ -152,7 +152,7 @@ function CodingPageContent() {
     setMessages(newMessages);
 
     try {
-        const response = await askTheTutor({ question, language: selectedLanguage, code });
+        const response = await askTheTutor({ question, code, language: selectedLanguage });
         setMessages([...newMessages, { role: 'model', content: response.answer }]);
 
         const codeBlockRegex = /```[\s\S]*?```/g;

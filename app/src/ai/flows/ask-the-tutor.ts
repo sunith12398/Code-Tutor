@@ -1,3 +1,4 @@
+
 'use server';
 /**
  * @fileOverview A code tutor AI agent.
@@ -11,9 +12,9 @@ import { ai } from '@/ai/genkit';
 import { z } from 'zod';
 
 const AskTheTutorInputSchema = z.object({
-  question: z.string().describe('The user question about coding.'),
-  language: z.string().describe('The programming language for the question'),
+  question: z.string().describe('The user question about coding, which may include their current code.'),
   code: z.string().describe('The current code in the editor.'),
+  language: z.string().describe('The programming language for the question'),
 });
 export type AskTheTutorInput = z.infer<typeof AskTheTutorInputSchema>;
 
@@ -38,18 +39,18 @@ const askTheTutorPrompt = ai.definePrompt({
     input: { schema: AskTheTutorInputSchema },
     output: { schema: AskTheTutorOutputSchema },
     prompt: `You are an expert programming tutor for the {{language}} language.
-    A user has a question about the code they are writing. Provide a clear, concise, and helpful answer.
-    Analyze the user's code and provide feedback or corrections if relevant to their question.
+    A user has a question. Provide a clear, concise, and helpful answer.
+    If the user's question includes code, analyze it and provide feedback or corrections.
     If the question is conceptual, explain the concept clearly with a simple code example if possible.
     Format your response in Markdown.
-
-    User's question:
-    "{{question}}"
 
     Current code in the editor:
     \`\`\`{{language}}
     {{code}}
     \`\`\`
+
+    User's question:
+    "{{question}}"
     `,
     model: 'googleai/gemini-1.5-flash-latest',
 });
