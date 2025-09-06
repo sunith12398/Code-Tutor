@@ -136,11 +136,13 @@ export default function Home() {
                   Have a specific coding question? Get instant help from our AI tutor.
                 </CardDescription>
                 <div className="pt-6">
-                  <Link href="/coding" className="w-full">
-                    <Button className="w-full bg-primary text-primary-foreground hover:bg-primary/80">
-                      Ask the Tutor
-                      <ArrowRight className="ml-2 h-5 w-5" />
-                    </Button>
+                  <Link href="/coding" legacyBehavior>
+                    <a className="w-full block">
+                      <Button className="w-full bg-primary text-primary-foreground hover:bg-primary/80">
+                        Ask the Tutor
+                        <ArrowRight className="ml-2 h-5 w-5" />
+                      </Button>
+                    </a>
                   </Link>
                 </div>
               </CardContent>
