@@ -166,7 +166,7 @@ export default function CodingPageContent() {
     setMessages(newMessages);
 
     try {
-        const response = await askTheTutor({ question, language: selectedLanguage });
+        const response = await askTheTutor({ question, language: selectedLanguage, code });
         setMessages([...newMessages, { role: 'model', content: response.answer }]);
 
         const codeBlockRegex = /```[\s\S]*?```/g;
