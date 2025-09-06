@@ -1,9 +1,9 @@
+
 'use client';
 
-import { Suspense } from 'react';
-import dynamic from 'next/dynamic';
 import { useState, useRef, useEffect, useCallback } from "react";
 import { useSearchParams } from 'next/navigation';
+import dynamic from 'next/dynamic';
 import { Header } from "@/components/layout/header";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -17,10 +17,6 @@ import { executeCode } from "@/ai/flows/execute-code";
 import { AskTutorForm, type Message } from "@/components/ask-tutor-form";
 import type { editor } from 'monaco-editor';
 
-// This is the most critical part of the fix.
-// We dynamically import the Monaco Editor with server-side rendering (SSR) turned off.
-// This guarantees that the browser-only editor code is never loaded or executed on the server,
-// which prevents the build from crashing and resolves the 404 error.
 const Editor = dynamic(() => import('@monaco-editor/react'), { 
   ssr: false,
   loading: () => <div className="flex h-full w-full items-center justify-center bg-[#1e1e1e] text-white">Loading Editor...</div>
@@ -85,9 +81,7 @@ fn main() {
 
 type LanguageKey = keyof typeof defaultCode;
 
-// This is the new client component that contains all the interactive logic.
-// It is wrapped in Suspense in the main page export below.
-function CodingPageContent() {
+export default function CodingPageContent() {
   const searchParams = useSearchParams();
   const initialLanguage = searchParams.get('lang') as LanguageKey | null;
   const initialCode = searchParams.get('code');
@@ -393,15 +387,4 @@ function CodingPageContent() {
       </div>
     </TooltipProvider>
   );
-}
-
-// This is the main server component for the page.
-// It correctly uses Suspense to wrap the client component that uses the useSearchParams hook.
-// This architecture is required by the Next.js App Router and fixes the server-side rendering crash.
-export default function CodingPage() {
-    return (
-        <Suspense fallback={<div className="flex h-screen w-full items-center justify-center bg-background text-foreground">Loading Page...</div>}>
-            <CodingPageContent />
-        </Suspense>
-    );
 }
