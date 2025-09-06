@@ -1,10 +1,15 @@
 
 'use client';
 
-import CodingPageContent from '@/components/coding-page-content';
+import dynamic from 'next/dynamic'
+import { Suspense } from 'react'
+
+const CodingPageContent = dynamic(() => import('@/components/coding-page-content'), { ssr: false })
 
 export default function CodingPage() {
     return (
-        <CodingPageContent />
+        <Suspense fallback={<div className="flex h-screen w-full items-center justify-center">Loading Editor...</div>}>
+            <CodingPageContent />
+        </Suspense>
     );
 }
