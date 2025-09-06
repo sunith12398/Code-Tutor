@@ -8,8 +8,8 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Maximize, Play, Loader2, Minimize, XCircle, Copy, Code, Terminal } from "lucide-react";
-import { MonacoEditor } from "@/components/monaco-editor";
-import type { MonacoEditorRef } from "@/components/monaco-editor";
+import Editor from '@monaco-editor/react';
+import type { editor } from 'monaco-editor';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
@@ -96,7 +96,7 @@ export default function CodingPage() {
   const isResizingHorizontally = useRef(false);
   
   const { toast } = useToast();
-  const editorRef = useRef<MonacoEditorRef | null>(null);
+  const editorRef = useRef<editor.IStandaloneCodeEditor | null>(null);
   const fullscreenContainerRef = useRef<HTMLDivElement>(null);
   const mainContainerRef = useRef<HTMLDivElement>(null);
 
@@ -152,8 +152,8 @@ export default function CodingPage() {
   };
 
   const handleCopyCode = () => {
-    if (editorRef.current?.editor) {
-        const editor = editorRef.current.editor;
+    if (editorRef.current) {
+        const editor = editorRef.current;
         editor.focus();
         const model = editor.getModel();
         const selection = editor.getSelection();
@@ -205,11 +205,8 @@ export default function CodingPage() {
     }
   }
   
-  const handleEditorDidMount = (editor: any) => {
-    editorRef.current = {
-      editor: editor,
-      trigger: (action: string) => editor.trigger('source', action),
-    };
+  const handleEditorDidMount = (editorInstance: editor.IStandaloneCodeEditor) => {
+    editorRef.current = editorInstance;
   };
 
   useEffect(() => {
@@ -358,7 +355,7 @@ export default function CodingPage() {
                 </div>
               <div className="flex-1 relative" style={{minHeight: 0}}>
                 <div className={cn("h-full", activeTab !== 'editor' && "hidden")}>
-                  <MonacoEditor 
+                  <Editor
                       language={selectedLanguage}
                       value={code}
                       onChange={(value) => setCode(value || "")}
