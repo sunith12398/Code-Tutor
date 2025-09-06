@@ -6,7 +6,7 @@ import Link from "next/link";
 import { Header } from "@/components/layout/header";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { BookOpen, ArrowRight, ChevronDown } from "lucide-react";
+import { BookOpen, ArrowRight, ChevronDown, Lightbulb } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -82,7 +82,7 @@ export default function Home() {
               </p>
            </div>
 
-          <div className="max-w-2xl mx-auto">
+          <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
             <Card className="flex flex-col hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
               <CardHeader>
                 <div className="flex items-center gap-4">
@@ -94,7 +94,7 @@ export default function Home() {
               </CardHeader>
               <CardContent className="flex-grow flex flex-col justify-between">
                 <CardDescription>
-                  Jump back into your last lesson or select a new language to start your coding journey.
+                  Jump back into your last lesson or select a new language to start.
                 </CardDescription>
                 <div className="pt-6 flex gap-2">
                   <Link href={continueLearningLink} className="flex-1">
@@ -118,6 +118,30 @@ export default function Home() {
                       ))}
                     </DropdownMenuContent>
                   </DropdownMenu>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="flex flex-col hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+              <CardHeader>
+                <div className="flex items-center gap-4">
+                  <div className="bg-muted p-3 rounded-full">
+                    <Lightbulb className="w-6 h-6 text-foreground" />
+                  </div>
+                  <CardTitle className="text-xl font-semibold text-foreground">Ask the Tutor</CardTitle>
+                </div>
+              </CardHeader>
+              <CardContent className="flex-grow flex flex-col justify-between">
+                <CardDescription>
+                  Have a specific coding question? Get instant help from our AI tutor.
+                </CardDescription>
+                <div className="pt-6">
+                  <Link href="/coding" className="w-full">
+                    <Button className="w-full bg-primary text-primary-foreground hover:bg-primary/80">
+                      Ask the Tutor
+                      <ArrowRight className="ml-2 h-5 w-5" />
+                    </Button>
+                  </Link>
                 </div>
               </CardContent>
             </Card>
