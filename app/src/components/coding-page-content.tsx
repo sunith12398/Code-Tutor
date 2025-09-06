@@ -1,6 +1,7 @@
-
 'use client';
 
+import { Suspense } from "react";
+import dynamic from 'next/dynamic';
 import { useState, useRef, useEffect, useCallback } from "react";
 import { useSearchParams } from 'next/navigation';
 import { Header } from "@/components/layout/header";
@@ -15,7 +16,12 @@ import { askTheTutor } from "@/ai/flows/ask-the-tutor";
 import { executeCode } from "@/ai/flows/execute-code";
 import { AskTutorForm, type Message } from "@/components/ask-tutor-form";
 import type { editor } from 'monaco-editor';
-import Editor from '@monaco-editor/react';
+
+// Correctly and dynamically import the Monaco Editor, ensuring it's never run on the server.
+const Editor = dynamic(() => import('@monaco-editor/react'), { 
+  ssr: false,
+  loading: () => <div className="flex h-full w-full items-center justify-center bg-[#1e1e1e] text-white">Loading Editor...</div>
+});
 
 const languages = [
   { value: "cpp", label: "C++" },
@@ -76,7 +82,7 @@ fn main() {
 
 type LanguageKey = keyof typeof defaultCode;
 
-export default function CodingPageContent() {
+function CodingPageContent() {
   const searchParams = useSearchParams();
   const initialLanguage = searchParams.get('lang') as LanguageKey | null;
   const initialCode = searchParams.get('code');
@@ -382,4 +388,14 @@ export default function CodingPageContent() {
       </div>
     </TooltipProvider>
   );
+}
+
+// This wrapper component is required by Next.js to correctly handle
+// components that use the `useSearchParams` hook.
+export default function CodingPage() {
+    return (
+        <Suspense fallback={<div className="flex h-screen w-full items-center justify-center bg-background text-foreground">Loading Page...</div>}>
+            <CodingPageContent />
+        </Suspense>
+    );
 }
