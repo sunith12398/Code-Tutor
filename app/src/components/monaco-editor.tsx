@@ -1,6 +1,6 @@
 'use client';
 
-import { Suspense } from "react";
+import { Suspense } from 'react';
 import dynamic from 'next/dynamic';
 import { useState, useRef, useEffect, useCallback } from "react";
 import { useSearchParams } from 'next/navigation';
@@ -8,7 +8,7 @@ import { Header } from "@/components/layout/header";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Maximize, Play, Loader2, Minimize, XCircle, Copy, Code, Terminal } from "lucide-react";
+import { Maximize, Loader2, Minimize, Copy, Code, Play, Terminal, XCircle } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
@@ -17,7 +17,10 @@ import { executeCode } from "@/ai/flows/execute-code";
 import { AskTutorForm, type Message } from "@/components/ask-tutor-form";
 import type { editor } from 'monaco-editor';
 
-// Correctly and dynamically import the Monaco Editor, ensuring it's never run on the server.
+// This is the most critical part of the fix.
+// We dynamically import the Monaco Editor with server-side rendering (SSR) turned off.
+// This guarantees that the browser-only editor code is never loaded or executed on the server,
+// which prevents the build from crashing and resolves the 404 error.
 const Editor = dynamic(() => import('@monaco-editor/react'), { 
   ssr: false,
   loading: () => <div className="flex h-full w-full items-center justify-center bg-[#1e1e1e] text-white">Loading Editor...</div>
@@ -82,6 +85,8 @@ fn main() {
 
 type LanguageKey = keyof typeof defaultCode;
 
+// This is the new client component that contains all the interactive logic.
+// It is wrapped in Suspense in the main page export below.
 function CodingPageContent() {
   const searchParams = useSearchParams();
   const initialLanguage = searchParams.get('lang') as LanguageKey | null;
@@ -97,7 +102,7 @@ function CodingPageContent() {
   ]);
   const [aiGeneratedCode, setAiGeneratedCode] = useState<string | null>(null);
   const [isLoadingAi, setIsLoadingAi] = useState(false);
-  const [aiPanelWidth, setAiPanelWidth] = useState(33); // Initial width in percentage
+  const [aiPanelWidth, setAiPanelWidth] = useState(33);
   const [activeTab, setActiveTab] = useState<'editor' | 'output'>('editor');
   const isResizingHorizontally = useRef(false);
   
@@ -232,11 +237,11 @@ function CodingPageContent() {
   const resize = useCallback((e: MouseEvent) => {
     if (isResizingHorizontally.current && mainContainerRef.current) {
       const containerRect = mainContainerRef.current.getBoundingClientRect();
-      const newWidth = ((e.clientX - containerRect.left) / containerRect.width) * 100;
+      const newWidth = ((containerRect.right - e.clientX) / containerRect.width) * 100;
       const minWidth = 25; // %
-      const maxWidth = 60; // %
+      const maxWidth = 75; // %
       if (newWidth > minWidth && newWidth < maxWidth) {
-        setAiPanelWidth(newWidth);
+        setAiPanelWidth(100-newWidth);
       }
     }
   }, []);
@@ -390,8 +395,9 @@ function CodingPageContent() {
   );
 }
 
-// This wrapper component is required by Next.js to correctly handle
-// components that use the `useSearchParams` hook.
+// This is the main server component for the page.
+// It correctly uses Suspense to wrap the client component that uses the useSearchParams hook.
+// This architecture is required by the Next.js App Router and fixes the server-side rendering crash.
 export default function CodingPage() {
     return (
         <Suspense fallback={<div className="flex h-screen w-full items-center justify-center bg-background text-foreground">Loading Page...</div>}>

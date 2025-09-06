@@ -1,5 +1,6 @@
 'use client';
 
+import { Suspense } from 'react';
 import dynamic from 'next/dynamic';
 import { useState, useRef, useEffect, useCallback } from "react";
 import { useSearchParams } from 'next/navigation';
@@ -7,11 +8,12 @@ import { Header } from "@/components/layout/header";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Maximize, Loader2, Minimize, Copy, Code } from "lucide-react";
+import { Maximize, Loader2, Minimize, Copy, Code, Play, Terminal, XCircle } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 import { askTheTutor } from "@/ai/flows/ask-the-tutor";
+import { executeCode } from "@/ai/flows/execute-code";
 import { AskTutorForm, type Message } from "@/components/ask-tutor-form";
 import type { editor } from 'monaco-editor';
 
@@ -83,13 +85,17 @@ fn main() {
 
 type LanguageKey = keyof typeof defaultCode;
 
-export default function CodingPageContent() {
+// This is the new client component that contains all the interactive logic.
+// It is wrapped in Suspense in the main page export below.
+function CodingPageContent() {
   const searchParams = useSearchParams();
   const initialLanguage = searchParams.get('lang') as LanguageKey | null;
   const initialCode = searchParams.get('code');
 
   const [selectedLanguage, setSelectedLanguage] = useState<LanguageKey>(initialLanguage || "cpp");
   const [code, setCode] = useState(initialCode ? decodeURIComponent(initialCode) : defaultCode[initialLanguage || "cpp"]);
+  const [output, setOutput] = useState("");
+  const [isExecuting, setIsExecuting] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
     { role: 'model', content: "Ask me a question about your code or a general programming concept." }
@@ -97,6 +103,7 @@ export default function CodingPageContent() {
   const [aiGeneratedCode, setAiGeneratedCode] = useState<string | null>(null);
   const [isLoadingAi, setIsLoadingAi] = useState(false);
   const [aiPanelWidth, setAiPanelWidth] = useState(33);
+  const [activeTab, setActiveTab] = useState<'editor' | 'output'>('editor');
   const isResizingHorizontally = useRef(false);
   
   const { toast } = useToast();
@@ -116,6 +123,30 @@ export default function CodingPageContent() {
   const handleLanguageChange = (lang: LanguageKey) => {
     setSelectedLanguage(lang);
     setCode(defaultCode[lang]);
+    setOutput("");
+    setActiveTab("editor");
+  };
+
+  const handleRunCode = async () => {
+    setIsExecuting(true);
+    setOutput('');
+    setActiveTab('output');
+
+    try {
+        const result = await executeCode({ code, language: selectedLanguage });
+        setOutput(result.output);
+    } catch (error) {
+        console.error("Execution Error:", error);
+        const errorMessage = error instanceof Error ? error.message : "An unknown error occurred.";
+        setOutput(`Error executing code: ${errorMessage}`);
+        toast({
+            title: "Execution Error",
+            description: "Could not execute the code. Please try again.",
+            variant: "destructive",
+        });
+    } finally {
+        setIsExecuting(false);
+    }
   };
   
   const handleToggleFullscreen = () => {
@@ -173,6 +204,7 @@ export default function CodingPageContent() {
   const handleLoadCode = () => {
     if(aiGeneratedCode) {
         setCode(aiGeneratedCode);
+        setActiveTab('editor');
         toast({ title: "Code loaded into editor." });
     }
   }
@@ -205,11 +237,11 @@ export default function CodingPageContent() {
   const resize = useCallback((e: MouseEvent) => {
     if (isResizingHorizontally.current && mainContainerRef.current) {
       const containerRect = mainContainerRef.current.getBoundingClientRect();
-      const newWidth = ((e.clientX - containerRect.left) / containerRect.width) * 100;
+      const newWidth = ((containerRect.right - e.clientX) / containerRect.width) * 100;
       const minWidth = 25; // %
-      const maxWidth = 60; // %
+      const maxWidth = 75; // %
       if (newWidth > minWidth && newWidth < maxWidth) {
-        setAiPanelWidth(newWidth);
+        setAiPanelWidth(100-newWidth);
       }
     }
   }, []);
@@ -254,10 +286,30 @@ export default function CodingPageContent() {
             <Card className="flex-1 flex flex-col bg-[#1e1e1e] rounded-lg">
                 <div className="bg-[#1e1e1e] p-2 flex justify-between items-center text-white rounded-t-lg border-b border-gray-700">
                     <div className="flex items-center gap-1">
-                         <div className="flex items-center gap-2 p-2 text-sm">
-                            <Code className="h-4 w-4" />
+                        <Button 
+                            variant={activeTab === 'editor' ? 'secondary' : 'ghost'} 
+                            size="sm"
+                            className={cn(
+                                "h-8 text-xs px-3",
+                                activeTab === 'editor' ? "bg-white/10 text-white" : "text-gray-400 hover:bg-white/5 hover:text-white"
+                            )}
+                            onClick={() => setActiveTab('editor')}
+                        >
+                            <Code className="mr-2 h-4 w-4" />
                             Editor
-                        </div>
+                        </Button>
+                        <Button 
+                            variant={activeTab === 'output' ? 'secondary' : 'ghost'} 
+                            size="sm"
+                            className={cn(
+                                "h-8 text-xs px-3",
+                                activeTab === 'output' ? "bg-white/10 text-white" : "text-gray-400 hover:bg-white/5 hover:text-white"
+                            )}
+                            onClick={() => setActiveTab('output')}
+                        >
+                            <Terminal className="mr-2 h-4 w-4" />
+                            Output
+                        </Button>
                     </div>
                     <div className="flex items-center gap-2">
                         <Select onValueChange={(value) => handleLanguageChange(value as LanguageKey)} value={selectedLanguage}>
@@ -282,6 +334,17 @@ export default function CodingPageContent() {
                                 <p>Copy Code</p>
                             </TooltipContent>
                         </Tooltip>
+                         <Tooltip>
+                            <TooltipTrigger asChild>
+                                <Button variant="secondary" size="sm" className="bg-green-500 text-white hover:bg-green-600 h-8 px-3" onClick={handleRunCode} disabled={isExecuting}>
+                                  {isExecuting ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Play className="mr-2 h-4 w-4" />}
+                                  Run
+                                </Button>
+                            </TooltipTrigger>
+                            <TooltipContent>
+                                <p>Run Code</p>
+                            </TooltipContent>
+                        </Tooltip>
                         <Tooltip>
                             <TooltipTrigger asChild>
                                 <Button variant="ghost" size="icon" className="text-white hover:bg-white/10" onClick={handleToggleFullscreen}>
@@ -295,6 +358,7 @@ export default function CodingPageContent() {
                     </div>
                 </div>
               <div className="flex-1 relative" style={{minHeight: 0}}>
+                <div className={cn("h-full", activeTab !== 'editor' && "hidden")}>
                   <Editor
                       language={selectedLanguage}
                       value={code}
@@ -305,6 +369,23 @@ export default function CodingPageContent() {
                         minimap: { enabled: false } 
                       }}
                   />
+                </div>
+                <div className={cn("h-full flex flex-col text-white", activeTab !== 'output' && "hidden")}>
+                    <div className="p-2 border-b border-gray-700 flex justify-between items-center">
+                        <h3 className="text-sm font-semibold">Output</h3>
+                         <Button variant="ghost" size="sm" onClick={() => setOutput("")} className="text-white hover:bg-white/10 h-7">
+                            <XCircle className="mr-2 h-4 w-4" /> Clear
+                         </Button>
+                    </div>
+                    <div className="flex-1 p-4 font-mono text-sm overflow-auto">
+                      {isExecuting ? (
+                         <div className="flex items-center gap-2">
+                           <Loader2 className="h-4 w-4 animate-spin" />
+                           <span>Executing...</span>
+                         </div>
+                      ) : output ? <pre>{output}</pre> : <span className="text-gray-500">Click "Run" to see the output.</span>}
+                    </div>
+                </div>
               </div>
             </Card>
           </div>
@@ -312,4 +393,15 @@ export default function CodingPageContent() {
       </div>
     </TooltipProvider>
   );
+}
+
+// This is the main server component for the page.
+// It correctly uses Suspense to wrap the client component that uses the useSearchParams hook.
+// This architecture is required by the Next.js App Router and fixes the server-side rendering crash.
+export default function CodingPage() {
+    return (
+        <Suspense fallback={<div className="flex h-screen w-full items-center justify-center bg-background text-foreground">Loading Page...</div>}>
+            <CodingPageContent />
+        </Suspense>
+    );
 }
